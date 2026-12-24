@@ -1,0 +1,2761 @@
+{
+  "meta": {
+    "game": "tft",
+    "season": "19",
+    "language": "zh-CN",
+    "source_page": "https://www.datatft.com/database#trait",
+    "source_file": "https://www.datatft.com/assets/h5-data-cn-19-Bfb3An52.json",
+    "database_update_time": "2026-12-16T15:59:20.009000Z",
+    "database_update_time_ms": 1797436760009,
+    "fetched_at": "2026-12-17T01:33:42.473592Z",
+    "count": 49,
+    "kind_names": {
+      "race": "种族",
+      "job": "职业"
+    },
+    "level_notes": "levels.count 是激活所需人数，levels.style 是层级样式 1/2/3/4",
+    "mysql_notes": {
+      "traits": "一行一个羁绊，trait_uid 作主键，kind 为 race 或 job",
+      "trait_levels": "levels 拆成等级行",
+      "trait_units": "units 拆成羁绊弈子行，chess_id 对应 units.json",
+      "json_columns": "search_names、other_names 可先存 JSON"
+    }
+  },
+  "traits": [
+    {
+      "trait_uid": "race_2",
+      "kind": "race",
+      "id": 2,
+      "key": "DA_EDM19",
+      "code": "wC",
+      "name": "电子舞曲",
+      "other_names": [
+        "电子"
+      ],
+      "search_names": {
+        "CN": [
+          "电子舞曲",
+          "电子"
+        ],
+        "US": [
+          "EDM"
+        ],
+        "TW": [
+          "電子舞曲"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 2,
+          "style": 3,
+          "description": "【电子舞曲】技能变得更硬核、更强劲、更快速、更有力。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919024,
+          "display_name": "贾克斯"
+        },
+        {
+          "chess_id": 919254,
+          "display_name": "蔚"
+        }
+      ],
+      "icon_class": "custom-trait-DA_EDM19"
+    },
+    {
+      "trait_uid": "race_3",
+      "kind": "race",
+      "id": 3,
+      "key": "DA_RnB19",
+      "code": "wD",
+      "name": "R&B",
+      "other_names": [
+        "RB"
+      ],
+      "search_names": {
+        "CN": [
+          "R&B",
+          "RB"
+        ],
+        "US": [
+          "R&B",
+          "rb"
+        ],
+        "TW": [
+          "R&B"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 1,
+          "style": 1,
+          "description": "己方弈子沉浸在R&B(节奏布鲁斯)的歌声之中，你的队伍受到的技能伤害减少6%。"
+        },
+        {
+          "count": 2,
+          "style": 3,
+          "description": "你最强大的那个【梅尔】和【芮尔】会将彼此灵魂相连。【梅尔】受到伤害的70%会转移给【芮尔】。【芮尔】治疗相当于【梅尔】25%造成伤害的生命值。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919800,
+          "display_name": "梅尔"
+        },
+        {
+          "chess_id": 919526,
+          "display_name": "芮尔"
+        }
+      ],
+      "icon_class": "custom-trait-DA_RnB19"
+    },
+    {
+      "trait_uid": "race_4",
+      "kind": "race",
+      "id": 4,
+      "key": "DA_Heavenscale19",
+      "code": "wE",
+      "name": "国风",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "国风"
+        ],
+        "US": [
+          "Gu Feng",
+          "gf"
+        ],
+        "TW": [
+          "古風"
+        ]
+      },
+      "introduce": "【国风】弈子获得各种属性，且会基于你的玩家等级提升。",
+      "levels": [
+        {
+          "count": 2,
+          "style": 1,
+          "description": "每级：2% 【AD】【AP】和2 【ARMOR】【MR】。"
+        },
+        {
+          "count": 3,
+          "style": 2,
+          "description": "以及每级：2% 【HP】。"
+        },
+        {
+          "count": 4,
+          "style": 3,
+          "description": "在2份【绘卷】中选择1份，【绘卷】能够由【国风】弈子携带。其中1份【绘卷】会开辟通往11级的艰苦卓绝之路——如临深渊，如履薄冰。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919062,
+          "display_name": "孙悟空"
+        },
+        {
+          "chess_id": 919498,
+          "display_name": "霞"
+        },
+        {
+          "chess_id": 919040,
+          "display_name": "迦娜"
+        },
+        {
+          "chess_id": 919064,
+          "display_name": "李青"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Heavenscale19"
+    },
+    {
+      "trait_uid": "race_5",
+      "kind": "race",
+      "id": 5,
+      "key": "DA_Jazz19",
+      "code": "wF",
+      "name": "爵士乐",
+      "other_names": [
+        "爵士"
+      ],
+      "search_names": {
+        "CN": [
+          "爵士乐",
+          "爵士"
+        ],
+        "US": [
+          "Jazz"
+        ],
+        "TW": [
+          "爵士樂"
+        ]
+      },
+      "introduce": "每拥有1个处于激活状态的羁绊(唯一羁绊除外)，你的队伍就会获得额外生命值和伤害增幅。",
+      "levels": [
+        {
+          "count": 2,
+          "style": 1,
+          "description": "1% 【HP】，1% 【DA】"
+        },
+        {
+          "count": 3,
+          "style": 2,
+          "description": "1.5% 【HP】，1.5% 【DA】"
+        },
+        {
+          "count": 4,
+          "style": 3,
+          "description": "【爵士乐】弈子额外获得50%该加成。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919236,
+          "display_name": "卢锡安"
+        },
+        {
+          "chess_id": 919003,
+          "display_name": "加里奥"
+        },
+        {
+          "chess_id": 919432,
+          "display_name": "巴德"
+        },
+        {
+          "chess_id": 919958,
+          "display_name": "史密奇"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Jazz19"
+    },
+    {
+      "trait_uid": "race_6",
+      "kind": "race",
+      "id": 6,
+      "key": "DA_GlitterBomb19",
+      "code": "wG",
+      "name": "高能流行",
+      "other_names": [
+        "流行乐"
+      ],
+      "search_names": {
+        "CN": [
+          "高能流行",
+          "流行乐"
+        ],
+        "US": [
+          "Hyperpop"
+        ],
+        "TW": [
+          "超流行"
+        ]
+      },
+      "introduce": "【高能流行】弈子获得生命值和攻击速度。玩家对战结束时，每个【高能流行】弈子根据星级生成3/6/12/40【热度】，每次参与击杀额外获得1【热度】。<br>每达到一个新的【热度】等级，就会获得特殊奖励。羁绊层级越高，获得的【热度】越多。",
+      "levels": [
+        {
+          "count": 2,
+          "style": 1,
+          "description": "100【HP】，10%【AS】"
+        },
+        {
+          "count": 3,
+          "style": 2,
+          "description": "150【HP】，15%【AS】，1.5×【热度】"
+        },
+        {
+          "count": 4,
+          "style": 2,
+          "description": "200【HP】，20%【AS】，2.5×【热度】"
+        },
+        {
+          "count": 5,
+          "style": 3,
+          "description": "350【HP】，33%【AS】，3×【热度】"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919115,
+          "display_name": "吉格斯"
+        },
+        {
+          "chess_id": 919954,
+          "display_name": "可酷伯"
+        },
+        {
+          "chess_id": 919018,
+          "display_name": "崔丝塔娜"
+        },
+        {
+          "chess_id": 919117,
+          "display_name": "璐璐"
+        },
+        {
+          "chess_id": 919017,
+          "display_name": "提莫"
+        }
+      ],
+      "icon_class": "custom-trait-DA_GlitterBomb19"
+    },
+    {
+      "trait_uid": "race_7",
+      "kind": "race",
+      "id": 7,
+      "key": "DA_Illbeats19",
+      "code": "wH",
+      "name": "大触打击乐",
+      "other_names": [
+        "节拍"
+      ],
+      "search_names": {
+        "CN": [
+          "大触打击乐",
+          "节拍"
+        ],
+        "US": [
+          "Illbeats"
+        ],
+        "TW": [
+          "IllBeats"
+        ]
+      },
+      "introduce": "打开【大触打击乐混音台】以分配分贝。【大触打击乐】弈子会基于你的混音获得不同属性。你的队伍获得50%混音加成。",
+      "levels": [
+        {
+          "count": 2,
+          "style": 1,
+          "description": "10分贝"
+        },
+        {
+          "count": 3,
+          "style": 3,
+          "description": "16分贝"
+        },
+        {
+          "count": 4,
+          "style": 3,
+          "description": "18分贝。混音加成提升50%。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919420,
+          "display_name": "俄洛伊"
+        },
+        {
+          "chess_id": 919119,
+          "display_name": "德莱文"
+        },
+        {
+          "chess_id": 919201,
+          "display_name": "布隆"
+        },
+        {
+          "chess_id": 919350,
+          "display_name": "悠米"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Illbeats19"
+    },
+    {
+      "trait_uid": "race_8",
+      "kind": "race",
+      "id": 8,
+      "key": "DA_Virtuosos19",
+      "code": "wI",
+      "name": "古典乐",
+      "other_names": [
+        "古典"
+      ],
+      "search_names": {
+        "CN": [
+          "古典乐",
+          "古典"
+        ],
+        "US": [
+          "Classical"
+        ],
+        "TW": [
+          "古典樂"
+        ]
+      },
+      "introduce": "【古典乐】弈子会通过独特的方式使敌人陷入<TFTKeyword>沉醉</TFTKeyword>。他们获得伤害增幅，敌人每陷入【沉醉】6秒，该加成还会提升1%。",
+      "levels": [
+        {
+          "count": 2,
+          "style": 1,
+          "description": "8%【DA】；陷入【沉醉】的敌人造成伤害降低10%。"
+        },
+        {
+          "count": 4,
+          "style": 2,
+          "description": "20%【DA】；陷入【沉醉】的敌人在阵亡时抛出【玫瑰】，治疗1个【古典乐】弈子8%【HP】生命值"
+        },
+        {
+          "count": 6,
+          "style": 3,
+          "description": "38%【DA】；陷入【沉醉】的敌人在阵亡时有15%几率加入到你的备战席。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919055,
+          "display_name": "卡特琳娜"
+        },
+        {
+          "chess_id": 919075,
+          "display_name": "内瑟斯"
+        },
+        {
+          "chess_id": 919360,
+          "display_name": "莎弥拉"
+        },
+        {
+          "chess_id": 919888,
+          "display_name": "烈娜塔·戈拉斯克"
+        },
+        {
+          "chess_id": 919202,
+          "display_name": "烬"
+        },
+        {
+          "chess_id": 919412,
+          "display_name": "锤石"
+        },
+        {
+          "chess_id": 919008,
+          "display_name": "弗拉基米尔"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Virtuosos19"
+    },
+    {
+      "trait_uid": "race_9",
+      "kind": "race",
+      "id": 9,
+      "key": "DA_IonicSpark19",
+      "code": "wJ",
+      "name": "离子火花",
+      "other_names": [
+        "火花"
+      ],
+      "search_names": {
+        "CN": [
+          "离子火花",
+          "火花"
+        ],
+        "US": [
+          "Ionic Spark",
+          "is"
+        ],
+        "TW": [
+          "Ionic Spark"
+        ]
+      },
+      "introduce": "粉丝们为【离子火花】成员热情应援，每过4秒会送上【礼物】。【离子火花】成员获得生命值。",
+      "levels": [
+        {
+          "count": 3,
+          "style": 1,
+          "description": "100【HP】；可以回复2%生命值和提供7%【AS】的【信封】"
+        },
+        {
+          "count": 5,
+          "style": 2,
+          "description": "225【HP】；可以提供25%【AD】或25%【AP】的【专属礼物】"
+        },
+        {
+          "count": 7,
+          "style": 2,
+          "description": "400【HP】；每过2场玩家对战，就会获得金币和1个消耗品！"
+        },
+        {
+          "count": 10,
+          "style": 4,
+          "description": "粉丝们冲上舞台！"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919060,
+          "display_name": "伊莉丝"
+        },
+        {
+          "chess_id": 919804,
+          "display_name": "芸阿娜"
+        },
+        {
+          "chess_id": 919001,
+          "display_name": "安妮"
+        },
+        {
+          "chess_id": 919099,
+          "display_name": "拉克丝"
+        },
+        {
+          "chess_id": 919233,
+          "display_name": "贝蕾亚"
+        },
+        {
+          "chess_id": 919986,
+          "display_name": "提伯斯"
+        },
+        {
+          "chess_id": 919102,
+          "display_name": "希瓦娜"
+        },
+        {
+          "chess_id": 919222,
+          "display_name": "金克丝"
+        },
+        {
+          "chess_id": 919893,
+          "display_name": "阿萝拉"
+        },
+        {
+          "chess_id": 919887,
+          "display_name": "格温"
+        },
+        {
+          "chess_id": 919037,
+          "display_name": "娑娜"
+        }
+      ],
+      "icon_class": "custom-trait-DA_IonicSpark19"
+    },
+    {
+      "trait_uid": "race_10",
+      "kind": "race",
+      "id": 10,
+      "key": "DA_OceanSong19",
+      "code": "wK",
+      "name": "海之歌",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "海之歌"
+        ],
+        "US": [
+          "Beach Pop",
+          "bp"
+        ],
+        "TW": [
+          "海灘流行樂"
+        ]
+      },
+      "introduce": "获得可放置的乐器，能够强化邻格的友军。被强化的友军每3秒回复2%生命值。<br>被强化的【海之歌】弈子获得攻击速度且每3秒回复法力值。",
+      "levels": [
+        {
+          "count": 3,
+          "style": 1,
+          "description": "1个乐器；25%【AS】，5【MP】"
+        },
+        {
+          "count": 5,
+          "style": 2,
+          "description": "2个乐器；45%【AS】，9【MP】"
+        },
+        {
+          "count": 7,
+          "style": 3,
+          "description": "以及每10秒，一阵和煦的海风拂面吹来，治疗【海之歌】弈子20%【HP】生命值并为其提供30【MP】"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919044,
+          "display_name": "塔里克"
+        },
+        {
+          "chess_id": 919142,
+          "display_name": "佐伊"
+        },
+        {
+          "chess_id": 919022,
+          "display_name": "艾希"
+        },
+        {
+          "chess_id": 919058,
+          "display_name": "雷克顿"
+        },
+        {
+          "chess_id": 919134,
+          "display_name": "辛德拉"
+        },
+        {
+          "chess_id": 919104,
+          "display_name": "格雷福斯"
+        },
+        {
+          "chess_id": 919154,
+          "display_name": "扎克"
+        },
+        {
+          "chess_id": 919163,
+          "display_name": "塔莉垭"
+        }
+      ],
+      "icon_class": "custom-trait-DA_OceanSong19"
+    },
+    {
+      "trait_uid": "race_11",
+      "kind": "race",
+      "id": 11,
+      "key": "DA_TrueDamage19",
+      "code": "wL",
+      "name": "真实伤害",
+      "other_names": [
+        "真伤"
+      ],
+      "search_names": {
+        "CN": [
+          "真实伤害",
+          "真伤"
+        ],
+        "US": [
+          "True Damage",
+          "td"
+        ],
+        "TW": [
+          "True Damage"
+        ]
+      },
+      "introduce": "【真实伤害】会根据处于A面还是B面改变效果。2面均提供【珠光贵气】。每过4个回合，你就可以选择是将【珠光贵气】兑换为奖励，还是继续打榜累积。<br>处于A面时，胜利可赚取【珠光贵气】；处于B面时，失败可赚取更多【珠光贵气】。",
+      "levels": [
+        {
+          "count": 3,
+          "style": 1,
+          "description": "A面：胜利<br>【真实伤害】成员造成18%额外真实伤害。每次击杀获得2【珠光贵气】，赢得对战再+15。"
+        },
+        {
+          "count": 5,
+          "style": 3,
+          "description": "30%真实伤害。每次击杀获得4【珠光贵气】，赢得对战再+20。"
+        },
+        {
+          "count": 5,
+          "style": 4,
+          "description": "67%真实伤害。每次击杀获得10【珠光贵气】，赢得对战再+30。<br>棱彩：《以我之名(KNOW MY NAME)》从唱片机中轰然响起！<br>【真实伤害】成员造成99%额外真实伤害，并赚取2倍的【珠光贵气】。"
+        },
+        {
+          "count": 3,
+          "style": 1,
+          "description": "B面：失败<br>在失败后，获得22+4×处于B面时的连败数的【珠光贵气】。如果你胜利了，失去你的10%【珠光贵气】。"
+        },
+        {
+          "count": 5,
+          "style": 3,
+          "description": "每回合战斗结束后，治疗2玩家生命值，并获得2经验值。"
+        },
+        {
+          "count": 5,
+          "style": 4,
+          "description": "每回合战斗结束后，治疗2玩家生命值，并获得2经验值。<br>棱彩：《巨人(GIANTS)》从唱片机中轰然响起！<br>【真实伤害】成员造成99%额外真实伤害，且在击杀时掉落金币。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919085,
+          "display_name": "凯南"
+        },
+        {
+          "chess_id": 919246,
+          "display_name": "奇亚娜"
+        },
+        {
+          "chess_id": 919235,
+          "display_name": "赛娜"
+        },
+        {
+          "chess_id": 919245,
+          "display_name": "艾克"
+        },
+        {
+          "chess_id": 919157,
+          "display_name": "亚索"
+        },
+        {
+          "chess_id": 919953,
+          "display_name": "阿卡丽"
+        },
+        {
+          "chess_id": 919037,
+          "display_name": "娑娜"
+        }
+      ],
+      "icon_class": "custom-trait-DA_TrueDamage19"
+    },
+    {
+      "trait_uid": "race_12",
+      "kind": "race",
+      "id": 12,
+      "key": "DA_Heartsteel19",
+      "code": "wM",
+      "name": "心之钢",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "心之钢"
+        ],
+        "US": [
+          "Heartsteel"
+        ],
+        "TW": [
+          "心鋼之聲"
+        ]
+      },
+      "introduce": "【瑟提】：75【HP】<br>【凯隐】：7%【AD】<br>【伊泽瑞尔】：10%【CRIT】<br>【奎桑提】：8【ARMOR】【MR】<br>【拉露恩】：7%【AP】<br>【永恩】：5%【SV】<br>【厄斐琉斯】：6%【AS】<br>【纹章】：3%【DR】<br>【娑娜】：提升5%治疗量/护盾值",
+      "levels": [
+        {
+          "count": 1,
+          "style": 1,
+          "description": "【心之钢】成员为你的队伍提供加成。"
+        },
+        {
+          "count": 3,
+          "style": 2,
+          "description": "选择1个【本命】，升级其技能。"
+        },
+        {
+          "count": 5,
+          "style": 2,
+          "description": "选择第2个【本命】。"
+        },
+        {
+          "count": 7,
+          "style": 2,
+          "description": "【心之钢】弈子额外获得140%已激活的【心之钢】加成。"
+        },
+        {
+          "count": 7,
+          "style": 4,
+          "description": "【心之钢】弈子额外获得140%已激活的【心之钢】加成。<br>棱彩：准备好——【心之钢】大势回归！"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919141,
+          "display_name": "凯隐"
+        },
+        {
+          "chess_id": 919875,
+          "display_name": "瑟提"
+        },
+        {
+          "chess_id": 919081,
+          "display_name": "伊泽瑞尔"
+        },
+        {
+          "chess_id": 919897,
+          "display_name": "奎桑提"
+        },
+        {
+          "chess_id": 919777,
+          "display_name": "永恩"
+        },
+        {
+          "chess_id": 919955,
+          "display_name": "拉露恩"
+        },
+        {
+          "chess_id": 919523,
+          "display_name": "厄斐琉斯"
+        },
+        {
+          "chess_id": 919037,
+          "display_name": "娑娜"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Heartsteel19"
+    },
+    {
+      "trait_uid": "race_13",
+      "kind": "race",
+      "id": 13,
+      "key": "DA_Pentakill19",
+      "code": "wN",
+      "name": "五杀乐队",
+      "other_names": [
+        "五杀"
+      ],
+      "search_names": {
+        "CN": [
+          "五杀乐队",
+          "五杀"
+        ],
+        "US": [
+          "Pentakill"
+        ],
+        "TW": [
+          "殺五社"
+        ]
+      },
+      "introduce": "【五杀乐队】成员获得物理加成和法术加成。<br>生命值最先低于10%的少量敌人会被处决，并在原地召唤1个己方【恶鬼】。",
+      "levels": [
+        {
+          "count": 3,
+          "style": 1,
+          "description": "15% 【AD】【AP】，2个敌人"
+        },
+        {
+          "count": 5,
+          "style": 2,
+          "description": "35% 【AD】【AP】，3个敌人"
+        },
+        {
+          "count": 7,
+          "style": 3,
+          "description": "40% 【AD】【AP】，4个敌人。第一个阵亡的敌人转而在原地召唤【铁娘子】。"
+        },
+        {
+          "count": 7,
+          "style": 4,
+          "description": "40% 【AD】【AP】。开始狂舞！！！！！！！"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919002,
+          "display_name": "奥拉夫"
+        },
+        {
+          "chess_id": 919150,
+          "display_name": "纳尔"
+        },
+        {
+          "chess_id": 919030,
+          "display_name": "卡尔萨斯"
+        },
+        {
+          "chess_id": 919234,
+          "display_name": "佛耶戈"
+        },
+        {
+          "chess_id": 919010,
+          "display_name": "凯尔"
+        },
+        {
+          "chess_id": 919083,
+          "display_name": "约里克"
+        },
+        {
+          "chess_id": 919082,
+          "display_name": "莫德凯撒"
+        },
+        {
+          "chess_id": 919037,
+          "display_name": "娑娜"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Pentakill19"
+    },
+    {
+      "trait_uid": "race_14",
+      "kind": "race",
+      "id": 14,
+      "key": "DA_DemonVision19",
+      "code": "wO",
+      "name": "摇滚恶魔",
+      "other_names": [
+        "摇滚",
+        "恶魔"
+      ],
+      "search_names": {
+        "CN": [
+          "摇滚恶魔",
+          "摇滚",
+          "恶魔"
+        ],
+        "US": [
+          "Rock"
+        ],
+        "TW": [
+          "搖滾樂"
+        ]
+      },
+      "introduce": "【地狱偶像】的强度会基于你的【摇滚恶魔】弈子总星级提升。",
+      "levels": [
+        {
+          "count": 3,
+          "style": 1,
+          "description": "召唤【地狱偶像】。"
+        },
+        {
+          "count": 4,
+          "style": 2,
+          "description": "他会治疗相当于【摇滚恶魔】弈子10%造成伤害的生命值。"
+        },
+        {
+          "count": 5,
+          "style": 2,
+          "description": "施放技能时，他会向最大的敌群发射一道巨型冲击波！"
+        },
+        {
+          "count": 7,
+          "style": 3,
+          "description": "他每存活3秒，就会向附近的敌人射出2道飞弹，造成相当于【摇滚恶魔】弈子18%造成伤害的魔法伤害。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919002,
+          "display_name": "奥拉夫"
+        },
+        {
+          "chess_id": 919110,
+          "display_name": "韦鲁斯"
+        },
+        {
+          "chess_id": 919164,
+          "display_name": "卡蜜尔"
+        },
+        {
+          "chess_id": 919050,
+          "display_name": "斯维因"
+        },
+        {
+          "chess_id": 919067,
+          "display_name": "薇恩"
+        },
+        {
+          "chess_id": 919805,
+          "display_name": "洛克"
+        },
+        {
+          "chess_id": 919555,
+          "display_name": "派克"
+        }
+      ],
+      "icon_class": "custom-trait-DA_DemonVision19"
+    },
+    {
+      "trait_uid": "race_15",
+      "kind": "race",
+      "id": 15,
+      "key": "DA_KDA19",
+      "code": "wP",
+      "name": "K/DA",
+      "other_names": [
+        "KDA"
+      ],
+      "search_names": {
+        "CN": [
+          "K/DA",
+          "KDA"
+        ],
+        "US": [
+          "K/DA",
+          "kd"
+        ],
+        "TW": [
+          "K/DA"
+        ]
+      },
+      "introduce": "【K/DA】弈子会基于其总星级发布新歌。在战斗开始时以及8秒后，【K/DA】弈子从每首歌中获得强化。",
+      "levels": [
+        {
+          "count": 3,
+          "style": 1,
+          "description": "《POP/STARS》：施放技能所消耗的法力值降低8%。"
+        },
+        {
+          "count": 5,
+          "style": 1,
+          "description": "《DRUM GO DUM》：12% 【HP】护盾值，持续8秒。"
+        },
+        {
+          "count": 7,
+          "style": 2,
+          "description": "《VILLAIN》：在8秒内衰减的45% 【AS】。"
+        },
+        {
+          "count": 10,
+          "style": 2,
+          "description": "《I'LL SHOW YOU》：之前的所有效果提升25%。"
+        },
+        {
+          "count": 13,
+          "style": 3,
+          "description": "《登场(WATCH ME)》：晕眩所有敌人0.8秒。"
+        },
+        {
+          "count": 15,
+          "style": 3,
+          "description": "《燃(FIRESTARTER)》：敌人在8秒内受到相当于8%最大生命值的魔法伤害。"
+        },
+        {
+          "count": 21,
+          "style": 4,
+          "description": "《女孩儿(GIRLS)》：【K/DA】成员跃升至4星。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919518,
+          "display_name": "妮蔻"
+        },
+        {
+          "chess_id": 919876,
+          "display_name": "莉莉娅"
+        },
+        {
+          "chess_id": 919079,
+          "display_name": "古拉加斯"
+        },
+        {
+          "chess_id": 919028,
+          "display_name": "伊芙琳"
+        },
+        {
+          "chess_id": 919145,
+          "display_name": "卡莎"
+        },
+        {
+          "chess_id": 919089,
+          "display_name": "蕾欧娜"
+        },
+        {
+          "chess_id": 919103,
+          "display_name": "阿狸"
+        },
+        {
+          "chess_id": 919952,
+          "display_name": "阿卡丽"
+        },
+        {
+          "chess_id": 919037,
+          "display_name": "娑娜"
+        }
+      ],
+      "icon_class": "custom-trait-DA_KDA19"
+    },
+    {
+      "trait_uid": "race_16",
+      "kind": "race",
+      "id": 16,
+      "key": "DA_Nunu19_UniqueTrait",
+      "code": "wQ",
+      "name": "迪斯科",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "迪斯科"
+        ],
+        "US": [
+          "Disco"
+        ],
+        "TW": [
+          "迪斯可"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 1,
+          "style": 3,
+          "description": "你的队伍每秒治疗0.8%最大生命值。<br>在施放5次之后，进入【迪斯科狂热】，从而为你的队伍提供125%攻击速度。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919020,
+          "display_name": "努努和威朗普"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Nunu19_UniqueTrait"
+    },
+    {
+      "trait_uid": "race_17",
+      "kind": "race",
+      "id": 17,
+      "key": "DA_Zeri19_UniqueTrait",
+      "code": "wR",
+      "name": "哥特",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "哥特"
+        ],
+        "US": [
+          "Goth"
+        ],
+        "TW": [
+          "哥特"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 1,
+          "style": 3,
+          "description": "哥特，即哥特摇滚，自1970年代晚期开始出现的一种摇滚乐类型。每场战斗中，你最强大的那个【泽丽】首次对敌人造成伤害时，吸血蝙蝠会从敌人身上偷取8%物理加成，并带回给她。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919221,
+          "display_name": "泽丽"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Zeri19_UniqueTrait"
+    },
+    {
+      "trait_uid": "race_18",
+      "kind": "race",
+      "id": 18,
+      "key": "DA_Seraphine19_IndieTrait",
+      "code": "wS",
+      "name": "独立音乐人",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "独立音乐人"
+        ],
+        "US": [
+          "Indie"
+        ],
+        "TW": [
+          "硬地音樂"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 1,
+          "style": 3,
+          "description": "战斗结束后，【萨勒芬妮】会吸引新粉丝，从而为你提供1个随机弈子。<br>当你将1个弈子升至3星时，她会成为“明日新星”，从而升级她的技能并为你带来专属订阅者奖励。<br>在将4个弈子升到3星后，她会成为“超级巨星”！"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919147,
+          "display_name": "萨勒芬妮"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Seraphine19_IndieTrait"
+    },
+    {
+      "trait_uid": "race_19",
+      "kind": "race",
+      "id": 19,
+      "key": "DA_Janna19_UniqueTrait",
+      "code": "wT",
+      "name": "乐风仙子",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "乐风仙子"
+        ],
+        "US": [
+          "Windblessed"
+        ],
+        "TW": [
+          "風之女神"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 1,
+          "style": 3,
+          "description": "战斗开始时：你最强大的那个【迦娜】释放一道龙卷风向前推进，将它路径上的敌人击飞1.25/1.75/99秒。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919040,
+          "display_name": "迦娜"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Janna19_UniqueTrait"
+    },
+    {
+      "trait_uid": "race_20",
+      "kind": "race",
+      "id": 20,
+      "key": "DA_Akali_TrueDamage19_UniqueTrait",
+      "code": "wU",
+      "name": "说唱女王",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "说唱女王"
+        ],
+        "US": [
+          "Freestyle"
+        ],
+        "TW": [
+          "自由發揮"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 1,
+          "style": 3,
+          "description": "【阿卡丽】在【真实伤害】唱片的每一面都会获得不同的被动技能。A面会产出金币。B面会回复玩家生命值。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919953,
+          "display_name": "阿卡丽"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Akali_TrueDamage19_UniqueTrait"
+    },
+    {
+      "trait_uid": "race_21",
+      "kind": "race",
+      "id": 21,
+      "key": "DA_Rell19_UniqueTrait",
+      "code": "wV",
+      "name": "节奏大师",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "节奏大师"
+        ],
+        "US": [
+          "Beat Master",
+          "bm"
+        ],
+        "TW": [
+          "節奏大師"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 1,
+          "style": 3,
+          "description": "在50%生命值时，【芮尔】会骑乘坐骑，并在1.5秒内持续治疗自身至满生命值。<br>骑乘状态下，她的最大法力值降低45，且每进行第3次攻击时，会对一条直线上的敌人造成70%/105%/500%她总护甲和魔法抗性的魔法伤害。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919526,
+          "display_name": "芮尔"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Rell19_UniqueTrait"
+    },
+    {
+      "trait_uid": "race_22",
+      "kind": "race",
+      "id": 22,
+      "key": "DA_Nidalee19_UniqueTrait",
+      "code": "wW",
+      "name": "马里亚奇",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "马里亚奇"
+        ],
+        "US": [
+          "Mariachi"
+        ],
+        "TW": [
+          "流浪樂手"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 1,
+          "style": 3,
+          "description": "马里亚奇，一种传统的墨西哥音乐。当【奈德丽】在生命值高于75%时施放技能，她会变身为美洲狮形态并施放【猛扑派对】。否则，她将施放【生命之舞】。<br>每当她的生命值降至50%以下时，她会跳开并变回人类形态。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919076,
+          "display_name": "奈德丽"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Nidalee19_UniqueTrait"
+    },
+    {
+      "trait_uid": "race_23",
+      "kind": "race",
+      "id": 23,
+      "key": "DA_Teemo19_UniqueTrait",
+      "code": "wX",
+      "name": "气氛大王",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "气氛大王"
+        ],
+        "US": [
+          "Hype Man",
+          "hm"
+        ],
+        "TW": [
+          "熱潮製造者"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 1,
+          "style": 3,
+          "description": "每当一个【高能流行】弈子造成2500伤害或受到2500伤害时，都会为【高能流行】额外储存1【热度】。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919017,
+          "display_name": "提莫"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Teemo19_UniqueTrait"
+    },
+    {
+      "trait_uid": "race_24",
+      "kind": "race",
+      "id": 24,
+      "key": "DA_Amumu19_UniqueTrait",
+      "code": "wY",
+      "name": "EMO",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "EMO"
+        ],
+        "US": [
+          "Emo"
+        ],
+        "TW": [
+          "情緒搖滾"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 1,
+          "style": 3,
+          "description": "EMO，即情绪摇滚，一种摇滚乐风格。战斗开始时，如果【阿木木】周围1格内没有友军，他就会获得25/40/55护甲和魔法抗性。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919032,
+          "display_name": "阿木木"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Amumu19_UniqueTrait"
+    },
+    {
+      "trait_uid": "race_25",
+      "kind": "race",
+      "id": 25,
+      "key": "DA_TwistedFate19_UniqueTrait",
+      "code": "wZ",
+      "name": "探戈",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "探戈"
+        ],
+        "US": [
+          "Tango"
+        ],
+        "TW": [
+          "探戈"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 1,
+          "style": 3,
+          "description": "【崔斯特】将相距最近的友军标记为他的【探戈舞伴】。他们燃起激情，获得15%攻击速度。他们的伤害会对敌人们造成持续3秒的1%<TFTKeyword>灼烧</TFTKeyword>效果和33%<TFTKeyword>重伤</TFTKeyword>效果。<br>灼烧：每秒造成相当于目标一部分最大生命值的真实伤害<br>重伤：降低受到的治疗量"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919004,
+          "display_name": "崔斯特"
+        }
+      ],
+      "icon_class": "custom-trait-DA_TwistedFate19_UniqueTrait"
+    },
+    {
+      "trait_uid": "race_26",
+      "kind": "race",
+      "id": 26,
+      "key": "DA_Alistar19_UniqueTrait",
+      "code": "wa",
+      "name": "乡村音乐",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "乡村音乐"
+        ],
+        "US": [
+          "Country"
+        ],
+        "TW": [
+          "鄉村音樂"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 1,
+          "style": 3,
+          "description": "乡村音乐，即美国山歌(不是)，起源于美国南部的一种当代流行音乐。战斗开始时：如果你最强大的那个【阿利斯塔】拥有超过450额外生命值，则他获得15%伤害减免。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919012,
+          "display_name": "阿利斯塔"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Alistar19_UniqueTrait"
+    },
+    {
+      "trait_uid": "race_27",
+      "kind": "race",
+      "id": 27,
+      "key": "DA_Gwen19_UniqueTrait",
+      "code": "wb",
+      "name": "灵罗吉他",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "灵罗吉他"
+        ],
+        "US": [
+          "Melodic Heart",
+          "mh"
+        ],
+        "TW": [
+          "旋律之心"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 1,
+          "style": 3,
+          "description": "在战斗的最初12秒，你最强大的那个【格温】会由雾霭所笼罩，无法被选取为普攻的目标。友军在雾霭中时获得10%伤害减免。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919887,
+          "display_name": "格温"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Gwen19_UniqueTrait"
+    },
+    {
+      "trait_uid": "race_28",
+      "kind": "race",
+      "id": 28,
+      "key": "DA_Sona19_UniqueTrait",
+      "code": "wc",
+      "name": "音乐总监",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "音乐总监"
+        ],
+        "US": [
+          "Producer"
+        ],
+        "TW": [
+          "製作人"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 1,
+          "style": 3,
+          "description": "在【娑娜】登场时，选择一支要客串的乐队，从而获得该乐队的羁绊。<br>【娑娜】会将所有额外物理加成和攻击速度转化为法术加成。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919037,
+          "display_name": "娑娜"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Sona19_UniqueTrait"
+    },
+    {
+      "trait_uid": "race_29",
+      "kind": "race",
+      "id": 29,
+      "key": "DA_Malzahar19_UniqueTrait",
+      "code": "wd",
+      "name": "作曲家",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "作曲家"
+        ],
+        "US": [
+          "Composer"
+        ],
+        "TW": [
+          "作曲"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 1,
+          "style": 3,
+          "description": "【神秘乐器】可能会出现在你的商店中。每种稀有度各有1个。<br>你每拥有1个，你的队伍就会获得3%法术加成。【玛尔扎哈】获得双倍该加成。<br>如果他造成了60000伤害，并且你拥有全部5种乐器，那么【玛尔扎哈】将创作出他的杰作，从而解锁【纳什男爵】。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919090,
+          "display_name": "玛尔扎哈"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Malzahar19_UniqueTrait"
+    },
+    {
+      "trait_uid": "race_30",
+      "kind": "race",
+      "id": 30,
+      "key": "DA_Rakan19_UniqueTrait",
+      "code": "we",
+      "name": "幻翎BOYS",
+      "other_names": [
+        "男子乐队"
+      ],
+      "search_names": {
+        "CN": [
+          "幻翎BOYS",
+          "男子乐队"
+        ],
+        "US": [
+          "Boy Band",
+          "bb"
+        ],
+        "TW": [
+          "男團"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 1,
+          "style": 3,
+          "description": "【洛】将与2个可放置的复制体一同登场，复制体拥有他50%的最大生命值，造成30%伤害，并复制他携带的成装、光明武器和纹章。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919497,
+          "display_name": "洛"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Rakan19_UniqueTrait"
+    },
+    {
+      "trait_uid": "race_31",
+      "kind": "race",
+      "id": 31,
+      "key": "DA_MissFortune19_UniqueTrait",
+      "code": "wf",
+      "name": "8比特音乐",
+      "other_names": [
+        "8比特"
+      ],
+      "search_names": {
+        "CN": [
+          "8比特音乐",
+          "8比特"
+        ],
+        "US": [
+          "8-Bit"
+        ],
+        "TW": [
+          "8-Bit"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 1,
+          "style": 3,
+          "description": "8比特音乐，即8-Bit音乐，又称芯片音乐，是早期电子游戏机因硬件限制无法播放高分辨率音频而采用实时声音合成技术产生的音乐形式。记录你队伍造成的伤害，【厄运小姐】造成的伤害计为三倍。每当你打破高分纪录，即可获得一份奖励。<br>待挑战高分：<br>50000<br>80000<br>125000<br>175000<br>275000<br>500000<br>700000<br>1000000"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919021,
+          "display_name": "厄运小姐"
+        }
+      ],
+      "icon_class": "custom-trait-DA_MissFortune19_UniqueTrait"
+    },
+    {
+      "trait_uid": "race_32",
+      "kind": "race",
+      "id": 32,
+      "key": "DA_DrMundo19_UniqueTrait",
+      "code": "wg",
+      "name": "唱片大亨",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "唱片大亨"
+        ],
+        "US": [
+          "Record Mogul",
+          "rm"
+        ],
+        "TW": [
+          "音樂界巨頭"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 1,
+          "style": 3,
+          "description": "立即获得一份唱片合约，此后每4回合再获得一份。签约弈子获得5%伤害增幅，他们每次击杀还会为蒙多医生提供25永久生命值。签约弈子出售或移到备战席时，返还唱片合约。<br>累计获得生命值：【战斗中计算】。距离下一份合约：【战斗中计算】/4回合。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919036,
+          "display_name": "蒙多医生"
+        }
+      ],
+      "icon_class": "custom-trait-DA_DrMundo19_UniqueTrait"
+    },
+    {
+      "trait_uid": "race_33",
+      "kind": "race",
+      "id": 33,
+      "key": "DA_BaronNashor19_UniqueTrait",
+      "code": "wh",
+      "name": "一只怪乐团",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "一只怪乐团"
+        ],
+        "US": [
+          "One Monster Band",
+          "omb"
+        ],
+        "TW": [
+          "一怪樂團"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 1,
+          "style": 3,
+          "description": "【纳什男爵】占用2个弈子栏位，且为不可阻挡状态。<br>【纳什男爵】首次施法后，他会用歌声笼罩全场，从而从所有敌人身上偷取5%物理加成、法术加成、攻击速度和暴击几率。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919981,
+          "display_name": "纳什男爵"
+        }
+      ],
+      "icon_class": "custom-trait-DA_BaronNashor19_UniqueTrait"
+    },
+    {
+      "trait_uid": "race_34",
+      "kind": "race",
+      "id": 34,
+      "key": "DA_Garen19_UniqueTrait",
+      "code": "wi",
+      "name": "合成器浪潮",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "合成器浪潮"
+        ],
+        "US": [
+          "Synthwave"
+        ],
+        "TW": [
+          "合成波"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 1,
+          "style": 3,
+          "description": "合成器浪潮，一种电子音乐流派。在35%生命值时，获得持续4秒的护盾，数额相当于本场战斗中获得的40%治疗和护盾效果。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919086,
+          "display_name": "盖伦"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Garen19_UniqueTrait"
+    },
+    {
+      "trait_uid": "race_35",
+      "kind": "race",
+      "id": 35,
+      "key": "DA_Seraphine19_SuperstarTrait",
+      "code": "wj",
+      "name": "超级巨星",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "超级巨星"
+        ],
+        "US": [
+          "Superstar"
+        ],
+        "TW": [
+          "超級巨星"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 1,
+          "style": 3,
+          "description": "战斗结束后，【萨勒芬妮】会吸引新粉丝，从而为你提供一名随机弈子。<br>当你将一名弈子升至3星时，她会成为“明日新星”，从而升级她的技能并为你带来专属订阅者奖励。<br>在将4个弈子升到3星后，她会成为“超级巨星”！"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919147,
+          "display_name": "萨勒芬妮"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Seraphine19_SuperstarTrait"
+    },
+    {
+      "trait_uid": "race_36",
+      "kind": "race",
+      "id": 36,
+      "key": "DA_Seraphine19_RisingStarTrait",
+      "code": "wk",
+      "name": "明日新星",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "明日新星"
+        ],
+        "US": [
+          "Rising Star",
+          "rs"
+        ],
+        "TW": [
+          "閃耀新星"
+        ]
+      },
+      "introduce": "",
+      "levels": [
+        {
+          "count": 1,
+          "style": 3,
+          "description": "战斗结束后，【萨勒芬妮】会吸引新粉丝，从而为你提供一名随机弈子。<br>当你将一名弈子升至3星时，她会成为“明日新星”，从而升级她的技能并为你带来专属订阅者奖励。<br>在将4个弈子升到3星后，她会成为“超级巨星”！"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919147,
+          "display_name": "萨勒芬妮"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Seraphine19_RisingStarTrait"
+    },
+    {
+      "trait_uid": "job_1",
+      "kind": "job",
+      "id": 1,
+      "key": "DA_Manager19",
+      "code": "xB",
+      "name": "经纪人",
+      "other_names": [
+        "经纪"
+      ],
+      "search_names": {
+        "CN": [
+          "经纪人",
+          "经纪"
+        ],
+        "US": [
+          "Manager"
+        ],
+        "TW": [
+          "經紀人"
+        ]
+      },
+      "introduce": "获得1个【聚光灯格】。位于该格内的友军，在战斗开始时以及每过5秒会获得加成。",
+      "levels": [
+        {
+          "count": 2,
+          "style": 1,
+          "description": "获得6%【AD】【AP】物理加成和法术加成。"
+        },
+        {
+          "count": 3,
+          "style": 2,
+          "description": "以及8法力值"
+        },
+        {
+          "count": 4,
+          "style": 3,
+          "description": "以及他们还会掉落1金币！"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919089,
+          "display_name": "蕾欧娜"
+        },
+        {
+          "chess_id": 919955,
+          "display_name": "拉露恩"
+        },
+        {
+          "chess_id": 919036,
+          "display_name": "蒙多医生"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Manager19"
+    },
+    {
+      "trait_uid": "job_2",
+      "kind": "job",
+      "id": 2,
+      "key": "DA_Trickshot19",
+      "code": "xC",
+      "name": "花式射手",
+      "other_names": [
+        "射手"
+      ],
+      "search_names": {
+        "CN": [
+          "花式射手",
+          "射手"
+        ],
+        "US": [
+          "Trickshot"
+        ],
+        "TW": [
+          "炫技射手"
+        ]
+      },
+      "introduce": "【花式射手】的攻击和技能会弹射。每次弹射会造成相当于一部分前一次伤害的弹射伤害。",
+      "levels": [
+        {
+          "count": 2,
+          "style": 1,
+          "description": "1次弹射；造成前一次伤害的22%"
+        },
+        {
+          "count": 3,
+          "style": 2,
+          "description": "1次弹射；造成前一次伤害的30%"
+        },
+        {
+          "count": 4,
+          "style": 3,
+          "description": "2次弹射；造成前一次伤害的30%"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919150,
+          "display_name": "纳尔"
+        },
+        {
+          "chess_id": 919360,
+          "display_name": "莎弥拉"
+        },
+        {
+          "chess_id": 919119,
+          "display_name": "德莱文"
+        },
+        {
+          "chess_id": 919145,
+          "display_name": "卡莎"
+        },
+        {
+          "chess_id": 919067,
+          "display_name": "薇恩"
+        },
+        {
+          "chess_id": 919004,
+          "display_name": "崔斯特"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Trickshot19"
+    },
+    {
+      "trait_uid": "job_3",
+      "kind": "job",
+      "id": 3,
+      "key": "DA_Choreographer19",
+      "code": "xD",
+      "name": "编舞师",
+      "other_names": [
+        "编舞"
+      ],
+      "search_names": {
+        "CN": [
+          "编舞师",
+          "编舞"
+        ],
+        "US": [
+          "Choreographer"
+        ],
+        "TW": [
+          "編舞者"
+        ]
+      },
+      "introduce": "战斗开始时，位于前2排的友军获得护盾值。其他友军获得伤害增幅。【编舞师】获得2倍该加成。",
+      "levels": [
+        {
+          "count": 2,
+          "style": 1,
+          "description": "150护盾值；6%【DA】"
+        },
+        {
+          "count": 3,
+          "style": 2,
+          "description": "225护盾值；9%【DA】"
+        },
+        {
+          "count": 4,
+          "style": 2,
+          "description": "375护盾值；13%【DA】"
+        },
+        {
+          "count": 5,
+          "style": 3,
+          "description": "550护盾值；18%【DA】"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919117,
+          "display_name": "璐璐"
+        },
+        {
+          "chess_id": 919888,
+          "display_name": "烈娜塔·戈拉斯克"
+        },
+        {
+          "chess_id": 919134,
+          "display_name": "辛德拉"
+        },
+        {
+          "chess_id": 919234,
+          "display_name": "佛耶戈"
+        },
+        {
+          "chess_id": 919086,
+          "display_name": "盖伦"
+        },
+        {
+          "chess_id": 919103,
+          "display_name": "阿狸"
+        },
+        {
+          "chess_id": 919076,
+          "display_name": "奈德丽"
+        },
+        {
+          "chess_id": 919497,
+          "display_name": "洛"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Choreographer19"
+    },
+    {
+      "trait_uid": "job_4",
+      "kind": "job",
+      "id": 4,
+      "key": "DA_Renegade19",
+      "code": "xE",
+      "name": "非主流",
+      "other_names": [
+        "混沌"
+      ],
+      "search_names": {
+        "CN": [
+          "非主流",
+          "混沌"
+        ],
+        "US": [
+          "Renegade"
+        ],
+        "TW": [
+          "叛徒"
+        ]
+      },
+      "introduce": "【非主流】获得<TFTKeyword>技能暴击</TFTKeyword>、暴击几率和暴击伤害。",
+      "levels": [
+        {
+          "count": 2,
+          "style": 1,
+          "description": "15%【CRIT】，12%【CRITMULT】"
+        },
+        {
+          "count": 3,
+          "style": 2,
+          "description": "20%【CRIT】，16%【CRITMULT】"
+        },
+        {
+          "count": 4,
+          "style": 2,
+          "description": "25%【CRIT】，20%【CRITMULT】"
+        },
+        {
+          "count": 5,
+          "style": 3,
+          "description": "35%【CRIT】，22%【CRITMULT】 此外，【非主流】获得10%伤害减免。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919246,
+          "display_name": "奇亚娜"
+        },
+        {
+          "chess_id": 919360,
+          "display_name": "莎弥拉"
+        },
+        {
+          "chess_id": 919028,
+          "display_name": "伊芙琳"
+        },
+        {
+          "chess_id": 919104,
+          "display_name": "格雷福斯"
+        },
+        {
+          "chess_id": 919893,
+          "display_name": "阿萝拉"
+        },
+        {
+          "chess_id": 919555,
+          "display_name": "派克"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Renegade19"
+    },
+    {
+      "trait_uid": "job_5",
+      "kind": "job",
+      "id": 5,
+      "key": "DA_Hitmaker19",
+      "code": "xF",
+      "name": "音乐制作人",
+      "other_names": [
+        "制作人"
+      ],
+      "search_names": {
+        "CN": [
+          "音乐制作人",
+          "制作人"
+        ],
+        "US": [
+          "Hitmaker"
+        ],
+        "TW": [
+          "金曲製造機"
+        ]
+      },
+      "introduce": "【音乐制作人】都是杰出的C位。【音乐制作人】获得12%物理加成。携带最多装备的【音乐制作人】会变为【金曲制作人】，获得更多物理加成。",
+      "levels": [
+        {
+          "count": 2,
+          "style": 1,
+          "description": "1个【金曲制作人】，20%【AD】"
+        },
+        {
+          "count": 4,
+          "style": 3,
+          "description": "2个【金曲制作人】，45%【AD】"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919018,
+          "display_name": "崔丝塔娜"
+        },
+        {
+          "chess_id": 919236,
+          "display_name": "卢锡安"
+        },
+        {
+          "chess_id": 919235,
+          "display_name": "赛娜"
+        },
+        {
+          "chess_id": 919222,
+          "display_name": "金克丝"
+        },
+        {
+          "chess_id": 919498,
+          "display_name": "霞"
+        },
+        {
+          "chess_id": 919021,
+          "display_name": "厄运小姐"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Hitmaker19"
+    },
+    {
+      "trait_uid": "job_6",
+      "kind": "job",
+      "id": 6,
+      "key": "DA_Encore19",
+      "code": "xG",
+      "name": "安可",
+      "other_names": [
+        "炫音"
+      ],
+      "search_names": {
+        "CN": [
+          "安可",
+          "炫音"
+        ],
+        "US": [
+          "Encore"
+        ],
+        "TW": [
+          "要不要來首安可曲"
+        ]
+      },
+      "introduce": "安可，演出结束后应观众要求返场再唱的表演形式。当【安可】弈子通过其技能发射飞弹时，他们还会以削弱后的效能，再额外发射1枚飞弹。",
+      "levels": [
+        {
+          "count": 2,
+          "style": 1,
+          "description": "25%效能"
+        },
+        {
+          "count": 4,
+          "style": 3,
+          "description": "50%效能"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919110,
+          "display_name": "韦鲁斯"
+        },
+        {
+          "chess_id": 919518,
+          "display_name": "妮蔻"
+        },
+        {
+          "chess_id": 919081,
+          "display_name": "伊泽瑞尔"
+        },
+        {
+          "chess_id": 919236,
+          "display_name": "卢锡安"
+        },
+        {
+          "chess_id": 919202,
+          "display_name": "烬"
+        },
+        {
+          "chess_id": 919350,
+          "display_name": "悠米"
+        },
+        {
+          "chess_id": 919163,
+          "display_name": "塔莉垭"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Encore19"
+    },
+    {
+      "trait_uid": "job_7",
+      "kind": "job",
+      "id": 7,
+      "key": "DA_Bodyguard19",
+      "code": "xH",
+      "name": "护卫",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "护卫"
+        ],
+        "US": [
+          "Bodyguard"
+        ],
+        "TW": [
+          "保鑣"
+        ]
+      },
+      "introduce": "当至少有1个【护卫】还存活时，你的队伍获得15护甲和魔法抗性。【护卫】获得更多。",
+      "levels": [
+        {
+          "count": 2,
+          "style": 1,
+          "description": "【护卫】额外获得22【ARMOR】【MR】护甲和魔抗。"
+        },
+        {
+          "count": 4,
+          "style": 2,
+          "description": "【护卫】额外获得55【ARMOR】【MR】护甲和魔抗。"
+        },
+        {
+          "count": 6,
+          "style": 3,
+          "description": "【护卫】额外获得105【ARMOR】【MR】护甲和魔抗。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919085,
+          "display_name": "凯南"
+        },
+        {
+          "chess_id": 919876,
+          "display_name": "莉莉娅"
+        },
+        {
+          "chess_id": 919024,
+          "display_name": "贾克斯"
+        },
+        {
+          "chess_id": 919075,
+          "display_name": "内瑟斯"
+        },
+        {
+          "chess_id": 919897,
+          "display_name": "奎桑提"
+        },
+        {
+          "chess_id": 919986,
+          "display_name": "提伯斯"
+        },
+        {
+          "chess_id": 919089,
+          "display_name": "蕾欧娜"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Bodyguard19"
+    },
+    {
+      "trait_uid": "job_8",
+      "kind": "job",
+      "id": 8,
+      "key": "DA_Mosher19",
+      "code": "xI",
+      "name": "舞者",
+      "other_names": [
+        "裁决"
+      ],
+      "search_names": {
+        "CN": [
+          "舞者",
+          "裁决"
+        ],
+        "US": [
+          "Slayer"
+        ],
+        "TW": [
+          "殺戮者"
+        ]
+      },
+      "introduce": "【舞者】获得攻击速度和全能吸血，这些加成基于其已损失生命值，至多提升至100%。",
+      "levels": [
+        {
+          "count": 2,
+          "style": 1,
+          "description": "20%【AS】，8%【SV】"
+        },
+        {
+          "count": 4,
+          "style": 2,
+          "description": "35%【AS】，10%【SV】"
+        },
+        {
+          "count": 6,
+          "style": 3,
+          "description": "55%【AS】，12%【SV】"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919055,
+          "display_name": "卡特琳娜"
+        },
+        {
+          "chess_id": 919141,
+          "display_name": "凯隐"
+        },
+        {
+          "chess_id": 919164,
+          "display_name": "卡蜜尔"
+        },
+        {
+          "chess_id": 919233,
+          "display_name": "贝蕾亚"
+        },
+        {
+          "chess_id": 919234,
+          "display_name": "佛耶戈"
+        },
+        {
+          "chess_id": 919157,
+          "display_name": "亚索"
+        },
+        {
+          "chess_id": 919777,
+          "display_name": "永恩"
+        },
+        {
+          "chess_id": 919958,
+          "display_name": "史密奇"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Mosher19"
+    },
+    {
+      "trait_uid": "job_9",
+      "kind": "job",
+      "id": 9,
+      "key": "DA_Arcanist19",
+      "code": "xJ",
+      "name": "法师",
+      "other_names": [
+        "法师"
+      ],
+      "search_names": {
+        "CN": [
+          "法师"
+        ],
+        "US": [
+          "Arcanist"
+        ],
+        "TW": [
+          "奧術大師"
+        ]
+      },
+      "introduce": "你的队伍获得法术加成，【法师】获得更多。",
+      "levels": [
+        {
+          "count": 2,
+          "style": 1,
+          "description": "12%【AP】，【法师】获得25%【AP】"
+        },
+        {
+          "count": 4,
+          "style": 2,
+          "description": "18%【AP】，【法师】获得50%【AP】"
+        },
+        {
+          "count": 6,
+          "style": 3,
+          "description": "35%【AP】，【法师】获得80%【AP】"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919115,
+          "display_name": "吉格斯"
+        },
+        {
+          "chess_id": 919142,
+          "display_name": "佐伊"
+        },
+        {
+          "chess_id": 919001,
+          "display_name": "安妮"
+        },
+        {
+          "chess_id": 919030,
+          "display_name": "卡尔萨斯"
+        },
+        {
+          "chess_id": 919050,
+          "display_name": "斯维因"
+        },
+        {
+          "chess_id": 919800,
+          "display_name": "梅尔"
+        },
+        {
+          "chess_id": 919008,
+          "display_name": "弗拉基米尔"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Arcanist19"
+    },
+    {
+      "trait_uid": "job_10",
+      "kind": "job",
+      "id": 10,
+      "key": "DA_Frontman19",
+      "code": "xK",
+      "name": "主唱",
+      "other_names": [
+        "斗士"
+      ],
+      "search_names": {
+        "CN": [
+          "主唱",
+          "斗士"
+        ],
+        "US": [
+          "Frontman"
+        ],
+        "TW": [
+          "主唱"
+        ]
+      },
+      "introduce": "你的队伍获得100生命值。【主唱】获得更多(生命值高，肺活量才大……唱歌的【斗士】？)。当他们在战斗中首次施放技能后，该加成还会提升。",
+      "levels": [
+        {
+          "count": 2,
+          "style": 1,
+          "description": "15%【HP】，提升至25%【HP】"
+        },
+        {
+          "count": 4,
+          "style": 2,
+          "description": "22%【HP】，提升至40%【HP】"
+        },
+        {
+          "count": 6,
+          "style": 3,
+          "description": "35%【HP】，提升至60%【HP】"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919060,
+          "display_name": "伊莉丝"
+        },
+        {
+          "chess_id": 919875,
+          "display_name": "瑟提"
+        },
+        {
+          "chess_id": 919954,
+          "display_name": "可酷伯"
+        },
+        {
+          "chess_id": 919058,
+          "display_name": "雷克顿"
+        },
+        {
+          "chess_id": 919420,
+          "display_name": "俄洛伊"
+        },
+        {
+          "chess_id": 919003,
+          "display_name": "加里奥"
+        },
+        {
+          "chess_id": 919050,
+          "display_name": "斯维因"
+        },
+        {
+          "chess_id": 919102,
+          "display_name": "希瓦娜"
+        },
+        {
+          "chess_id": 919412,
+          "display_name": "锤石"
+        },
+        {
+          "chess_id": 919020,
+          "display_name": "努努和威朗普"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Frontman19"
+    },
+    {
+      "trait_uid": "job_11",
+      "kind": "job",
+      "id": 11,
+      "key": "DA_Collab19",
+      "code": "xL",
+      "name": "合奏",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "合奏"
+        ],
+        "US": [
+          "Collab"
+        ],
+        "TW": [
+          "合作"
+        ]
+      },
+      "introduce": "【娑娜】与其他音乐艺术家携手合作演出。【合奏】弈子在受到或造成8次伤害后，会【灵光一闪】，获得物理加成和法术加成。<br>在玩家对战期间每【灵光一闪】7次，就会获得【合奏】弈子的若干复制体。<br>每局游戏都会有不同的1组弈子获得【合奏】羁绊！",
+      "levels": [
+        {
+          "count": 3,
+          "style": 1,
+          "description": "获得12%【AD】【AP】物理加成和法术加成。"
+        },
+        {
+          "count": 5,
+          "style": 3,
+          "description": "获得25%【AD】【AP】物理加成和法术加成。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919037,
+          "display_name": "娑娜"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Collab19"
+    },
+    {
+      "trait_uid": "job_12",
+      "kind": "job",
+      "id": 12,
+      "key": "DA_Swiftstriker19",
+      "code": "xM",
+      "name": "迅击鼓手",
+      "other_names": [
+        "鼓手",
+        "迅击"
+      ],
+      "search_names": {
+        "CN": [
+          "迅击鼓手",
+          "鼓手",
+          "迅击"
+        ],
+        "US": [
+          "Swiftstriker"
+        ],
+        "TW": [
+          "迅捷先鋒"
+        ]
+      },
+      "introduce": "你的队伍获得10%攻击速度。<br>【迅击鼓手】每2秒还会再获得1层攻击速度，至多获得5层。",
+      "levels": [
+        {
+          "count": 2,
+          "style": 1,
+          "description": "每层5%【AS】"
+        },
+        {
+          "count": 3,
+          "style": 2,
+          "description": "每层8%【AS】"
+        },
+        {
+          "count": 4,
+          "style": 3,
+          "description": "每层15%【AS】"
+        },
+        {
+          "count": 5,
+          "style": 3,
+          "description": "每层22%【AS】"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919115,
+          "display_name": "吉格斯"
+        },
+        {
+          "chess_id": 919804,
+          "display_name": "芸阿娜"
+        },
+        {
+          "chess_id": 919022,
+          "display_name": "艾希"
+        },
+        {
+          "chess_id": 919024,
+          "display_name": "贾克斯"
+        },
+        {
+          "chess_id": 919432,
+          "display_name": "巴德"
+        },
+        {
+          "chess_id": 919010,
+          "display_name": "凯尔"
+        },
+        {
+          "chess_id": 919805,
+          "display_name": "洛克"
+        },
+        {
+          "chess_id": 919221,
+          "display_name": "泽丽"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Swiftstriker19"
+    },
+    {
+      "trait_uid": "job_13",
+      "kind": "job",
+      "id": 13,
+      "key": "DA_Juggernaut19",
+      "code": "xN",
+      "name": "主宰",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "主宰"
+        ],
+        "US": [
+          "Juggernaut"
+        ],
+        "TW": [
+          "重裝戰士"
+        ]
+      },
+      "introduce": "【主宰】获得伤害减免，且基于其已损失生命值而提升。",
+      "levels": [
+        {
+          "count": 2,
+          "style": 1,
+          "description": "18%【DR】至25%【DR】"
+        },
+        {
+          "count": 4,
+          "style": 2,
+          "description": "28%【DR】至35%【DR】"
+        },
+        {
+          "count": 6,
+          "style": 3,
+          "description": "35%【DR】至48%【DR】"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919002,
+          "display_name": "奥拉夫"
+        },
+        {
+          "chess_id": 919044,
+          "display_name": "塔里克"
+        },
+        {
+          "chess_id": 919001,
+          "display_name": "安妮"
+        },
+        {
+          "chess_id": 919079,
+          "display_name": "古拉加斯"
+        },
+        {
+          "chess_id": 919201,
+          "display_name": "布隆"
+        },
+        {
+          "chess_id": 919245,
+          "display_name": "艾克"
+        },
+        {
+          "chess_id": 919083,
+          "display_name": "约里克"
+        },
+        {
+          "chess_id": 919154,
+          "display_name": "扎克"
+        },
+        {
+          "chess_id": 919254,
+          "display_name": "蔚"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Juggernaut19"
+    },
+    {
+      "trait_uid": "job_14",
+      "kind": "job",
+      "id": 14,
+      "key": "DA_Prodigy19",
+      "code": "xO",
+      "name": "天才",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "天才"
+        ],
+        "US": [
+          "Prodigy"
+        ],
+        "TW": [
+          "不世之才"
+        ]
+      },
+      "introduce": "你的队伍获得1法力回复。【天才】获得更多。",
+      "levels": [
+        {
+          "count": 2,
+          "style": 1,
+          "description": "2【MANAREGEN】"
+        },
+        {
+          "count": 3,
+          "style": 2,
+          "description": "3【MANAREGEN】"
+        },
+        {
+          "count": 4,
+          "style": 2,
+          "description": "5【MANAREGEN】"
+        },
+        {
+          "count": 5,
+          "style": 3,
+          "description": "6【MANAREGEN】；生命值最低的友军治疗自身生命值，治疗量相当于【天才】造成的技能伤害的10%。"
+        }
+      ],
+      "units": [
+        {
+          "chess_id": 919518,
+          "display_name": "妮蔻"
+        },
+        {
+          "chess_id": 919099,
+          "display_name": "拉克丝"
+        },
+        {
+          "chess_id": 919090,
+          "display_name": "玛尔扎哈"
+        },
+        {
+          "chess_id": 919245,
+          "display_name": "艾克"
+        },
+        {
+          "chess_id": 919955,
+          "display_name": "拉露恩"
+        },
+        {
+          "chess_id": 919040,
+          "display_name": "迦娜"
+        }
+      ],
+      "icon_class": "custom-trait-DA_Prodigy19"
+    }
+  ]
+}

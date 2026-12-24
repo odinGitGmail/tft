@@ -1,0 +1,1363 @@
+"""S19 阵容主界面：欢迎页、预设反推和合奏推荐。"""
+
+from __future__ import annotations
+
+import sys
+
+from PySide6.QtCore import QMimeData, QPoint, QRect, QSize, Qt, QThread, QTimer, Signal
+from PySide6.QtGui import QColor, QDrag, QPainter, QPixmap
+from PySide6.QtSvg import QSvgRenderer
+from shiboken6 import isValid
+from PySide6.QtWidgets import (
+    QApplication,
+    QDialog,
+    QDialogButtonBox,
+    QFormLayout,
+    QFrame,
+    QGridLayout,
+    QHBoxLayout,
+    QLabel,
+    QLayout,
+    QLineEdit,
+    QMainWindow,
+    QMessageBox,
+    QPushButton,
+    QScrollArea,
+    QSizePolicy,
+    QStackedWidget,
+    QVBoxLayout,
+    QWidget,
+)
+
+from tft_app import APP_VERSION
+from tft_app.catalog import SONA_KEY, Catalog, PresetLineup, load_catalog, resolve_preset_lineup
+from tft_app.codes import decode_code, encode_codes
+from tft_app.paths import resource_dir
+from tft_app.preset import plan_preset
+from tft_app.score import board_traits, default_stars, format_trait_count, nonunique_active_names, score_board
+from tft_app.solver import plan_group
+from tft_app.state import (
+    apply_preset_overlay,
+    apply_strong_low_cost_stamp,
+    delete_preset_record,
+    drop_invalid_program_records,
+    find_user_lineup,
+    group_record,
+    load_state,
+    move_preset_order,
+    new_user_lineup,
+    new_user_preset,
+    prepend_preset_order,
+    save_group_boards,
+    save_state,
+    user_lineups_for,
+)
+from tft_app.updater import update_from_official
+
+COST_COLORS = {
+    1: "#8d8d8d",
+    2: "#2f9e44",
+    3: "#2f6fed",
+    4: "#9b59d0",
+    5: "#d4a017",
+    7: "#d4a017",
+}
+
+STYLE = """
+QMainWindow, QWidget { background: #140c22; color: #f4ead2; font-size: 14px; }
+QLabel { background: transparent; }
+QLineEdit { background: #221536; border: 1px solid #4a3568; border-radius: 8px; padding: 6px 8px; color: #f4ead2; }
+QFrame#picker { background: #1d1330; border: 1px solid #3a2a55; border-radius: 10px; }
+QFrame#pickCell { background: #221536; border: 2px solid #3a2a55; border-radius: 10px; }
+QFrame#pickCell[selected="true"] { border: 2px solid #f3d48a; background: #3a2758; }
+QFrame#chip { background: #2a1c40; border: 1px solid #6b3fa0; border-radius: 12px; }
+QPushButton { background: #c9a24a; color: #1a1020; border: none; border-radius: 8px; padding: 7px 12px; font-weight: 600; }
+QPushButton:hover { background: #e0bc67; }
+QPushButton#ghost { background: #2a1c40; color: #f4ead2; }
+QPushButton#cost { background: #2a1c40; color: #f4ead2; padding: 5px 10px; }
+QPushButton#cost[active="true"] { background: #d9f2d0; color: #1a1020; }
+QPushButton#copyIcon { background: #2a1c40; color: #f3d48a; border: 1px solid #6b3fa0; border-radius: 8px; padding: 0; font-size: 15px; font-weight: 700; }
+QPushButton#copyIcon:hover { background: #3a2758; color: #e0bc67; }
+QLabel#title { font-size: 26px; font-weight: 700; color: #f3d48a; }
+QLabel#muted { color: #cbb9e6; }
+QFrame#card { background: #1d1330; border: 1px solid #3d2b58; border-radius: 14px; }
+QScrollArea { border: none; }
+QMenuBar { background: #1d1330; color: #f4ead2; }
+QMenuBar::item { background: transparent; padding: 6px 12px; }
+QMenuBar::item:selected { background: #3a2758; }
+QMenu { background: #1d1330; color: #f4ead2; border: 1px solid #3a2a55; }
+QMenu::item:selected { background: #3a2758; }
+QLabel#presetName { background: transparent; font-size: 16px; font-weight: 700; color: #f3d48a; }
+QFrame#presetRow { background: #1d1330; border: none; border-radius: 10px; }
+"""
+
+
+class FlowLayout(QLayout):
+    """已选标签自动换行。"""
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self._items = []
+        self.setContentsMargins(0, 0, 0, 0)
+        self.setSpacing(6)
+
+    def addItem(self, item) -> None:
+        self._items.append(item)
+
+    def count(self) -> int:
+        return len(self._items)
+
+    def itemAt(self, index: int):
+        if 0 <= index < len(self._items):
+            return self._items[index]
+        return None
+
+    def takeAt(self, index: int):
+        if 0 <= index < len(self._items):
+            return self._items.pop(index)
+        return None
+
+    def expandingDirections(self):
+        return Qt.Orientation(0)
+
+    def hasHeightForWidth(self) -> bool:
+        return True
+
+    def heightForWidth(self, width: int) -> int:
+        return self._do_layout(QRect(0, 0, width, 0), True)
+
+    def setGeometry(self, rect: QRect) -> None:
+        super().setGeometry(rect)
+        self._do_layout(rect, False)
+
+    def sizeHint(self) -> QSize:
+        return self.minimumSize()
+
+    def minimumSize(self) -> QSize:
+        size = QSize()
+        for item in self._items:
+            size = size.expandedTo(item.minimumSize())
+        margins = self.contentsMargins()
+        size += QSize(margins.left() + margins.right(), margins.top() + margins.bottom())
+        return size
+
+    def _do_layout(self, rect: QRect, test_only: bool) -> int:
+        x = rect.x()
+        y = rect.y()
+        line_height = 0
+        for item in self._items:
+            hint = item.sizeHint()
+            next_x = x + hint.width() + self.spacing()
+            if next_x - self.spacing() > rect.right() and line_height > 0:
+                x = rect.x()
+                y = y + line_height + self.spacing()
+                next_x = x + hint.width() + self.spacing()
+                line_height = 0
+            if not test_only:
+                item.setGeometry(QRect(QPoint(x, y), hint))
+            x = next_x
+            line_height = max(line_height, hint.height())
+        return y + line_height - rect.y()
+
+
+class UpdateWorker(QThread):
+    finished_ok = Signal(str)
+    failed = Signal(str)
+
+    def run(self) -> None:
+        try:
+            message = update_from_official()
+        except Exception as exc:  # 网络和解析错误都回到界面提示
+            self.failed.emit(str(exc))
+            return
+        self.finished_ok.emit(message)
+
+
+class StarPortrait(QLabel):
+    clicked = Signal()
+
+    def mousePressEvent(self, event) -> None:
+        if event.button() == Qt.MouseButton.LeftButton:
+            self.clicked.emit()
+        super().mousePressEvent(event)
+
+
+class PresetRow(QFrame):
+    reordered = Signal(str, str)
+
+    def __init__(self, preset_id: str) -> None:
+        super().__init__()
+        self.preset_id = preset_id
+        self.setObjectName("presetRow")
+        self.setAcceptDrops(True)
+        self.setCursor(Qt.CursorShape.OpenHandCursor)
+        self._press_pos = None
+
+    def mousePressEvent(self, event) -> None:
+        if event.button() == Qt.MouseButton.LeftButton:
+            self._press_pos = event.position().toPoint()
+        super().mousePressEvent(event)
+
+    def mouseMoveEvent(self, event) -> None:
+        if self._press_pos is None or not (event.buttons() & Qt.MouseButton.LeftButton):
+            return
+        if (event.position().toPoint() - self._press_pos).manhattanLength() < QApplication.startDragDistance():
+            return
+        drag = QDrag(self)
+        mime = QMimeData()
+        mime.setText(self.preset_id)
+        drag.setMimeData(mime)
+        self.setCursor(Qt.CursorShape.ClosedHandCursor)
+        drag.exec(Qt.DropAction.MoveAction)
+        # 拖完后列表可能已经重建，旧行不能再改样式。
+        if isValid(self):
+            self.setCursor(Qt.CursorShape.OpenHandCursor)
+            self._press_pos = None
+
+    def dragEnterEvent(self, event) -> None:
+        if event.mimeData().hasText() and event.mimeData().text() != self.preset_id:
+            event.acceptProposedAction()
+
+    def dropEvent(self, event) -> None:
+        source_id = event.mimeData().text()
+        if source_id and source_id != self.preset_id:
+            self.reordered.emit(source_id, self.preset_id)
+            event.acceptProposedAction()
+
+
+class PickCell(QFrame):
+    clicked = Signal(str)
+
+    def __init__(self, unit_key: str) -> None:
+        super().__init__()
+        self.unit_key = unit_key
+        self.setObjectName("pickCell")
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setProperty("selected", False)
+
+    def mousePressEvent(self, event) -> None:
+        if event.button() == Qt.MouseButton.LeftButton:
+            self.clicked.emit(self.unit_key)
+        super().mousePressEvent(event)
+
+    def set_selected(self, selected: bool) -> None:
+        self.setProperty("selected", selected)
+        self.style().unpolish(self)
+        self.style().polish(self)
+
+
+class LineupDialog(QDialog):
+    def __init__(
+        self,
+        parent,
+        title: str = "",
+        code: str = "",
+        window_title: str = "录入阵容",
+        require_name: bool = False,
+    ) -> None:
+        super().__init__(parent)
+        self.require_name = require_name
+        self.setWindowTitle(window_title)
+        layout = QFormLayout(self)
+        self.title_edit = QLineEdit(title)
+        self.code_edit = QLineEdit(code)
+        layout.addRow("名称", self.title_edit)
+        layout.addRow("阵容码", self.code_edit)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
+        buttons.accepted.connect(self.accept)
+        buttons.rejected.connect(self.reject)
+        layout.addRow(buttons)
+
+    def values(self) -> tuple[str, str]:
+        title = self.title_edit.text().strip()
+        if not title and not self.require_name:
+            title = "我的阵容"
+        return title, self.code_edit.text().strip()
+
+
+class BoardCard(QFrame):
+    star_changed = Signal(str, int)
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.setObjectName("card")
+        self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Minimum)
+        self.layout_box = QVBoxLayout(self)
+        self.title = QLabel()
+        self.title.setStyleSheet("font-size: 18px; font-weight: 700; color: #f3d48a;")
+        self.meta = QLabel()
+        self.meta.setObjectName("muted")
+        self.note = QLabel()
+        self.note.setObjectName("muted")
+        self.note.setWordWrap(True)
+        self.traits_host = QWidget()
+        self.traits_box = QVBoxLayout(self.traits_host)
+        self.traits_box.setContentsMargins(0, 4, 0, 0)
+        self.traits_box.setSpacing(4)
+        self.units_row = QHBoxLayout()
+        self.copy_button = QPushButton("⧉")
+        self.copy_button.setObjectName("copyIcon")
+        self.copy_button.setToolTip("复制阵容码")
+        self.copy_button.setFixedSize(28, 28)
+        self.copy_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        header = QHBoxLayout()
+        header.addWidget(self.title)
+        header.addStretch()
+        header.addWidget(self.copy_button)
+        self.layout_box.addLayout(header)
+        self.layout_box.addWidget(self.meta)
+        self.layout_box.addLayout(self.units_row)
+        self.layout_box.addWidget(self.note)
+        self.layout_box.addWidget(self.traits_host)
+        self._code = ""
+        self.copy_button.clicked.connect(self._copy)
+
+    def _copy(self) -> None:
+        QApplication.clipboard().setText(self._code)
+
+    def show_board(self, catalog: Catalog, title: str, unit_keys: list[str], stars: dict, note: str, collab_keys: set[str], stored_code: str = "", portrait_size: int = 72) -> None:
+        self.title.setText(title)
+        units = []
+        missing = []
+        for key in unit_keys:
+            unit = catalog.unit(key)
+            if unit is None:
+                missing.append(key)
+            else:
+                units.append(unit)
+        while self.units_row.count():
+            item = self.units_row.takeAt(0)
+            widget = item.widget()
+            if widget:
+                widget.hide()
+                widget.setParent(None)
+                widget.deleteLater()
+        for unit in units:
+            star = int(stars.get(unit.key, 1) or 1)
+            cell = QWidget()
+            box = QVBoxLayout(cell)
+            box.setContentsMargins(4, 4, 4, 4)
+            portrait = StarPortrait()
+            portrait.setFixedSize(portrait_size, portrait_size)
+            portrait.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            portrait.setCursor(Qt.CursorShape.PointingHandCursor)
+            path = resource_dir() / "units" / f"{unit.chess_id}.jpg"
+            pixmap = QPixmap(str(path))
+            if pixmap.isNull():
+                portrait.setText(unit.name)
+                portrait.setStyleSheet("background:#2a1c40; border-radius:8px;")
+            else:
+                portrait.setPixmap(pixmap.scaled(portrait_size, portrait_size, Qt.AspectRatioMode.KeepAspectRatioByExpanding, Qt.TransformationMode.SmoothTransformation))
+            portrait.clicked.connect(lambda checked=False, key=unit.key, current=star: self.star_changed.emit(key, 1 if current >= 3 else current + 1))
+            name = QLabel(unit.name)
+            name.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            stars_label = QLabel("★" * star + "☆" * (3 - star))
+            stars_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            stars_label.setStyleSheet("color:#f3d48a;")
+            box.addWidget(portrait, alignment=Qt.AlignmentFlag.AlignCenter)
+            box.addWidget(name)
+            box.addWidget(stars_label)
+            self.units_row.addWidget(cell)
+        self.units_row.addStretch()
+        star_map = {unit.key: int(stars.get(unit.key, 1) or 1) for unit in units}
+        scored = score_board(catalog, units, star_map, collab_keys)
+        counts = board_traits(catalog, units, collab_keys, star_map)
+        self.meta.setText(
+            f"综合分 {scored.total:.0f}    DPS {scored.dps:.0f}    存活 {scored.seconds:.1f} 秒    {len(units)} 人"
+        )
+        extra = note
+        if scored.guest_label and scored.guest_label not in extra:
+            extra = (extra + " " if extra else "") + scored.guest_label
+        if missing:
+            extra = (extra + " " if extra else "") + "有弈子已不在当前数据里，这条记录仍保留。"
+        self.note.setText(extra)
+        self._fill_traits(catalog, counts)
+        self.setMinimumHeight(self.sizeHint().height())
+        if stored_code:
+            self._code = stored_code
+        else:
+            self._code = encode_codes([unit.tft_code for unit in units if unit.tft_code])
+
+    def _clear_traits(self) -> None:
+        while self.traits_box.count():
+            item = self.traits_box.takeAt(0)
+            widget = item.widget()
+            if widget:
+                widget.hide()
+                widget.setParent(None)
+                widget.deleteLater()
+
+    def _svg_pixmap(self, path, size: int) -> QPixmap:
+        """按屏幕倍率渲染完整 SVG，避免高分屏只画出一角。"""
+        renderer = QSvgRenderer(str(path))
+        if not renderer.isValid():
+            return QPixmap()
+        ratio = max(self.devicePixelRatioF(), 1.0)
+        screen = QApplication.primaryScreen()
+        if screen is not None:
+            ratio = max(ratio, screen.devicePixelRatio())
+        pixel = max(1, int(round(size * ratio)))
+        pixmap = QPixmap(pixel, pixel)
+        pixmap.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(pixmap)
+        renderer.render(painter)
+        painter.end()
+        pixmap.setDevicePixelRatio(ratio)
+        return pixmap
+
+    def _tint_pixmap(self, pixmap: QPixmap, color: str) -> QPixmap:
+        """单色羁绊图标按激活状态着色，并保留原来的缩放倍率。"""
+        tinted = QPixmap(pixmap.size())
+        tinted.setDevicePixelRatio(pixmap.devicePixelRatio())
+        tinted.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(tinted)
+        painter.drawPixmap(0, 0, pixmap)
+        painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_SourceIn)
+        painter.fillRect(tinted.rect(), QColor(color))
+        painter.end()
+        return tinted
+
+    def _trait_icon(self, catalog: Catalog, name: str, active: bool, size: int = 22) -> QLabel:
+        icon = QLabel()
+        icon.setFixedSize(size, size)
+        icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        info = catalog.traits.get(name)
+        path = resource_dir() / "traits" / f"{info.key}.svg" if info and info.key else None
+        pixmap = self._svg_pixmap(path, size) if path and path.exists() else QPixmap()
+        color = "#f3d48a" if active else "#6f6288"
+        if pixmap.isNull():
+            icon.setText("◆")
+            icon.setStyleSheet(f"color:{color};")
+        else:
+            icon.setPixmap(self._tint_pixmap(pixmap, color))
+        return icon
+
+    def _trait_row(self, catalog: Catalog, name: str, count: int, active: bool) -> QWidget:
+        row = QWidget()
+        line = QHBoxLayout(row)
+        line.setContentsMargins(0, 0, 0, 0)
+        line.setSpacing(8)
+        line.addWidget(self._trait_icon(catalog, name, active), 0, Qt.AlignmentFlag.AlignVCenter)
+        text = QLabel(format_trait_count(name, count))
+        text.setStyleSheet("font-size: 16px; font-weight: 700; color: #f4ead2;" if active else "font-size: 16px; color: #8f7eaa;")
+        text.setAlignment(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft)
+        line.addWidget(text, 0, Qt.AlignmentFlag.AlignVCenter)
+        line.addStretch()
+        return row
+
+    def _fill_traits(self, catalog: Catalog, counts: dict) -> None:
+        """羁绊竖排显示：已激活在上，未激活在最下面。"""
+        self._clear_traits()
+        active_names = nonunique_active_names(catalog, counts)
+        for name in active_names:
+            self.traits_box.addWidget(self._trait_row(catalog, name, counts.get(name, 0), True))
+        inactive = []
+        for name, count in sorted(counts.items()):
+            info = catalog.traits.get(name)
+            if info is not None and info.unique:
+                continue
+            need = info.min_count if info else 1
+            if 0 < count < need:
+                inactive.append((name, count))
+        if inactive:
+            title = QLabel("未激活")
+            title.setObjectName("muted")
+            title.setStyleSheet("font-size: 14px; color: #8f7eaa; margin-top: 4px;")
+            self.traits_box.addWidget(title)
+            for name, count in inactive:
+                self.traits_box.addWidget(self._trait_row(catalog, name, count, False))
+        self.traits_host.adjustSize()
+        self.updateGeometry()
+
+
+class MainWindow(QMainWindow):
+    def __init__(self) -> None:
+        super().__init__()
+        self.setWindowTitle(f"云顶 S19 阵容 {APP_VERSION}")
+        self.resize(1680, 900)
+        self.catalog = load_catalog()
+        self.state = load_state()
+        apply_strong_low_cost_stamp(self.catalog, self.state)
+        apply_preset_overlay(self.catalog, self.state)
+        save_state(self.state)
+        removed = drop_invalid_program_records(self.catalog, self.state)
+        if removed:
+            save_state(self.state)
+        self.current_group_id = 0
+        self.selected_keys: list[str] = []
+        self.pick_cells: dict[str, PickCell] = {}
+        self.cost_filter = 0
+        self.cost_buttons: dict[int, QPushButton] = {}
+        self.worker: UpdateWorker | None = None
+        self.preset_cache: dict[str, list] = {}
+        self.current_preset_id = ""
+        self.preset_stars: dict[str, dict[str, int]] = {}
+
+        self._build_menu()
+        shell = QWidget()
+        self.setCentralWidget(shell)
+        shell_layout = QVBoxLayout(shell)
+        self.stack = QStackedWidget()
+        self.stack.addWidget(self._build_welcome_page())
+        collab_page = QWidget()
+        outer = QVBoxLayout(collab_page)
+        body = QHBoxLayout()
+        left = QVBoxLayout()
+        left_title = QLabel("本局合奏弈子")
+        left_title.setStyleSheet("font-size: 18px; font-weight: 700;")
+        hint = QLabel("按局内合奏羁绊名单点选。娑娜固定加入大成盘。至少选 3 个后按确定。点补全会直接出该套推荐。")
+        hint.setObjectName("muted")
+        hint.setWordWrap(True)
+        self.pick_count = QLabel("0 已选")
+        self.pick_count.setObjectName("muted")
+        title_row = QHBoxLayout()
+        title_row.addWidget(left_title)
+        title_row.addStretch()
+        title_row.addWidget(self.pick_count)
+
+        self.chip_host = QWidget()
+        self.chip_layout = FlowLayout(self.chip_host)
+        chip_row = QHBoxLayout()
+        chip_row.addWidget(self.chip_host, 1)
+        self.clear_button = QPushButton("清除")
+        self.clear_button.setObjectName("ghost")
+        self.clear_button.clicked.connect(self._clear_selection)
+        chip_row.addWidget(self.clear_button, alignment=Qt.AlignmentFlag.AlignTop)
+
+        search_row = QHBoxLayout()
+        self.search = QLineEdit()
+        self.search.setPlaceholderText("棋子名 / 简称 / 拼音，如 bd、死歌")
+        self.search.textChanged.connect(self._refresh_picker_visibility)
+        search_row.addWidget(self.search, 1)
+
+        import_row = QHBoxLayout()
+        self.code_import = QLineEdit()
+        self.code_import.setPlaceholderText("粘贴阵容码，导入合奏弈子")
+        self.code_import.returnPressed.connect(self._import_lineup_code)
+        self.import_button = QPushButton("导入")
+        self.import_button.setObjectName("ghost")
+        self.import_button.clicked.connect(self._import_lineup_code)
+        import_row.addWidget(self.code_import, 1)
+        import_row.addWidget(self.import_button)
+
+        cost_row = QHBoxLayout()
+        for price, label in ((0, "全部"), (1, "1 费"), (2, "2 费"), (3, "3 费"), (4, "4 费"), (5, "5 费"), (7, "7 费")):
+            button = QPushButton(label)
+            button.setObjectName("cost")
+            button.setProperty("active", price == 0)
+            button.clicked.connect(lambda _checked=False, value=price: self._set_cost_filter(value))
+            self.cost_buttons[price] = button
+            cost_row.addWidget(button)
+        cost_row.addStretch()
+
+        picker_host = QFrame()
+        picker_host.setObjectName("picker")
+        picker_layout = QVBoxLayout(picker_host)
+        self.pick_grid = QGridLayout()
+        self.pick_grid.setSpacing(8)
+        picker_layout.addLayout(self.pick_grid)
+        picker_layout.addStretch()
+        picker_scroll = QScrollArea()
+        picker_scroll.setWidgetResizable(True)
+        picker_scroll.setWidget(picker_host)
+        picker_scroll.setMinimumHeight(420)
+
+        self.complete_title = QLabel("补全合奏名单")
+        self.complete_title.setStyleSheet("font-weight: 700;")
+        self.complete_host = QWidget()
+        self.complete_layout = QVBoxLayout(self.complete_host)
+        self.complete_layout.setContentsMargins(0, 0, 0, 0)
+        complete_scroll = QScrollArea()
+        complete_scroll.setWidgetResizable(True)
+        complete_scroll.setWidget(self.complete_host)
+        complete_scroll.setMaximumHeight(168)
+
+        button_row = QHBoxLayout()
+        self.confirm_button = QPushButton("确定")
+        self.confirm_button.clicked.connect(self._confirm_selection)
+        button_row.addWidget(self.confirm_button)
+        button_row.addStretch()
+
+        left.addLayout(title_row)
+        left.addWidget(hint)
+        left.addLayout(chip_row)
+        left.addLayout(search_row)
+        left.addLayout(import_row)
+        left.addLayout(cost_row)
+        left.addWidget(picker_scroll, 1)
+        left.addWidget(self.complete_title)
+        left.addWidget(complete_scroll)
+        left.addLayout(button_row)
+        body.addLayout(left, 2)
+
+        right_host = QWidget()
+        self.collab_right_host = right_host
+        self.right = QVBoxLayout(right_host)
+        self.right.addStretch()
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setWidget(right_host)
+        body.addWidget(scroll, 3)
+        outer.addLayout(body)
+        self.stack.addWidget(collab_page)
+        self.stack.addWidget(self._build_preset_list_page())
+        self.stack.addWidget(self._build_preset_detail_page())
+        shell_layout.addWidget(self.stack, 1)
+        self._show_welcome()
+        self._fill_picker()
+        self._refresh_selection_view()
+        self._show_right_hint("先在左侧点选合奏弈子，再按确定。")
+        if self.catalog.warnings:
+            self.statusBar().showMessage("；".join(self.catalog.warnings[:3]))
+
+    def _build_menu(self) -> None:
+        menu = self.menuBar()
+        lineup_menu = menu.addMenu("阵容")
+        preset_action = lineup_menu.addAction("预设阵容")
+        preset_action.triggered.connect(self._show_preset_list)
+        collab_action = lineup_menu.addAction("合奏")
+        collab_action.triggered.connect(self._show_collab)
+        help_menu = menu.addMenu("帮助")
+        self.update_action = help_menu.addAction("更新")
+        self.update_action.triggered.connect(self._start_update)
+
+    def _build_welcome_page(self) -> QWidget:
+        page = QWidget()
+        box = QVBoxLayout(page)
+        box.addStretch()
+        title = QLabel("欢迎使用云顶 S19 阵容")
+        title.setObjectName("title")
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        box.addWidget(title)
+        box.addStretch()
+        return page
+
+    def _portrait_label(self, unit, size: int = 56) -> QLabel:
+        portrait = QLabel()
+        portrait.setFixedSize(size, size)
+        portrait.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        path = resource_dir() / "units" / f"{unit.chess_id}.jpg"
+        pixmap = QPixmap(str(path))
+        if pixmap.isNull():
+            portrait.setText(unit.name)
+            portrait.setStyleSheet("background:#2a1c40; border-radius:8px;")
+        else:
+            portrait.setPixmap(pixmap.scaled(size, size, Qt.AspectRatioMode.KeepAspectRatioByExpanding, Qt.TransformationMode.SmoothTransformation))
+        portrait.setToolTip(unit.name)
+        return portrait
+
+    def _build_preset_list_page(self) -> QWidget:
+        page = QWidget()
+        box = QVBoxLayout(page)
+        top = QHBoxLayout()
+        hint = QLabel("点详情查看终局和过渡。拖拽这一行可以调整顺序。")
+        hint.setObjectName("muted")
+        add_button = QPushButton("新增")
+        add_button.clicked.connect(self._add_preset)
+        top.addWidget(hint)
+        top.addStretch()
+        top.addWidget(add_button)
+        box.addLayout(top)
+        host = QWidget()
+        self.preset_list_layout = QVBoxLayout(host)
+        self.preset_list_layout.setContentsMargins(0, 0, 0, 0)
+        self.preset_list_layout.setSpacing(8)
+        self._fill_preset_list()
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setWidget(host)
+        box.addWidget(scroll, 1)
+        return page
+
+    def _fill_preset_list(self) -> None:
+        while self.preset_list_layout.count():
+            item = self.preset_list_layout.takeAt(0)
+            widget = item.widget()
+            if widget:
+                widget.deleteLater()
+        for preset in self.catalog.presets:
+            row = PresetRow(preset.id)
+            row.reordered.connect(self._reorder_preset)
+            line = QHBoxLayout(row)
+            line.setContentsMargins(28, 10, 16, 10)
+            name = QLabel(preset.name)
+            name.setObjectName("presetName")
+            name.setFixedWidth(140)
+            name.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+            name.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+            line.addWidget(name)
+            line.addSpacing(56)
+            portraits = QHBoxLayout()
+            portraits.setContentsMargins(0, 0, 0, 0)
+            portraits.setSpacing(6)
+            for key in preset.keys:
+                unit = self.catalog.units.get(key)
+                if unit is None:
+                    continue
+                portrait = self._portrait_label(unit, 52)
+                portrait.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+                portraits.addWidget(portrait)
+            portraits.addStretch()
+            line.addLayout(portraits, 1)
+            actions = QVBoxLayout()
+            actions.setContentsMargins(0, 0, 0, 0)
+            actions.setSpacing(6)
+            detail = QPushButton("详情")
+            detail.clicked.connect(lambda _checked=False, preset_id=preset.id: self._show_preset_detail(preset_id))
+            delete = QPushButton("删除")
+            delete.setObjectName("ghost")
+            delete.clicked.connect(lambda _checked=False, preset_id=preset.id: self._delete_preset(preset_id))
+            actions.addWidget(detail)
+            actions.addWidget(delete)
+            line.addLayout(actions)
+            self.preset_list_layout.addWidget(row)
+        self.preset_list_layout.addStretch()
+
+    def _build_preset_detail_page(self) -> QWidget:
+        page = QWidget()
+        box = QVBoxLayout(page)
+        top = QHBoxLayout()
+        back = QPushButton("返回列表")
+        back.setObjectName("ghost")
+        back.clicked.connect(self._show_preset_list)
+        self.preset_detail_title = QLabel()
+        self.preset_detail_title.setStyleSheet("font-size: 18px; font-weight: 700;")
+        left_head = QHBoxLayout()
+        left_head.setContentsMargins(0, 0, 0, 0)
+        left_head.addWidget(self.preset_detail_title)
+        left_head.addStretch()
+        left_head.addWidget(back)
+        right_head = QWidget()
+        top.addLayout(left_head, 1)
+        top.addWidget(right_head, 1)
+        box.addLayout(top)
+        body = QHBoxLayout()
+        left_host = QWidget()
+        self.preset_left_host = left_host
+        self.preset_left = QVBoxLayout(left_host)
+        right_host = QWidget()
+        self.preset_right_host = right_host
+        self.preset_right = QVBoxLayout(right_host)
+        left_scroll = QScrollArea()
+        left_scroll.setWidgetResizable(True)
+        left_scroll.setWidget(left_host)
+        right_scroll = QScrollArea()
+        right_scroll.setWidgetResizable(True)
+        right_scroll.setWidget(right_host)
+        body.addWidget(left_scroll, 1)
+        body.addWidget(right_scroll, 1)
+        box.addLayout(body, 1)
+        return page
+
+    def _fit_scroll_host(self, host: QWidget, layout) -> None:
+        """卡片变高后，让滚动区域按内容高度撑开，避免互相重叠。"""
+        height = layout.contentsMargins().top() + layout.contentsMargins().bottom()
+        for index in range(layout.count()):
+            item = layout.itemAt(index)
+            widget = item.widget()
+            if widget is not None:
+                height += max(widget.minimumHeight(), widget.sizeHint().height(), widget.height())
+            else:
+                height += item.sizeHint().height()
+            if index:
+                height += layout.spacing()
+        host.setMinimumHeight(max(height, 1))
+        host.updateGeometry()
+
+    def _clear_layout(self, layout) -> None:
+        while layout.count():
+            item = layout.takeAt(0)
+            widget = item.widget()
+            if widget:
+                widget.hide()
+                widget.setParent(None)
+                widget.deleteLater()
+
+    def _preset_by_id(self, preset_id: str) -> PresetLineup | None:
+        for preset in self.catalog.presets:
+            if preset.id == preset_id:
+                return preset
+        return None
+
+    def _ensure_preset_boards(self, preset: PresetLineup) -> list:
+        cached = self.preset_cache.get(preset.id)
+        if cached:
+            return cached
+        planned = plan_preset(self.catalog, preset.keys)
+        boards = []
+        for board in planned:
+            units = [self.catalog.units[key] for key in board.unit_keys if key in self.catalog.units]
+            boards.append(
+                {
+                    "kind": board.kind,
+                    "title": board.title,
+                    "unit_keys": board.unit_keys,
+                    "note": board.note,
+                    "stars": default_stars(units, False),
+                }
+            )
+        self.preset_cache[preset.id] = boards
+        return boards
+
+    def _show_welcome(self) -> None:
+        self.stack.setCurrentIndex(0)
+        self.statusBar().clearMessage()
+
+    def _show_collab(self) -> None:
+        self.stack.setCurrentIndex(1)
+        self.statusBar().showMessage("点选合奏弈子后按确定。推荐结果会保存，下次直接打开。")
+
+    def _show_preset_list(self) -> None:
+        self.stack.setCurrentIndex(2)
+        self.statusBar().showMessage("点详情查看终局和反推过渡。")
+
+    def _show_preset_detail(self, preset_id: str) -> None:
+        preset = self._preset_by_id(preset_id)
+        if preset is None:
+            return
+        self.current_preset_id = preset.id
+        self.preset_detail_title.setText(preset.name)
+        self.stack.setCurrentIndex(3)
+        self._render_preset_detail()
+        self.statusBar().showMessage(f"已打开预设「{preset.name}」。")
+
+    def _render_preset_detail(self) -> None:
+        preset = self._preset_by_id(self.current_preset_id)
+        if preset is None:
+            return
+        self._clear_layout(self.preset_left)
+        self._clear_layout(self.preset_right)
+        boards = self._ensure_preset_boards(preset)
+        for board in boards:
+            card = BoardCard()
+            stars = dict(board.get("stars") or {})
+            stored = self.preset_stars.get(f"{preset.id}:{board['kind']}")
+            if stored:
+                stars.update(stored)
+            card.show_board(
+                self.catalog,
+                board.get("title") or board.get("kind"),
+                board.get("unit_keys") or [],
+                stars,
+                board.get("note") or "",
+                set(),
+                preset.code if board.get("kind") == "final" else "",
+                56,
+            )
+            card.star_changed.connect(
+                lambda key, star, kind=board["kind"]: self._change_preset_star(kind, key, star)
+            )
+            if board.get("kind") == "final":
+                self.preset_left.addWidget(card)
+            else:
+                self.preset_right.addWidget(card)
+        self.preset_left.addStretch()
+        self.preset_right.addStretch()
+        self._fit_scroll_host(self.preset_left_host, self.preset_left)
+        self._fit_scroll_host(self.preset_right_host, self.preset_right)
+
+    def _add_preset(self) -> None:
+        dialog = LineupDialog(self, window_title="新增阵容", require_name=True)
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return
+        name, code = dialog.values()
+        if not name:
+            QMessageBox.warning(self, "名称无效", "请填写名称")
+            return
+        preset, warning = resolve_preset_lineup(self.catalog.by_code, "pending", name, code)
+        if preset is None:
+            QMessageBox.warning(self, "阵容码无效", warning)
+            return
+        record = new_user_preset(name, code)
+        self.state.setdefault("user_presets", []).insert(0, record)
+        prepend_preset_order(self.state, self.catalog, record["id"])
+        save_state(self.state)
+        apply_preset_overlay(self.catalog, self.state)
+        self._fill_preset_list()
+        self.statusBar().showMessage(f"已新增阵容「{name}」。")
+
+    def _delete_preset(self, preset_id: str) -> None:
+        preset = self._preset_by_id(preset_id)
+        if preset is None:
+            return
+        answer = QMessageBox.question(self, "删除阵容", "删除这套阵容？")
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+        delete_preset_record(self.state, self.catalog, preset_id)
+        save_state(self.state)
+        apply_preset_overlay(self.catalog, self.state)
+        self.preset_cache.pop(preset_id, None)
+        if self.current_preset_id == preset_id:
+            self.current_preset_id = ""
+        self._fill_preset_list()
+        self.statusBar().showMessage(f"已删除阵容「{preset.name}」。")
+
+    def _reorder_preset(self, source_id: str, target_id: str) -> None:
+        move_preset_order(self.state, self.catalog, source_id, target_id)
+        save_state(self.state)
+        apply_preset_overlay(self.catalog, self.state)
+        # 等拖拽事件结束再重建列表，避免拖着的那一行被提前删掉。
+        QTimer.singleShot(0, self._fill_preset_list)
+        self.statusBar().showMessage("已调整阵容顺序。")
+
+    def _change_preset_star(self, kind: str, unit_key: str, star: int) -> None:
+        preset = self._preset_by_id(self.current_preset_id)
+        if preset is None:
+            return
+        stamp = f"{preset.id}:{kind}"
+        stars = dict(self.preset_stars.get(stamp) or {})
+        stars[unit_key] = star
+        self.preset_stars[stamp] = stars
+        self._render_preset_detail()
+
+    def _fill_picker(self) -> None:
+        while self.pick_grid.count():
+            item = self.pick_grid.takeAt(0)
+            widget = item.widget()
+            if widget:
+                widget.deleteLater()
+        self.pick_cells = {}
+        columns = 4
+        for index, unit in enumerate(self.catalog.picker_units()):
+            cell = PickCell(unit.key)
+            box = QVBoxLayout(cell)
+            box.setContentsMargins(6, 6, 6, 6)
+            portrait_host = QWidget()
+            portrait_host.setFixedSize(68, 68)
+            portrait = QLabel(portrait_host)
+            portrait.setGeometry(0, 0, 68, 68)
+            portrait.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            portrait.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+            path = resource_dir() / "units" / f"{unit.chess_id}.jpg"
+            pixmap = QPixmap(str(path))
+            if pixmap.isNull():
+                portrait.setText(unit.name)
+            else:
+                portrait.setPixmap(
+                    pixmap.scaled(68, 68, Qt.AspectRatioMode.KeepAspectRatioByExpanding, Qt.TransformationMode.SmoothTransformation)
+                )
+            badge = QLabel(str(unit.price), portrait_host)
+            badge.setGeometry(2, 2, 18, 18)
+            badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            badge.setStyleSheet(
+                f"background:{COST_COLORS.get(unit.price, '#8d8d8d')}; color:white; border-radius:9px; font-size:11px; font-weight:700;"
+            )
+            badge.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+            name = QLabel(unit.name)
+            name.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            name.setWordWrap(True)
+            name.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+            box.addWidget(portrait_host, alignment=Qt.AlignmentFlag.AlignCenter)
+            box.addWidget(name)
+            cell.clicked.connect(self._toggle_pick)
+            cell.set_selected(unit.key in self.selected_keys)
+            self.pick_cells[unit.key] = cell
+            self.pick_grid.addWidget(cell, index // columns, index % columns)
+        self._refresh_picker_visibility()
+        self._refresh_pick_count()
+
+    def _refresh_picker_visibility(self) -> None:
+        keyword = self.search.text()
+        visible_index = 0
+        columns = 4
+        for unit in self.catalog.picker_units():
+            cell = self.pick_cells.get(unit.key)
+            if cell is None:
+                continue
+            visible = unit.matches(keyword) and (self.cost_filter == 0 or unit.price == self.cost_filter)
+            cell.setVisible(visible)
+            if visible:
+                self.pick_grid.addWidget(cell, visible_index // columns, visible_index % columns)
+                visible_index += 1
+
+    def _set_cost_filter(self, price: int) -> None:
+        self.cost_filter = price
+        for value, button in self.cost_buttons.items():
+            button.setProperty("active", value == price)
+            button.style().unpolish(button)
+            button.style().polish(button)
+        self._refresh_picker_visibility()
+
+    def _refresh_pick_count(self) -> None:
+        self.pick_count.setText(f"{len(self.selected_keys)} 已选")
+
+    def _refresh_chips(self) -> None:
+        while self.chip_layout.count():
+            item = self.chip_layout.takeAt(0)
+            widget = item.widget()
+            if widget:
+                widget.deleteLater()
+        for key in self.selected_keys:
+            unit = self.catalog.unit(key)
+            if unit is None:
+                continue
+            chip = QFrame()
+            chip.setObjectName("chip")
+            row = QHBoxLayout(chip)
+            row.setContentsMargins(6, 2, 4, 2)
+            label = QLabel(unit.name)
+            close_button = QPushButton("×")
+            close_button.setObjectName("ghost")
+            close_button.setFixedSize(22, 22)
+            close_button.clicked.connect(lambda _checked=False, unit_key=key: self._toggle_pick(unit_key))
+            row.addWidget(label)
+            row.addWidget(close_button)
+            self.chip_layout.addWidget(chip)
+        self.chip_host.setMinimumHeight(36 if self.selected_keys else 8)
+
+    def _refresh_complete_list(self) -> None:
+        while self.complete_layout.count():
+            item = self.complete_layout.takeAt(0)
+            widget = item.widget()
+            if widget:
+                widget.deleteLater()
+        matched = self.catalog.match_groups(self.selected_keys) if self.selected_keys else []
+        self.complete_title.setText(f"补全合奏名单    匹配 {len(matched)} 组" if self.selected_keys else "补全合奏名单")
+        for group in matched:
+            remain = [name for key, name in zip(group.keys, group.names) if key not in self.selected_keys]
+            row = QHBoxLayout()
+            text = QLabel("、".join(remain) if remain else "已选齐这套合奏")
+            text.setWordWrap(True)
+            button = QPushButton("补全")
+            button.setObjectName("ghost")
+            button.clicked.connect(lambda _checked=False, group_id=group.id: self._complete_group(group_id))
+            host = QWidget()
+            row.addWidget(text, 1)
+            row.addWidget(button)
+            host.setLayout(row)
+            self.complete_layout.addWidget(host)
+
+    def _refresh_selection_view(self) -> None:
+        self._refresh_pick_count()
+        self._refresh_chips()
+        self._refresh_complete_list()
+        for key, cell in self.pick_cells.items():
+            cell.set_selected(key in self.selected_keys)
+
+    def _toggle_pick(self, unit_key: str) -> None:
+        if unit_key in self.selected_keys:
+            self.selected_keys.remove(unit_key)
+        else:
+            self.selected_keys.append(unit_key)
+        self._refresh_selection_view()
+
+    def _complete_group(self, group_id: int) -> None:
+        group = self.catalog.group(group_id)
+        if group is None:
+            return
+        for key in group.keys:
+            if key not in self.selected_keys:
+                self.selected_keys.append(key)
+        self.current_group_id = group_id
+        self._refresh_selection_view()
+        self._render_group()
+        self.statusBar().showMessage(f"已补全第 {group_id} 套合奏，并直接给出推荐。")
+
+    def _clear_selection(self) -> None:
+        self.selected_keys = []
+        self.current_group_id = 0
+        self._refresh_selection_view()
+        self._show_right_hint("先在左侧点选合奏弈子，再按确定。")
+
+    def _import_lineup_code(self) -> None:
+        text = self.code_import.text().strip()
+        try:
+            tft_codes = decode_code(text)
+        except ValueError as exc:
+            QMessageBox.warning(self, "阵容码无效", str(exc))
+            return
+        selected, ignored = self.catalog.picker_keys_from_codes(tft_codes)
+        self.selected_keys = selected
+        self.current_group_id = 0
+        self._refresh_selection_view()
+        if ignored:
+            QMessageBox.information(self, "已忽略部分弈子", "这些不在合奏头像墙上，未导入：\n" + "、".join(ignored))
+        matched = self.catalog.match_groups(selected) if len(selected) >= 3 else []
+        if len(matched) == 1:
+            self.current_group_id = matched[0].id
+            self._render_group()
+            self.statusBar().showMessage(f"已从阵容码导入 {len(selected)} 个合奏弈子，并直接给出第 {matched[0].id} 套推荐。")
+            return
+        self._show_right_hint("已导入合奏弈子，确认后按确定。")
+        self.statusBar().showMessage(f"已从阵容码导入 {len(selected)} 个合奏弈子，确认后按确定。")
+
+    def _confirm_selection(self) -> None:
+        if len(self.selected_keys) < 3:
+            QMessageBox.information(self, "提示", "至少选 3 个")
+            return
+        matched = self.catalog.match_groups(self.selected_keys)
+        if not matched:
+            QMessageBox.information(self, "提示", "没有匹配的合奏组合")
+            self.current_group_id = 0
+            self._show_right_hint("没有匹配的合奏组合，请重新点选。")
+            return
+        if len(matched) == 1:
+            self.current_group_id = matched[0].id
+            self._render_group()
+            return
+        self.current_group_id = 0
+        self._render_candidates(matched)
+
+    def _show_right_hint(self, text: str) -> None:
+        self._clear_right()
+        hint = QLabel(text)
+        hint.setObjectName("muted")
+        hint.setWordWrap(True)
+        self.right.addWidget(hint)
+        self.right.addStretch()
+        self._fit_scroll_host(self.collab_right_host, self.right)
+
+    def _render_candidates(self, groups) -> None:
+        self._clear_right()
+        heading = QLabel("匹配到多套合奏，请再选一次")
+        heading.setStyleSheet("font-size: 18px; font-weight: 700;")
+        self.right.addWidget(heading)
+        for group in groups:
+            button = QPushButton("、".join(group.names))
+            button.setObjectName("ghost")
+            button.clicked.connect(lambda _checked=False, group_id=group.id: self._choose_group(group_id))
+            self.right.addWidget(button)
+        self.right.addStretch()
+        self._fit_scroll_host(self.collab_right_host, self.right)
+
+    def _choose_group(self, group_id: int) -> None:
+        self.current_group_id = group_id
+        self._render_group()
+
+    def _clear_right(self) -> None:
+        while self.right.count():
+            item = self.right.takeAt(0)
+            widget = item.widget()
+            if widget:
+                widget.hide()
+                widget.setParent(None)
+                widget.deleteLater()
+
+    def _same_ten_pop(self, recommended: dict | None, custom: dict | None) -> bool:
+        """推荐和自定义的弈子、星级都一样时，不必重复显示自定义。"""
+        if not recommended or not custom:
+            return False
+        left_keys = list(recommended.get("unit_keys") or [])
+        right_keys = list(custom.get("unit_keys") or [])
+        if sorted(left_keys) != sorted(right_keys):
+            return False
+        return self._board_stars(recommended) == self._board_stars(custom)
+
+    def _board_stars(self, board: dict) -> dict:
+        keys = board.get("unit_keys") or []
+        stored = dict(board.get("stars") or {})
+        units = [self.catalog.units[key] for key in keys if key in self.catalog.units]
+        ten_pop = SONA_KEY in keys
+        defaults = default_stars(units, ten_pop)
+        for key, star in defaults.items():
+            stored.setdefault(key, star)
+        return stored
+
+    def _ensure_boards(self, group) -> dict:
+        record = group_record(self.state, group.id)
+        if record:
+            return record
+        planned = plan_group(self.catalog, group)
+        boards = []
+        for board in planned:
+            units = [self.catalog.units[key] for key in board.unit_keys if key in self.catalog.units]
+            boards.append(
+                {
+                    "kind": board.kind,
+                    "title": board.title,
+                    "unit_keys": board.unit_keys,
+                    "note": board.note,
+                    "stars": default_stars(units, SONA_KEY in board.unit_keys),
+                }
+            )
+        save_group_boards(self.state, group, boards)
+        save_state(self.state)
+        return group_record(self.state, group.id) or {}
+
+    def _render_group(self) -> None:
+        group = self.catalog.group(self.current_group_id)
+        if group is None:
+            return
+        record = self._ensure_boards(group)
+        self._clear_right()
+        heading = QLabel(f"第 {group.id} 套  " + "、".join(group.names))
+        heading.setStyleSheet("font-size: 18px; font-weight: 700;")
+        self.right.addWidget(heading)
+        collab_keys = self.catalog.collab_keys(group)
+        boards = record.get("boards") or {}
+        hide_custom = self._same_ten_pop(boards.get("endgame"), boards.get("custom"))
+        for kind in ("transition", "smeech", "endgame", "custom"):
+            if kind == "custom" and hide_custom:
+                continue
+            board = boards.get(kind)
+            if not board:
+                continue
+            card = BoardCard()
+            card.show_board(
+                self.catalog,
+                board.get("title") or kind,
+                board.get("unit_keys") or [],
+                self._board_stars(board),
+                board.get("note") or "",
+                collab_keys,
+            )
+            card.star_changed.connect(lambda key, star, kind=kind: self._change_program_star(kind, key, star))
+            self.right.addWidget(card)
+
+        own_title = QLabel("我的阵容")
+        own_title.setStyleSheet("font-size: 18px; font-weight: 700; margin-top: 8px;")
+        self.right.addWidget(own_title)
+        add_button = QPushButton("录入阵容码")
+        add_button.clicked.connect(self._add_lineup)
+        self.right.addWidget(add_button, alignment=Qt.AlignmentFlag.AlignLeft)
+        for lineup in user_lineups_for(self.state, group.id):
+            self.right.addWidget(self._user_card(group, lineup, collab_keys))
+        self.right.addStretch()
+        self._fit_scroll_host(self.collab_right_host, self.right)
+
+    def _user_card(self, group, lineup: dict, collab_keys: set[str]) -> QWidget:
+        host = QWidget()
+        box = QVBoxLayout(host)
+        box.setContentsMargins(0, 0, 0, 0)
+        keys = []
+        missing = False
+        try:
+            for code in decode_code(lineup.get("code") or ""):
+                unit = self.catalog.by_code.get(code)
+                if unit is None:
+                    missing = True
+                else:
+                    keys.append(unit.key)
+        except ValueError:
+            missing = True
+        card = BoardCard()
+        note = "自己录入的阵容，版本更新不会删除。"
+        if missing:
+            note += " 有编号对不上当前数据。"
+        units = [self.catalog.units[key] for key in keys if key in self.catalog.units]
+        stars = dict(lineup.get("stars") or {})
+        for key, star in default_stars(units, SONA_KEY in keys).items():
+            stars.setdefault(key, star)
+        card.show_board(
+            self.catalog,
+            lineup.get("title") or "我的阵容",
+            keys,
+            stars,
+            note,
+            collab_keys,
+            stored_code=lineup.get("code") or "",
+        )
+        card.star_changed.connect(lambda key, star, lineup_id=lineup["id"]: self._change_user_star(lineup_id, key, star))
+        actions = QHBoxLayout()
+        edit_button = QPushButton("修改")
+        edit_button.setObjectName("ghost")
+        delete_button = QPushButton("删除")
+        delete_button.setObjectName("ghost")
+        edit_button.clicked.connect(lambda: self._edit_lineup(lineup["id"]))
+        delete_button.clicked.connect(lambda: self._delete_lineup(lineup["id"]))
+        actions.addWidget(edit_button)
+        actions.addWidget(delete_button)
+        actions.addStretch()
+        box.addWidget(card)
+        box.addLayout(actions)
+        return host
+
+    def _change_program_star(self, kind: str, key: str, star: int) -> None:
+        record = group_record(self.state, self.current_group_id)
+        if not record:
+            return
+        board = record["boards"][kind]
+        board.setdefault("stars", {})[key] = star
+        save_state(self.state)
+        self._render_group()
+
+    def _change_user_star(self, lineup_id: str, key: str, star: int) -> None:
+        lineup = find_user_lineup(self.state, lineup_id)
+        if not lineup:
+            return
+        lineup.setdefault("stars", {})[key] = star
+        save_state(self.state)
+        self._render_group()
+
+    def _add_lineup(self) -> None:
+        if not self.current_group_id:
+            return
+        dialog = LineupDialog(self)
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return
+        title, code = dialog.values()
+        try:
+            decode_code(code)
+        except ValueError as exc:
+            QMessageBox.warning(self, "阵容码无效", str(exc))
+            return
+        self.state.setdefault("user_lineups", []).append(new_user_lineup(self.current_group_id, title, code))
+        save_state(self.state)
+        self._render_group()
+
+    def _edit_lineup(self, lineup_id: str) -> None:
+        lineup = find_user_lineup(self.state, lineup_id)
+        if not lineup:
+            return
+        dialog = LineupDialog(self, lineup.get("title") or "", lineup.get("code") or "")
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return
+        title, code = dialog.values()
+        try:
+            decode_code(code)
+        except ValueError as exc:
+            QMessageBox.warning(self, "阵容码无效", str(exc))
+            return
+        lineup["title"] = title
+        lineup["code"] = code
+        save_state(self.state)
+        self._render_group()
+
+    def _delete_lineup(self, lineup_id: str) -> None:
+        answer = QMessageBox.question(self, "删除阵容", "删除这条自己录入的阵容？")
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+        self.state["user_lineups"] = [item for item in self.state.get("user_lineups") or [] if item.get("id") != lineup_id]
+        save_state(self.state)
+        self._render_group()
+
+    def _start_update(self) -> None:
+        self.update_action.setEnabled(False)
+        self.statusBar().showMessage("正在从官网更新数据…")
+        self.worker = UpdateWorker()
+        self.worker.finished_ok.connect(self._update_done)
+        self.worker.failed.connect(self._update_failed)
+        self.worker.start()
+
+    def _update_done(self, message: str) -> None:
+        self.update_action.setEnabled(True)
+        self.catalog = load_catalog()
+        apply_strong_low_cost_stamp(self.catalog, self.state)
+        apply_preset_overlay(self.catalog, self.state)
+        removed = drop_invalid_program_records(self.catalog, self.state)
+        save_state(self.state)
+        self.selected_keys = [key for key in self.selected_keys if key in self.catalog.units]
+        self.preset_cache = {}
+        self._fill_picker()
+        self._fill_preset_list()
+        self._refresh_selection_view()
+        extra = f" 已清除 {len(removed)} 套失效的程序推荐。" if removed else ""
+        self.statusBar().showMessage(message + extra)
+        if self.current_group_id:
+            self._render_group()
+        if self.current_preset_id and self.stack.currentIndex() == 3:
+            self._render_preset_detail()
+
+    def _update_failed(self, message: str) -> None:
+        self.update_action.setEnabled(True)
+        QMessageBox.warning(self, "更新失败", message)
+        self.statusBar().showMessage("更新失败，仍使用当前数据。")
+
+
+def main() -> None:
+    app = QApplication(sys.argv)
+    app.setStyle("Fusion")
+    app.setStyleSheet(STYLE)
+    window = MainWindow()
+    window.show()
+    sys.exit(app.exec())

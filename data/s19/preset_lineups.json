@@ -1,0 +1,18 @@
+{
+  "presets": [
+    {"id": "heartsteel", "name": "心之钢", "code": "024283ff4114123ee43e3fb3f140e41eTFTSet19"},
+    {"id": "jax", "name": "jax", "code": "0240f41342740744a411412438443000TFTSet19"},
+    {"id": "jinx", "name": "金克斯", "code": "024153f03f6400409429441419000000TFTSet19"},
+    {"id": "ahri", "name": "狐狸", "code": "023e940041141540141240544142a000TFTSet19"},
+    {"id": "thresh", "name": "锤石", "code": "0244a41141543240040841943a42a426TFTSet19"},
+    {"id": "vayne_graves", "name": "vn+男枪", "code": "0244740243043744242044943f435448TFTSet19"},
+    {"id": "guofeng", "name": "4国风", "code": "024113ee43b43c44f41241a3fb406415TFTSet19"},
+    {"id": "qiyana", "name": "琪亚娜", "code": "0244a4213fe3fc42540340f3ea420000TFTSet19"},
+    {"id": "hyperpop", "name": "高能流行", "code": "0241044443441643142d42740141d000TFTSet19"},
+    {"id": "kda", "name": "KDA", "code": "0241c4134033fe3ec3e94124273fc40aTFTSet19"},
+    {"id": "yuumi_nunu", "name": "兔牛", "code": "023f440042d4194143ed3f3420000000TFTSet19"},
+    {"id": "pentakill", "name": "转职五杀", "code": "0244742d43943f40144b40d41440b000TFTSet19"},
+    {"id": "kaisa_draven", "name": "卡莎+德莱文", "code": "0243f40a3fa4354374053ef3f6000000TFTSet19"},
+    {"id": "zoe", "name": "赌佐伊", "code": "024304474453f042443942e442000000TFTSet19"}
+  ]
+}

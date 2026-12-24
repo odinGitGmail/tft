@@ -1,0 +1,6032 @@
+{
+  "meta": {
+    "game": "tft",
+    "season": "19",
+    "language": "zh-CN",
+    "source_page": "https://www.datatft.com/database#item",
+    "source_file": "https://www.datatft.com/assets/h5-data-cn-19-Bfb3An52.json",
+    "database_update_time": "2026-12-16T15:59:20.009000Z",
+    "database_update_time_ms": 1797436760009,
+    "fetched_at": "2026-12-17T01:33:42.473592Z",
+    "count": 156,
+    "type_names": {
+      "part": "散件",
+      "common": "普通装备",
+      "aoen": "神器",
+      "guangming": "光明装备",
+      "zhuanzhi": "转职纹章",
+      "zhuanzhiJgg": "转职纹章",
+      "zhuanzhi2": "转职纹章",
+      "other": "其他",
+      "remove": "其他"
+    },
+    "mysql_notes": {
+      "items": "一行一件装备，equip_id 作主键",
+      "item_formula": "formula 拆成合成材料行，按顺序记录 component_equip_id",
+      "item_trait": "trait 非空时关联羁绊，trait_uid 对应 traits.json",
+      "json_columns": "search_names、other_names 可先存 JSON"
+    }
+  },
+  "items": [
+    {
+      "equip_id": 501,
+      "key": "DA_Component_BFSword",
+      "code": "BL",
+      "name": "暴风大剑",
+      "jcc_name": "暴风之剑",
+      "nickname": null,
+      "other_names": [
+        "大剑"
+      ],
+      "search_names": {
+        "CN": [
+          "暴风大剑",
+          "大剑"
+        ],
+        "US": [
+          "B.F. Sword",
+          "bfs"
+        ],
+        "TW": [
+          "暴風之劍"
+        ]
+      },
+      "type": "part",
+      "type_name": "散件",
+      "effect_html": "【AD】+10%",
+      "effect_text": "【AD】+10%",
+      "effect_attr": "",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/501.png"
+    },
+    {
+      "equip_id": 502,
+      "key": "DA_Component_RecurveBow",
+      "code": "BM",
+      "name": "反曲之弓",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "弓",
+        "反曲弓"
+      ],
+      "search_names": {
+        "CN": [
+          "反曲之弓",
+          "弓",
+          "反曲弓"
+        ],
+        "US": [
+          "Recurve Bow",
+          "rb"
+        ],
+        "TW": [
+          "反曲弓"
+        ]
+      },
+      "type": "part",
+      "type_name": "散件",
+      "effect_html": "【AS】+10%",
+      "effect_text": "【AS】+10%",
+      "effect_attr": "",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/502.png"
+    },
+    {
+      "equip_id": 503,
+      "key": "DA_Component_NeedlesslyLargeRod",
+      "code": "BN",
+      "name": "无用大棒",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "大棒"
+      ],
+      "search_names": {
+        "CN": [
+          "无用大棒",
+          "大棒"
+        ],
+        "US": [
+          "Needlessly Large Rod",
+          "nlr"
+        ],
+        "TW": [
+          "巨型魔棒"
+        ]
+      },
+      "type": "part",
+      "type_name": "散件",
+      "effect_html": "【AP】+10%",
+      "effect_text": "【AP】+10%",
+      "effect_attr": "",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/503.png"
+    },
+    {
+      "equip_id": 504,
+      "key": "DA_Component_TearOfTheGoddess",
+      "code": "BO",
+      "name": "女神之泪",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "眼泪",
+        "水滴"
+      ],
+      "search_names": {
+        "CN": [
+          "女神之泪",
+          "眼泪",
+          "水滴"
+        ],
+        "US": [
+          "Tear Of The Goddess",
+          "totg"
+        ],
+        "TW": [
+          "女神之淚"
+        ]
+      },
+      "type": "part",
+      "type_name": "散件",
+      "effect_html": "【MANAREGEN】+1",
+      "effect_text": "【MANAREGEN】+1",
+      "effect_attr": "",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/504.png"
+    },
+    {
+      "equip_id": 505,
+      "key": "DA_Component_ChainVest",
+      "code": "BP",
+      "name": "锁子甲",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "锁子甲"
+        ],
+        "US": [
+          "Chain Vest",
+          "cv"
+        ],
+        "TW": [
+          "鎖子甲"
+        ]
+      },
+      "type": "part",
+      "type_name": "散件",
+      "effect_html": "【ARMOR】+20",
+      "effect_text": "【ARMOR】+20",
+      "effect_attr": "",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/505.png"
+    },
+    {
+      "equip_id": 506,
+      "key": "DA_Component_NegatronCloak",
+      "code": "BQ",
+      "name": "负极斗篷",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "斗篷"
+      ],
+      "search_names": {
+        "CN": [
+          "负极斗篷",
+          "斗篷"
+        ],
+        "US": [
+          "Negatron Cloak",
+          "nc"
+        ],
+        "TW": [
+          "負極斗篷"
+        ]
+      },
+      "type": "part",
+      "type_name": "散件",
+      "effect_html": "【MR】+20",
+      "effect_text": "【MR】+20",
+      "effect_attr": "",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/506.png"
+    },
+    {
+      "equip_id": 507,
+      "key": "DA_Component_GiantsBelt",
+      "code": "BR",
+      "name": "巨人腰带",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "腰带"
+      ],
+      "search_names": {
+        "CN": [
+          "巨人腰带",
+          "腰带"
+        ],
+        "US": [
+          "Giant's Belt",
+          "gb"
+        ],
+        "TW": [
+          "巨人腰帶"
+        ]
+      },
+      "type": "part",
+      "type_name": "散件",
+      "effect_html": "【HP】+150",
+      "effect_text": "【HP】+150",
+      "effect_attr": "",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/507.png"
+    },
+    {
+      "equip_id": 508,
+      "key": "DA_Component_Spatula",
+      "code": "BT",
+      "name": "金铲铲",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "金铲铲"
+        ],
+        "US": [
+          "Spatula"
+        ],
+        "TW": [
+          "鍋鏟"
+        ]
+      },
+      "type": "part",
+      "type_name": "散件",
+      "effect_html": "<tftitemrules>它必须做点什么...</tftitemrules>",
+      "effect_text": "它必须做点什么...",
+      "effect_attr": "",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/508.png"
+    },
+    {
+      "equip_id": 509,
+      "key": "DA_Component_SparringGloves",
+      "code": "BS",
+      "name": "拳套",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "拳套"
+        ],
+        "US": [
+          "Sparring Gloves",
+          "sg"
+        ],
+        "TW": [
+          "格鬥手套"
+        ]
+      },
+      "type": "part",
+      "type_name": "散件",
+      "effect_html": "【CRIT】+20%",
+      "effect_text": "【CRIT】+20%",
+      "effect_attr": "",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/509.png"
+    },
+    {
+      "equip_id": 31000,
+      "key": "DA_Component_FryingPan",
+      "code": "BU",
+      "name": "金锅锅",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "金锅锅"
+        ],
+        "US": [
+          "Frying Pan",
+          "fp"
+        ],
+        "TW": [
+          "平底鍋"
+        ]
+      },
+      "type": "part",
+      "type_name": "散件",
+      "effect_html": "<tftitemrules>.……不然它怎么会在这里？</tftitemrules>",
+      "effect_text": ".……不然它怎么会在这里？",
+      "effect_attr": "",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/31000.png"
+    },
+    {
+      "equip_id": 519,
+      "key": "DA_Deathblade",
+      "code": "BV",
+      "name": "死亡之刃",
+      "jcc_name": "锐利之刃",
+      "nickname": "杀人剑",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "死亡之刃",
+          "杀人剑"
+        ],
+        "US": [
+          "Deathblade"
+        ],
+        "TW": [
+          "死神之刃"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "从所有来源中获得15%额外物理加成。",
+      "effect_text": "从所有来源中获得15%额外物理加成。",
+      "effect_attr": "【AD】+60%",
+      "formula": [
+        {
+          "equip_id": 501,
+          "name": "暴风大剑",
+          "key": "DA_Component_BFSword"
+        },
+        {
+          "equip_id": 501,
+          "name": "暴风大剑",
+          "key": "DA_Component_BFSword"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/519.png"
+    },
+    {
+      "equip_id": 521,
+      "key": "DA_GiantSlayer",
+      "code": "BW",
+      "name": "巨人杀手",
+      "jcc_name": "巨人捕手",
+      "nickname": "巨杀",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "巨人杀手",
+          "巨杀"
+        ],
+        "US": [
+          "Giant Slayer",
+          "gs"
+        ],
+        "TW": [
+          "巨人殺手"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "对抗坦克时获得15%额外伤害增幅。",
+      "effect_text": "对抗坦克时获得15%额外伤害增幅。",
+      "effect_attr": "【AD】+15%【DIST】【AP】+15%【DIST】【AS】+15%【DIST】【DA】+15%",
+      "formula": [
+        {
+          "equip_id": 501,
+          "name": "暴风大剑",
+          "key": "DA_Component_BFSword"
+        },
+        {
+          "equip_id": 502,
+          "name": "反曲之弓",
+          "key": "DA_Component_RecurveBow"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "物理和法系阵容均可携带的输出装，通用性强，优先级高。",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/521.png"
+    },
+    {
+      "equip_id": 525,
+      "key": "DA_SpearOfShojin",
+      "code": "BY",
+      "name": "朔极之矛",
+      "jcc_name": null,
+      "nickname": "青龙刀",
+      "other_names": [
+        "青龙"
+      ],
+      "search_names": {
+        "CN": [
+          "朔极之矛",
+          "青龙刀",
+          "青龙"
+        ],
+        "US": [
+          "Spear of Shojin",
+          "sos"
+        ],
+        "TW": [
+          "精進之矛"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "每次普攻提供5额外法力值。",
+      "effect_text": "每次普攻提供5额外法力值。",
+      "effect_attr": "【AD】+18%【DIST】【AP】+18%【DIST】【MANAREGEN】+1",
+      "formula": [
+        {
+          "equip_id": 501,
+          "name": "暴风大剑",
+          "key": "DA_Component_BFSword"
+        },
+        {
+          "equip_id": 504,
+          "name": "女神之泪",
+          "key": "DA_Component_TearOfTheGoddess"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/525.png"
+    },
+    {
+      "equip_id": 529,
+      "key": "DA_Bloodthirster",
+      "code": "Ba",
+      "name": "饮血剑",
+      "jcc_name": "汲取剑",
+      "nickname": null,
+      "other_names": [
+        "饮血"
+      ],
+      "search_names": {
+        "CN": [
+          "饮血剑",
+          "饮血"
+        ],
+        "US": [
+          "Bloodthirster"
+        ],
+        "TW": [
+          "嗜血者"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "每场战斗仅触发1次：在50%生命值时，获得相当于25%最大生命值的护盾值。在该效果触发后，获得15%全能吸血，持续至战斗结束。",
+      "effect_text": "每场战斗仅触发1次：在50%生命值时，获得相当于25%最大生命值的护盾值。在该效果触发后，获得15%全能吸血，持续至战斗结束。",
+      "effect_attr": "【AD】+15%【DIST】【AP】+15%【DIST】【MR】+20【DIST】【SV】+20%",
+      "formula": [
+        {
+          "equip_id": 501,
+          "name": "暴风大剑",
+          "key": "DA_Component_BFSword"
+        },
+        {
+          "equip_id": 506,
+          "name": "负极斗篷",
+          "key": "DA_Component_NegatronCloak"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "前排战士核心阵容必备，增加生存能力和回复能力，优先级高",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/529.png"
+    },
+    {
+      "equip_id": 535,
+      "key": "DA_InfinityEdge",
+      "code": "Bc",
+      "name": "无尽之刃",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "无尽"
+      ],
+      "search_names": {
+        "CN": [
+          "无尽之刃",
+          "无尽"
+        ],
+        "US": [
+          "Infinity Edge",
+          "ie"
+        ],
+        "TW": [
+          "無盡之刃"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "获得<TFTKeyword>技能暴击</TFTKeyword>。<br><tftitemrules>【技能暴击】：技能伤害可以造成暴击。额外的【技能暴击】提供10%暴击伤害。</tftitemrules>",
+      "effect_text": "获得技能暴击。\n【技能暴击】：技能伤害可以造成暴击。额外的【技能暴击】提供10%暴击伤害。",
+      "effect_attr": "【AD】+35%【DIST】【CRIT】+35%",
+      "formula": [
+        {
+          "equip_id": 501,
+          "name": "暴风大剑",
+          "key": "DA_Component_BFSword"
+        },
+        {
+          "equip_id": 509,
+          "name": "拳套",
+          "key": "DA_Component_SparringGloves"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "增加攻击力和暴击率，同时技能能和平A一样暴击，适用于物理输出阵容，优先级高",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/535.png"
+    },
+    {
+      "equip_id": 539,
+      "key": "DA_GuinsoosRageblade",
+      "code": "Be",
+      "name": "鬼索的狂暴之刃",
+      "jcc_name": null,
+      "nickname": "羊刀",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "鬼索的狂暴之刃",
+          "羊刀"
+        ],
+        "US": [
+          "Guinsoo's Rageblade",
+          "gr"
+        ],
+        "TW": [
+          "鬼索的狂暴之刃"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "每秒获得7%可叠加的攻击速度。",
+      "effect_text": "每秒获得7%可叠加的攻击速度。",
+      "effect_attr": "【AP】+10%【DIST】【AS】+10%",
+      "formula": [
+        {
+          "equip_id": 502,
+          "name": "反曲之弓",
+          "key": "DA_Component_RecurveBow"
+        },
+        {
+          "equip_id": 503,
+          "name": "无用大棒",
+          "key": "DA_Component_NeedlesslyLargeRod"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "随时间攻速越来越快，适用于大部分后排输出英雄，优先级高",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/539.png"
+    },
+    {
+      "equip_id": 551,
+      "key": "DA_LastWhisper",
+      "code": "Bj",
+      "name": "最后的轻语",
+      "jcc_name": null,
+      "nickname": "破甲弓",
+      "other_names": [
+        "轻语",
+        "穿甲弓"
+      ],
+      "search_names": {
+        "CN": [
+          "最后的轻语",
+          "破甲弓",
+          "轻语",
+          "穿甲弓"
+        ],
+        "US": [
+          "Last Whisper",
+          "lw"
+        ],
+        "TW": [
+          "最後耳語"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "普攻和技能伤害都会对目标施加持续3秒的30%<TFTKeyword>护甲击碎</TFTKeyword>。这个效果不会叠加。<br><tftitemrules>护甲击碎：降低护甲值</tftitemrules>",
+      "effect_text": "普攻和技能伤害都会对目标施加持续3秒的30%护甲击碎。这个效果不会叠加。\n护甲击碎：降低护甲值",
+      "effect_attr": "【AD】+15%【DIST】【AS】+20%【DIST】【CRIT】+20%",
+      "formula": [
+        {
+          "equip_id": 502,
+          "name": "反曲之弓",
+          "key": "DA_Component_RecurveBow"
+        },
+        {
+          "equip_id": 509,
+          "name": "拳套",
+          "key": "DA_Component_SparringGloves"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "物理输出阵容核心装备，优先级高，前排没有装备【薄暮法袍】时属于必出装备",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/551.png"
+    },
+    {
+      "equip_id": 553,
+      "key": "DA_RabadonsDeathcap",
+      "code": "Bk",
+      "name": "灭世者的死亡之帽",
+      "jcc_name": "班克斯的魔法帽",
+      "nickname": "帽子",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "灭世者的死亡之帽",
+          "帽子"
+        ],
+        "US": [
+          "Rabadon's Deathcap",
+          "rd"
+        ],
+        "TW": [
+          "死亡之帽"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "从所有来源中获得15%额外法术加成。",
+      "effect_text": "从所有来源中获得15%额外法术加成。",
+      "effect_attr": "【AP】+60%",
+      "formula": [
+        {
+          "equip_id": 503,
+          "name": "无用大棒",
+          "key": "DA_Component_NeedlesslyLargeRod"
+        },
+        {
+          "equip_id": 503,
+          "name": "无用大棒",
+          "key": "DA_Component_NeedlesslyLargeRod"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/553.png"
+    },
+    {
+      "equip_id": 555,
+      "key": "DA_ArchangelsStaff",
+      "code": "Bl",
+      "name": "大天使之杖",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "大天使"
+      ],
+      "search_names": {
+        "CN": [
+          "大天使之杖",
+          "大天使"
+        ],
+        "US": [
+          "Archangel's Staff",
+          "as"
+        ],
+        "TW": [
+          "大天使之杖"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "在战斗期间，每5秒获得20%法术加成。",
+      "effect_text": "在战斗期间，每5秒获得20%法术加成。",
+      "effect_attr": "【AP】+30%【DIST】【MANAREGEN】+1",
+      "formula": [
+        {
+          "equip_id": 503,
+          "name": "无用大棒",
+          "key": "DA_Component_NeedlesslyLargeRod"
+        },
+        {
+          "equip_id": 504,
+          "name": "女神之泪",
+          "key": "DA_Component_TearOfTheGoddess"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "打的越久法强越高。",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/555.png"
+    },
+    {
+      "equip_id": 561,
+      "key": "DA_Morellonomicon",
+      "code": "Bo",
+      "name": "莫雷洛秘典",
+      "jcc_name": null,
+      "nickname": "鬼书",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "莫雷洛秘典",
+          "鬼书"
+        ],
+        "US": [
+          "Morellonomicon"
+        ],
+        "TW": [
+          "黑魔禁書"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "攻击和技能的伤害对敌人们造成持续10秒的1%<TFTKeyword>灼烧</TFTKeyword>效果和33%<TFTKeyword>重伤</TFTKeyword>效果。<br><tftitemrules>灼烧：每秒造成目标一部分最大生命值的真实伤害</tftitemrules><tftitemrules>重伤：降低受到的治疗效果</tftitemrules>",
+      "effect_text": "攻击和技能的伤害对敌人们造成持续10秒的1%灼烧效果和33%重伤效果。\n灼烧：每秒造成目标一部分最大生命值的真实伤害重伤：降低受到的治疗效果",
+      "effect_attr": "【AP】+20%【DIST】【HP】+150【DIST】【MANAREGEN】+1",
+      "formula": [
+        {
+          "equip_id": 503,
+          "name": "无用大棒",
+          "key": "DA_Component_NeedlesslyLargeRod"
+        },
+        {
+          "equip_id": 507,
+          "name": "巨人腰带",
+          "key": "DA_Component_GiantsBelt"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "提供重伤效果，通常由技能带范围伤害的弈子携带。",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/561.png"
+    },
+    {
+      "equip_id": 565,
+      "key": "DA_JeweledGauntlet",
+      "code": "Bp",
+      "name": "珠光护手",
+      "jcc_name": null,
+      "nickname": "法爆",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "珠光护手",
+          "法爆"
+        ],
+        "US": [
+          "Jeweled Gauntlet",
+          "jg"
+        ],
+        "TW": [
+          "寶石手套"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "获得<TFTKeyword>技能暴击</TFTKeyword>。<br><tftitemrules>【技能暴击】：技能伤害可以造成暴击。额外的【技能暴击】提供10%暴击伤害。</tftitemrules>",
+      "effect_text": "获得技能暴击。\n【技能暴击】：技能伤害可以造成暴击。额外的【技能暴击】提供10%暴击伤害。",
+      "effect_attr": "【AP】+35%【DIST】【CRIT】+35%",
+      "formula": [
+        {
+          "equip_id": 503,
+          "name": "无用大棒",
+          "key": "DA_Component_NeedlesslyLargeRod"
+        },
+        {
+          "equip_id": 509,
+          "name": "拳套",
+          "key": "DA_Component_SparringGloves"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "玩法系核心的阵容时，可以无脑合法爆，基本属于必出装备，适用于任何魔法输出核心。",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/565.png"
+    },
+    {
+      "equip_id": 567,
+      "key": "DA_BlueBuff",
+      "code": "Bq",
+      "name": "蓝霸符",
+      "jcc_name": null,
+      "nickname": "蓝BUFF",
+      "other_names": [
+        "蓝buff"
+      ],
+      "search_names": {
+        "CN": [
+          "蓝霸符",
+          "蓝BUFF"
+        ],
+        "US": [
+          "Blue Buff",
+          "bb"
+        ],
+        "TW": [
+          "藍Buff"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "战斗开始时：获得10法力值。",
+      "effect_text": "战斗开始时：获得10法力值。",
+      "effect_attr": "【AD】+15%【DIST】【AP】+15%【DIST】【MANAREGEN】+6",
+      "formula": [
+        {
+          "equip_id": 504,
+          "name": "女神之泪",
+          "key": "DA_Component_TearOfTheGoddess"
+        },
+        {
+          "equip_id": 504,
+          "name": "女神之泪",
+          "key": "DA_Component_TearOfTheGoddess"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/567.png"
+    },
+    {
+      "equip_id": 577,
+      "key": "DA_HandOfJustice",
+      "code": "Bu",
+      "name": "正义之手",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "正义"
+      ],
+      "search_names": {
+        "CN": [
+          "正义之手",
+          "正义"
+        ],
+        "US": [
+          "Hand Of Justice",
+          "hoj"
+        ],
+        "TW": [
+          "正義手套"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "获得2个效果：• 18%物理加成和18%法术加成。• 12%全能吸血。<br>生命值高于50%时，物理加成和法术加成翻倍。生命值低于50%时，全能吸血翻倍。",
+      "effect_text": "获得2个效果：• 18%物理加成和18%法术加成。• 12%全能吸血。\n生命值高于50%时，物理加成和法术加成翻倍。生命值低于50%时，全能吸血翻倍。",
+      "effect_attr": "【CRIT】+20%【DIST】【MANAREGEN】+1",
+      "formula": [
+        {
+          "equip_id": 504,
+          "name": "女神之泪",
+          "key": "DA_Component_TearOfTheGoddess"
+        },
+        {
+          "equip_id": 509,
+          "name": "拳套",
+          "key": "DA_Component_SparringGloves"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "比较百搭的回复+输出装，基本上需要续航的输出弈子都可以携带。",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/577.png"
+    },
+    {
+      "equip_id": 579,
+      "key": "DA_BrambleVest",
+      "code": "Bv",
+      "name": "棘刺背心",
+      "jcc_name": null,
+      "nickname": "反甲",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "棘刺背心",
+          "反甲"
+        ],
+        "US": [
+          "Bramble Vest",
+          "bv"
+        ],
+        "TW": [
+          "刺藤胸甲"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "获得6%最大生命值。<br>减免来自攻击的5%伤害。在被任一攻击命中时，对邻格所有敌人造成100<magicDamage>魔法伤害</magicDamage>。<br><tftitemrules>冷却时间：</tftitemrules>2<tftitemrules>秒</tftitemrules>",
+      "effect_text": "获得6%最大生命值。\n减免来自攻击的5%伤害。在被任一攻击命中时，对邻格所有敌人造成100魔法伤害。\n冷却时间：2秒",
+      "effect_attr": "【ARMOR】+50",
+      "formula": [
+        {
+          "equip_id": 505,
+          "name": "锁子甲",
+          "key": "DA_Component_ChainVest"
+        },
+        {
+          "equip_id": 505,
+          "name": "锁子甲",
+          "key": "DA_Component_ChainVest"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "适用于前排坦克英雄，对局中若物理输出阵容较多，则优先级高",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/579.png"
+    },
+    {
+      "equip_id": 581,
+      "key": "DA_GargoyleStoneplate",
+      "code": "Bw",
+      "name": "石像鬼石板甲",
+      "jcc_name": null,
+      "nickname": "板甲",
+      "other_names": [
+        "石像鬼"
+      ],
+      "search_names": {
+        "CN": [
+          "石像鬼石板甲",
+          "板甲",
+          "石像鬼"
+        ],
+        "US": [
+          "Gargoyle Stoneplate",
+          "gs"
+        ],
+        "TW": [
+          "石像鬼磐核"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "每有一个敌人以携带者为目标，携带者就会获得10护甲和10魔抗。",
+      "effect_text": "每有一个敌人以携带者为目标，携带者就会获得10护甲和10魔抗。",
+      "effect_attr": "【ARMOR】+25【DIST】【HP】+100【DIST】【MR】+25",
+      "formula": [
+        {
+          "equip_id": 505,
+          "name": "锁子甲",
+          "key": "DA_Component_ChainVest"
+        },
+        {
+          "equip_id": 506,
+          "name": "负极斗篷",
+          "key": "DA_Component_NegatronCloak"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "被越多人打则越肉，适用于单挂第一排的坦克英雄，优先级高",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/581.png"
+    },
+    {
+      "equip_id": 583,
+      "key": "DA_SunfireCape",
+      "code": "Bx",
+      "name": "日炎斗篷",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "日炎"
+      ],
+      "search_names": {
+        "CN": [
+          "日炎斗篷",
+          "日炎"
+        ],
+        "US": [
+          "Sunfire Cape",
+          "sc"
+        ],
+        "TW": [
+          "日炎斗篷"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "获得8%最大生命值。<br>每过2秒，对2格内的一名敌人施加持续10秒的1%<TFTKeyword>灼烧</TFTKeyword>效果和33%<TFTKeyword>重伤</TFTKeyword>效果。<br><tftitemrules>灼烧：每秒造成目标一部分最大生命值的真实伤害</tftitemrules><tftitemrules>重伤：降低受到的治疗效果。</tftitemrules>",
+      "effect_text": "获得8%最大生命值。\n每过2秒，对2格内的一名敌人施加持续10秒的1%灼烧效果和33%重伤效果。\n灼烧：每秒造成目标一部分最大生命值的真实伤害重伤：降低受到的治疗效果。",
+      "effect_attr": "【ARMOR】+20【DIST】【HP】+150",
+      "formula": [
+        {
+          "equip_id": 505,
+          "name": "锁子甲",
+          "key": "DA_Component_ChainVest"
+        },
+        {
+          "equip_id": 507,
+          "name": "巨人腰带",
+          "key": "DA_Component_GiantsBelt"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "适用于前排坦克英雄，越早合越有优势，适合前期打连胜，前期优先级高，后期优先级低（后期减疗装备一般合鬼书或者红霸符）",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/583.png"
+    },
+    {
+      "equip_id": 595,
+      "key": "DA_Quicksilver",
+      "code": "CB",
+      "name": "水银",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "水银"
+        ],
+        "US": [
+          "Quicksilver"
+        ],
+        "TW": [
+          "水銀兜帽"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "在战斗的最初18秒内获得不可阻挡效果。<br>每秒获得3%可叠加的攻击速度。",
+      "effect_text": "在战斗的最初18秒内获得不可阻挡效果。\n每秒获得3%可叠加的攻击速度。",
+      "effect_attr": "【AS】+15%【DIST】【CRIT】+20%【DIST】【MR】+20",
+      "formula": [
+        {
+          "equip_id": 506,
+          "name": "负极斗篷",
+          "key": "DA_Component_NegatronCloak"
+        },
+        {
+          "equip_id": 509,
+          "name": "拳套",
+          "key": "DA_Component_SparringGloves"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "适用于前排战士弈子，避免被控罚站，保证输出环境；如果对局中控制会威胁到后排，则后排核心弈子也可选择携带。",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/595.png"
+    },
+    {
+      "equip_id": 597,
+      "key": "DA_WarmogsArmor",
+      "code": "CC",
+      "name": "狂徒铠甲",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "狂徒"
+      ],
+      "search_names": {
+        "CN": [
+          "狂徒铠甲",
+          "狂徒"
+        ],
+        "US": [
+          "Warmog's Armor",
+          "wa"
+        ],
+        "TW": [
+          "好戰者鎧甲"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "获得18%最大生命值。",
+      "effect_text": "获得18%最大生命值。",
+      "effect_attr": "【HP】+550",
+      "formula": [
+        {
+          "equip_id": 507,
+          "name": "巨人腰带",
+          "key": "DA_Component_GiantsBelt"
+        },
+        {
+          "equip_id": 507,
+          "name": "巨人腰带",
+          "key": "DA_Component_GiantsBelt"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "适用于前排坦克英雄，优先级高",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/597.png"
+    },
+    {
+      "equip_id": 607,
+      "key": "DA_ThiefsGloves",
+      "code": "CE",
+      "name": "窃贼手套",
+      "jcc_name": "秘法手套",
+      "nickname": "偷偷",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "窃贼手套",
+          "偷偷"
+        ],
+        "US": [
+          "Thief's Gloves",
+          "tg"
+        ],
+        "TW": [
+          "竊賊手套"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "每回合：装备2件随机装备<br><tftitemrules>[需要用掉3个装备格。]</tftitemrules>",
+      "effect_text": "每回合：装备2件随机装备\n[需要用掉3个装备格。]",
+      "effect_attr": "【CRIT】+20%【DIST】【HP】+150",
+      "formula": [
+        {
+          "equip_id": 509,
+          "name": "拳套",
+          "key": "DA_Component_SparringGloves"
+        },
+        {
+          "equip_id": 509,
+          "name": "拳套",
+          "key": "DA_Component_SparringGloves"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "适用于后期无合适装备的副C或者副坦携带",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/607.png"
+    },
+    {
+      "equip_id": 608,
+      "key": "DA_TacticiansCrown",
+      "code": "CF",
+      "name": "金铲铲冠冕",
+      "jcc_name": null,
+      "nickname": "自然之力",
+      "other_names": [
+        "冠冕"
+      ],
+      "search_names": {
+        "CN": [
+          "金铲铲冠冕",
+          "自然之力",
+          "冠冕"
+        ],
+        "US": [
+          "Tacticians Crown",
+          "tc"
+        ],
+        "TW": [
+          "棋手皇冠"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "你的队伍获得+1最大队伍规模。在你赢下战斗时，有10%几率掉落1金币。<br><tftitemrules>“……英雄的心……”</tftitemrules>",
+      "effect_text": "你的队伍获得+1最大队伍规模。在你赢下战斗时，有10%几率掉落1金币。\n“……英雄的心……”",
+      "effect_attr": "",
+      "formula": [
+        {
+          "equip_id": 508,
+          "name": "金铲铲",
+          "key": "DA_Component_Spatula"
+        },
+        {
+          "equip_id": 508,
+          "name": "金铲铲",
+          "key": "DA_Component_Spatula"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 1,
+      "hide_recommend": true,
+      "image_url": "https://static.datatft.com/images/equips/608.png"
+    },
+    {
+      "equip_id": 609,
+      "key": "DA_DragonsClaw",
+      "code": "Bz",
+      "name": "巨龙之爪",
+      "jcc_name": null,
+      "nickname": "龙牙",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "巨龙之爪",
+          "龙牙"
+        ],
+        "US": [
+          "Dragon's Claw",
+          "dc"
+        ],
+        "TW": [
+          "龍之爪"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "获得9%最大生命值。每2秒，回复2.5%最大生命值。",
+      "effect_text": "获得9%最大生命值。每2秒，回复2.5%最大生命值。",
+      "effect_attr": "【MR】+60",
+      "formula": [
+        {
+          "equip_id": 506,
+          "name": "负极斗篷",
+          "key": "DA_Component_NegatronCloak"
+        },
+        {
+          "equip_id": 506,
+          "name": "负极斗篷",
+          "key": "DA_Component_NegatronCloak"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "适用于前排坦克英雄，尤其是高血量的坦克，优先级高",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/609.png"
+    },
+    {
+      "equip_id": 610,
+      "key": "DA_HextechGunblade",
+      "code": "BX",
+      "name": "海克斯科技枪刃",
+      "jcc_name": null,
+      "nickname": "科技枪",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "海克斯科技枪刃",
+          "科技枪"
+        ],
+        "US": [
+          "Hextech Gunblade",
+          "hg"
+        ],
+        "TW": [
+          "海克斯科技槍刃"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "为生命值百分比最低的友军提供相当于造成伤害值20%的治疗。",
+      "effect_text": "为生命值百分比最低的友军提供相当于造成伤害值20%的治疗。",
+      "effect_attr": "【AD】+20%【DIST】【AP】+20%【DIST】【MANAREGEN】+1【DIST】【SV】+15%",
+      "formula": [
+        {
+          "equip_id": 501,
+          "name": "暴风大剑",
+          "key": "DA_Component_BFSword"
+        },
+        {
+          "equip_id": 503,
+          "name": "无用大棒",
+          "key": "DA_Component_NeedlesslyLargeRod"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "适合前排坦度高，由后排输出弈子携带，持续治疗前排并且回复自身，以免暴毙！",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/610.png"
+    },
+    {
+      "equip_id": 611,
+      "key": "DA_IonicSpark",
+      "code": "Bn",
+      "name": "离子火花",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "离子"
+      ],
+      "search_names": {
+        "CN": [
+          "离子火花",
+          "离子"
+        ],
+        "US": [
+          "Ionic Spark",
+          "is"
+        ],
+        "TW": [
+          "Ionic Spark"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "对2格内的敌人们施加30%<TFTKeyword>魔抗击碎</TFTKeyword>。在敌人施放一次技能时，对该敌人造成相当于其150%法力值消耗的魔法伤害。<br><tftitemrules>魔抗击碎：降低魔法抗性</tftitemrules>",
+      "effect_text": "对2格内的敌人们施加30%魔抗击碎。在敌人施放一次技能时，对该敌人造成相当于其150%法力值消耗的魔法伤害。\n魔抗击碎：降低魔法抗性",
+      "effect_attr": "【HP】+350【DIST】【AP】+15%【DIST】【MR】+35",
+      "formula": [
+        {
+          "equip_id": 503,
+          "name": "无用大棒",
+          "key": "DA_Component_NeedlesslyLargeRod"
+        },
+        {
+          "equip_id": 506,
+          "name": "负极斗篷",
+          "key": "DA_Component_NegatronCloak"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "适用于前排坦克，阵容是法系核心时，属于必出装备(除非有虚空之杖)，物理核心时，则完全不需要该装备",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/611.png"
+    },
+    {
+      "equip_id": 613,
+      "key": "DA_TitansResolve",
+      "code": "Bg",
+      "name": "泰坦的坚决",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "泰坦"
+      ],
+      "search_names": {
+        "CN": [
+          "泰坦的坚决",
+          "泰坦"
+        ],
+        "US": [
+          "Titan's Resolve",
+          "tr"
+        ],
+        "TW": [
+          "泰坦的決意"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "在攻击或受到伤害时获得2%物理加成和法术加成，至多可叠加25次。<br>在叠满层数后，获得15%最大生命值，并获得不可阻挡效果。",
+      "effect_text": "在攻击或受到伤害时获得2%物理加成和法术加成，至多可叠加25次。\n在叠满层数后，获得15%最大生命值，并获得不可阻挡效果。",
+      "effect_attr": "【AS】+10%【DIST】【ARMOR】+20",
+      "formula": [
+        {
+          "equip_id": 502,
+          "name": "反曲之弓",
+          "key": "DA_Component_RecurveBow"
+        },
+        {
+          "equip_id": 505,
+          "name": "锁子甲",
+          "key": "DA_Component_ChainVest"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "半肉半输出装备，叠满25层后加成可观，但如果没有叠满，则效益较差，因此通常给有回复的前排战士携带，容易叠满且控制免疫也很适配战士。",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/613.png"
+    },
+    {
+      "equip_id": 615,
+      "key": "DA_EdgeOfNight",
+      "code": "BZ",
+      "name": "夜之锋刃",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "夜刃",
+        "复活甲"
+      ],
+      "search_names": {
+        "CN": [
+          "夜之锋刃",
+          "夜刃",
+          "复活甲"
+        ],
+        "US": [
+          "Edge of Night",
+          "eon"
+        ],
+        "TW": [
+          "夜色緣界"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "在40%生命值时，短暂变为不可被选取状态、摆脱负面效果并回复15%已损失生命值。",
+      "effect_text": "在40%生命值时，短暂变为不可被选取状态、摆脱负面效果并回复15%已损失生命值。",
+      "effect_attr": "【AD】+10%【DIST】【AP】+10%【DIST】【AS】+15%【DIST】【ARMOR】+20",
+      "formula": [
+        {
+          "equip_id": 501,
+          "name": "暴风大剑",
+          "key": "DA_Component_BFSword"
+        },
+        {
+          "equip_id": 505,
+          "name": "锁子甲",
+          "key": "DA_Component_ChainVest"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "适合前排战士携带，避免集火被秒；如对局中有阵容会对后排造成威胁，也可以给后排当做保命装",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/615.png"
+    },
+    {
+      "equip_id": 616,
+      "key": "DA_ProtectorsVow",
+      "code": "Br",
+      "name": "圣盾使的誓约",
+      "jcc_name": null,
+      "nickname": "冰甲",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "圣盾使的誓约",
+          "冰甲"
+        ],
+        "US": [
+          "Protector's Vow",
+          "pv"
+        ],
+        "TW": [
+          "保衛者之誓"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "战斗开始时：获得20法力值。<br>生命值达到40%时，获得15法力值和相当于20%最大生命值的护盾值。",
+      "effect_text": "战斗开始时：获得20法力值。\n生命值达到40%时，获得15法力值和相当于20%最大生命值的护盾值。",
+      "effect_attr": "【ARMOR】+25【DIST】【MR】+25【DIST】【MANAREGEN】+1",
+      "formula": [
+        {
+          "equip_id": 504,
+          "name": "女神之泪",
+          "key": "DA_Component_TearOfTheGoddess"
+        },
+        {
+          "equip_id": 505,
+          "name": "锁子甲",
+          "key": "DA_Component_ChainVest"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "提供高额蓝量可以快速放第一个大招，同时血量低时还提供护盾和抗性，适合前排大招群控的弈子。",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/616.png"
+    },
+    {
+      "equip_id": 617,
+      "key": "DA_StrikersFlail",
+      "code": "CD",
+      "name": "强袭者的链枷",
+      "jcc_name": null,
+      "nickname": "破防者",
+      "other_names": [
+        "破防"
+      ],
+      "search_names": {
+        "CN": [
+          "强袭者的链枷",
+          "破防者",
+          "破防"
+        ],
+        "US": [
+          "Striker's Flail",
+          "sf"
+        ],
+        "TW": [
+          "打手連枷"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "暴击提供持续5秒的5%伤害增幅，可叠加至多4次。",
+      "effect_text": "暴击提供持续5秒的5%伤害增幅，可叠加至多4次。",
+      "effect_attr": "【AS】+10%【DIST】【CRIT】+20%【DIST】【HP】+150【DIST】【DA】+10%",
+      "formula": [
+        {
+          "equip_id": 507,
+          "name": "巨人腰带",
+          "key": "DA_Component_GiantsBelt"
+        },
+        {
+          "equip_id": 509,
+          "name": "拳套",
+          "key": "DA_Component_SparringGloves"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/617.png"
+    },
+    {
+      "equip_id": 618,
+      "key": "DA_SteraksGage",
+      "code": "Bb",
+      "name": "斯特拉克的挑战护手",
+      "jcc_name": null,
+      "nickname": "血手",
+      "other_names": [
+        "挑战护手"
+      ],
+      "search_names": {
+        "CN": [
+          "斯特拉克的挑战护手",
+          "血手",
+          "挑战护手"
+        ],
+        "US": [
+          "Sterak's Gage",
+          "sg"
+        ],
+        "TW": [
+          "史特拉克手套"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "在60%生命值时，获得相当于携带者40%最大生命值的护盾值，在4秒内快速衰减。",
+      "effect_text": "在60%生命值时，获得相当于携带者40%最大生命值的护盾值，在4秒内快速衰减。",
+      "effect_attr": "【AD】+45%【DIST】【HP】+300",
+      "formula": [
+        {
+          "equip_id": 501,
+          "name": "暴风大剑",
+          "key": "DA_Component_BFSword"
+        },
+        {
+          "equip_id": 507,
+          "name": "巨人腰带",
+          "key": "DA_Component_GiantsBelt"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "适用前排物理输出弈子，加攻击力加坦度，不容易直接被秒。",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/618.png"
+    },
+    {
+      "equip_id": 619,
+      "key": "DA_NashorsTooth",
+      "code": "Bi",
+      "name": "纳什之牙",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "纳什"
+      ],
+      "search_names": {
+        "CN": [
+          "纳什之牙",
+          "纳什"
+        ],
+        "US": [
+          "Nashor's Tooth",
+          "nt"
+        ],
+        "TW": [
+          "納什之牙"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "每次普攻提供2额外法力值，如果暴击则提升至4额外法力值。",
+      "effect_text": "每次普攻提供2额外法力值，如果暴击则提升至4额外法力值。",
+      "effect_attr": "【HP】+150【DIST】【AP】+15%【DIST】【AS】+15%【DIST】【CRIT】+20%",
+      "formula": [
+        {
+          "equip_id": 502,
+          "name": "反曲之弓",
+          "key": "DA_Component_RecurveBow"
+        },
+        {
+          "equip_id": 507,
+          "name": "巨人腰带",
+          "key": "DA_Component_GiantsBelt"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "增加法强和技能释放速度，适用于后排法系弈子携带。",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/619.png"
+    },
+    {
+      "equip_id": 620,
+      "key": "DA_Crownguard",
+      "code": "Bm",
+      "name": "冕卫",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "冕卫"
+        ],
+        "US": [
+          "Crownguard"
+        ],
+        "TW": [
+          "皇冠守衛"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "战斗开始时：获得持续8秒的相当于20%最大生命值的护盾值。<br>携带者获得的所有治疗量和护盾值提升20%。",
+      "effect_text": "战斗开始时：获得持续8秒的相当于20%最大生命值的护盾值。\n携带者获得的所有治疗量和护盾值提升20%。",
+      "effect_attr": "【HP】+150【DIST】【AP】+10%【DIST】【ARMOR】+20",
+      "formula": [
+        {
+          "equip_id": 503,
+          "name": "无用大棒",
+          "key": "DA_Component_NeedlesslyLargeRod"
+        },
+        {
+          "equip_id": 505,
+          "name": "锁子甲",
+          "key": "DA_Component_ChainVest"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "提供护盾和法强，适合法系坦克/前排战士携带，因为护盾值是百分比生命值加成，因此冕卫常常搭配狂徒。",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/620.png"
+    },
+    {
+      "equip_id": 621,
+      "key": "DA_AdaptiveHelm",
+      "code": "Bs",
+      "name": "适应性头盔",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "头盔"
+      ],
+      "search_names": {
+        "CN": [
+          "适应性头盔",
+          "头盔"
+        ],
+        "US": [
+          "Adaptive Helm",
+          "ah"
+        ],
+        "TW": [
+          "適性神盔"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "从所有来源中获得额外的15%法力值。携带者获得基于其角色定位的一个额外加成：<br>坦克和战士：获得35护甲和魔法抗性。<br>其它角色定位：获得10%物理加成和法术加成。",
+      "effect_text": "从所有来源中获得额外的15%法力值。携带者获得基于其角色定位的一个额外加成：\n坦克和战士：获得35护甲和魔法抗性。\n其它角色定位：获得10%物理加成和法术加成。",
+      "effect_attr": "【MR】+20【DIST】【MANAREGEN】+3",
+      "formula": [
+        {
+          "equip_id": 504,
+          "name": "女神之泪",
+          "key": "DA_Component_TearOfTheGoddess"
+        },
+        {
+          "equip_id": 506,
+          "name": "负极斗篷",
+          "key": "DA_Component_NegatronCloak"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "不同站位不同效果，放前两排加双抗，放后两排加法强回蓝，通用性高。",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/621.png"
+    },
+    {
+      "equip_id": 623,
+      "key": "DA_Evenshroud",
+      "code": "CA",
+      "name": "薄暮法袍",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "法袍",
+        "薄暮"
+      ],
+      "search_names": {
+        "CN": [
+          "薄暮法袍",
+          "法袍",
+          "薄暮"
+        ],
+        "US": [
+          "Evenshroud"
+        ],
+        "TW": [
+          "均等法衣"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "2格内的敌人们会被施加30%<TFTKeyword>护甲击碎</TFTKeyword>。在战斗的最初15秒获得15护甲和魔抗。<br><tftitemrules>护甲击碎：降低护甲值</tftitemrules>",
+      "effect_text": "2格内的敌人们会被施加30%护甲击碎。在战斗的最初15秒获得15护甲和魔抗。\n护甲击碎：降低护甲值",
+      "effect_attr": "【HP】+250【DIST】【MR】+20",
+      "formula": [
+        {
+          "equip_id": 506,
+          "name": "负极斗篷",
+          "key": "DA_Component_NegatronCloak"
+        },
+        {
+          "equip_id": 507,
+          "name": "巨人腰带",
+          "key": "DA_Component_GiantsBelt"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "适用于前排坦克，阵容是物理核心时，属于必出装备(除非有轻语)，法系输出核心时，则完全不需要该装备",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/623.png"
+    },
+    {
+      "equip_id": 624,
+      "key": "DA_RedBuff",
+      "code": "Bd",
+      "name": "红霸符",
+      "jcc_name": null,
+      "nickname": "红BUFF",
+      "other_names": [
+        "红buff"
+      ],
+      "search_names": {
+        "CN": [
+          "红霸符",
+          "红BUFF"
+        ],
+        "US": [
+          "Red Buff",
+          "rb"
+        ],
+        "TW": [
+          "紅Buff"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "攻击和技能的伤害对敌人们造成持续5秒的1%<TFTKeyword>灼烧</TFTKeyword>效果和33%<TFTKeyword>重伤</TFTKeyword>效果。<br><tftitemrules>灼烧：每秒造成目标一部分最大生命值的真实伤害</tftitemrules><tftitemrules>重伤：降低受到的治疗效果</tftitemrules>",
+      "effect_text": "攻击和技能的伤害对敌人们造成持续5秒的1%灼烧效果和33%重伤效果。\n灼烧：每秒造成目标一部分最大生命值的真实伤害重伤：降低受到的治疗效果",
+      "effect_attr": "【AS】+45%【DIST】【DA】+3%",
+      "formula": [
+        {
+          "equip_id": 502,
+          "name": "反曲之弓",
+          "key": "DA_Component_RecurveBow"
+        },
+        {
+          "equip_id": 502,
+          "name": "反曲之弓",
+          "key": "DA_Component_RecurveBow"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "提供高额初始攻速和重伤效果，物理和法系阵容均可携带，优先级高",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/624.png"
+    },
+    {
+      "equip_id": 625,
+      "key": "DA_SteadfastHeart",
+      "code": "By",
+      "name": "坚定之心",
+      "jcc_name": null,
+      "nickname": "心之刚",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "坚定之心",
+          "心之刚"
+        ],
+        "US": [
+          "Steadfast Heart",
+          "sh"
+        ],
+        "TW": [
+          "堅定之心"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "获得5%伤害减免。在高于50%生命值时，转而获得15%伤害减免。",
+      "effect_text": "获得5%伤害减免。在高于50%生命值时，转而获得15%伤害减免。",
+      "effect_attr": "【HP】+300【DIST】【ARMOR】+20【DIST】【CRIT】+20%",
+      "formula": [
+        {
+          "equip_id": 509,
+          "name": "拳套",
+          "key": "DA_Component_SparringGloves"
+        },
+        {
+          "equip_id": 505,
+          "name": "锁子甲",
+          "key": "DA_Component_ChainVest"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "提供伤害减免，备选肉装，优先级一般。",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/625.png"
+    },
+    {
+      "equip_id": 31002,
+      "key": "DA_TacticiansShield",
+      "code": "CG",
+      "name": "金锅锅冠冕",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "金锅锅冠冕"
+        ],
+        "US": [
+          "Tacticians Shield",
+          "ts"
+        ],
+        "TW": [
+          "棋手之盾"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "你的队伍获得+1最大队伍规模。<br>在携带者阵亡时，有10%几率掉落1金币。<br><tftitemrules>充满了某位哲学家的智慧……</tftitemrules>",
+      "effect_text": "你的队伍获得+1最大队伍规模。\n在携带者阵亡时，有10%几率掉落1金币。\n充满了某位哲学家的智慧……",
+      "effect_attr": "",
+      "formula": [
+        {
+          "equip_id": 31000,
+          "name": "金锅锅",
+          "key": "DA_Component_FryingPan"
+        },
+        {
+          "equip_id": 31000,
+          "name": "金锅锅",
+          "key": "DA_Component_FryingPan"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 1,
+      "hide_recommend": true,
+      "image_url": "https://static.datatft.com/images/equips/31002.png"
+    },
+    {
+      "equip_id": 31003,
+      "key": "DA_TacticiansCape",
+      "code": "CH",
+      "name": "金锅铲冠冕",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "金锅铲冠冕"
+        ],
+        "US": [
+          "Tactician's Cape",
+          "tc"
+        ],
+        "TW": [
+          "聯盟棋手披風"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "你的队伍获得最大队伍规模+1。<br>在战斗10秒后，有10%几率掉落1金币。<br><tftitemrules>……外加几分运气。</tftitemrules>",
+      "effect_text": "你的队伍获得最大队伍规模+1。\n在战斗10秒后，有10%几率掉落1金币。\n……外加几分运气。",
+      "effect_attr": "",
+      "formula": [
+        {
+          "equip_id": 508,
+          "name": "金铲铲",
+          "key": "DA_Component_Spatula"
+        },
+        {
+          "equip_id": 31000,
+          "name": "金锅锅",
+          "key": "DA_Component_FryingPan"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 1,
+      "hide_recommend": true,
+      "image_url": "https://static.datatft.com/images/equips/31003.png"
+    },
+    {
+      "equip_id": 31008,
+      "key": "DA_VoidStaff",
+      "code": "Bf",
+      "name": "虚空之杖",
+      "jcc_name": null,
+      "nickname": "法穿棒",
+      "other_names": [
+        "虚空杖",
+        "法穿"
+      ],
+      "search_names": {
+        "CN": [
+          "虚空之杖",
+          "法穿棒",
+          "虚空杖",
+          "法穿"
+        ],
+        "US": [
+          "Void Staff",
+          "vs"
+        ],
+        "TW": [
+          "虛空之杖"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "攻击和技能伤害都会对目标施加持续5秒的30%<TFTKeyword>魔抗击碎</TFTKeyword>。这个效果不会叠加。<br><tftitemrules>魔抗击碎：降低魔法抗性</tftitemrules>",
+      "effect_text": "攻击和技能伤害都会对目标施加持续5秒的30%魔抗击碎。这个效果不会叠加。\n魔抗击碎：降低魔法抗性",
+      "effect_attr": "【AP】+35%【DIST】【AS】+15%【DIST】【MANAREGEN】+1",
+      "formula": [
+        {
+          "equip_id": 502,
+          "name": "反曲之弓",
+          "key": "DA_Component_RecurveBow"
+        },
+        {
+          "equip_id": 504,
+          "name": "女神之泪",
+          "key": "DA_Component_TearOfTheGoddess"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "法系输出阵容核心装备，优先级高，前排没有装备【离子火花】时属于必出装备",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/31008.png"
+    },
+    {
+      "equip_id": 31010,
+      "key": "DA_KrakensFury",
+      "code": "Bh",
+      "name": "海妖之怒",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "海妖"
+      ],
+      "search_names": {
+        "CN": [
+          "海妖之怒",
+          "海妖"
+        ],
+        "US": [
+          "Kraken's Fury",
+          "kf"
+        ],
+        "TW": [
+          "海妖之怒"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "每次攻击提供3.5%可叠加物理加成，最多叠加15次。攻击15次后，获得15%攻击速度。",
+      "effect_text": "每次攻击提供3.5%可叠加物理加成，最多叠加15次。攻击15次后，获得15%攻击速度。",
+      "effect_attr": "【AD】+10%【DIST】【AS】+10%【DIST】【MR】+20",
+      "formula": [
+        {
+          "equip_id": 502,
+          "name": "反曲之弓",
+          "key": "DA_Component_RecurveBow"
+        },
+        {
+          "equip_id": 506,
+          "name": "负极斗篷",
+          "key": "DA_Component_NegatronCloak"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/31010.png"
+    },
+    {
+      "equip_id": 31012,
+      "key": "DA_SpiritVisage",
+      "code": "Bt",
+      "name": "振奋盔甲",
+      "jcc_name": null,
+      "nickname": "绿甲",
+      "other_names": [
+        "振奋"
+      ],
+      "search_names": {
+        "CN": [
+          "振奋盔甲",
+          "绿甲",
+          "振奋"
+        ],
+        "US": [
+          "Spirit Visage",
+          "sv"
+        ],
+        "TW": [
+          "振奮盔甲"
+        ]
+      },
+      "type": "common",
+      "type_name": "普通装备",
+      "effect_html": "每秒回复2%已损失生命值。",
+      "effect_text": "每秒回复2%已损失生命值。",
+      "effect_attr": "【HP】+300【DIST】【DR】+10%【DIST】【MANAREGEN】+2",
+      "formula": [
+        {
+          "equip_id": 504,
+          "name": "女神之泪",
+          "key": "DA_Component_TearOfTheGoddess"
+        },
+        {
+          "equip_id": 507,
+          "name": "巨人腰带",
+          "key": "DA_Component_GiantsBelt"
+        }
+      ],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/31012.png"
+    },
+    {
+      "equip_id": 33056,
+      "key": "DA_KDA19_Emblem",
+      "code": "AB",
+      "name": "K/DA纹章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "K/DA纹章"
+        ],
+        "US": [
+          "K/DA Emblem",
+          "kde"
+        ],
+        "TW": [
+          "K/DA徽章"
+        ]
+      },
+      "type": "zhuanzhi",
+      "type_name": "转职纹章",
+      "effect_html": "携带者获得【K/DA】羁绊。",
+      "effect_text": "携带者获得【K/DA】羁绊。",
+      "effect_attr": "【HP】+100【DIST】【AD】+10%【DIST】【AP】+10%",
+      "formula": [
+        {
+          "equip_id": 503,
+          "name": "无用大棒",
+          "key": "DA_Component_NeedlesslyLargeRod"
+        },
+        {
+          "equip_id": 508,
+          "name": "金铲铲",
+          "key": "DA_Component_Spatula"
+        }
+      ],
+      "trait": {
+        "kind": "race",
+        "id": 15,
+        "name": "K/DA",
+        "key": "DA_KDA19"
+      },
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33056.png"
+    },
+    {
+      "equip_id": 33057,
+      "key": "DA_Heartsteel19_Emblem",
+      "code": "AC",
+      "name": "心之钢纹章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "心之钢纹章"
+        ],
+        "US": [
+          "Heartsteel Emblem",
+          "he"
+        ],
+        "TW": [
+          "心鋼之聲徽章"
+        ]
+      },
+      "type": "zhuanzhi",
+      "type_name": "转职纹章",
+      "effect_html": "携带者获得【心之钢】羁绊。<br>【本命】效果：获得每种【心之钢】加成的125%。",
+      "effect_text": "携带者获得【心之钢】羁绊。\n【本命】效果：获得每种【心之钢】加成的125%。",
+      "effect_attr": "【ARMOR】+20【DIST】【MR】+20【DIST】【AD】+15%【DIST】【AP】+15%",
+      "formula": [
+        {
+          "equip_id": 505,
+          "name": "锁子甲",
+          "key": "DA_Component_ChainVest"
+        },
+        {
+          "equip_id": 508,
+          "name": "金铲铲",
+          "key": "DA_Component_Spatula"
+        }
+      ],
+      "trait": {
+        "kind": "race",
+        "id": 12,
+        "name": "心之钢",
+        "key": "DA_Heartsteel19"
+      },
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33057.png"
+    },
+    {
+      "equip_id": 33060,
+      "key": "DA_IllBeats19_Emblem",
+      "code": "AF",
+      "name": "大触打击乐纹章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "大触打击乐纹章"
+        ],
+        "US": [
+          "IllBeats Emblem",
+          "ie"
+        ],
+        "TW": [
+          "ILLBEATS徽章"
+        ]
+      },
+      "type": "zhuanzhi",
+      "type_name": "转职纹章",
+      "effect_html": "携带者获得【大触打击乐】羁绊。",
+      "effect_text": "携带者获得【大触打击乐】羁绊。",
+      "effect_attr": "【HP】+300【DIST】【AS】+20%",
+      "formula": [
+        {
+          "equip_id": 507,
+          "name": "巨人腰带",
+          "key": "DA_Component_GiantsBelt"
+        },
+        {
+          "equip_id": 508,
+          "name": "金铲铲",
+          "key": "DA_Component_Spatula"
+        }
+      ],
+      "trait": {
+        "kind": "race",
+        "id": 7,
+        "name": "大触打击乐",
+        "key": "DA_Illbeats19"
+      },
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33060.png"
+    },
+    {
+      "equip_id": 33061,
+      "key": "DA_IonicSpark19_Emblem",
+      "code": "AG",
+      "name": "离子火花纹章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "离子火花纹章"
+        ],
+        "US": [
+          "Ionic Spark Emblem",
+          "ise"
+        ],
+        "TW": [
+          "Ionic Spark徽章"
+        ]
+      },
+      "type": "zhuanzhi",
+      "type_name": "转职纹章",
+      "effect_html": "携带者获得【离子火花】羁绊。",
+      "effect_text": "携带者获得【离子火花】羁绊。",
+      "effect_attr": "【ARMOR】+20【DIST】【MR】+20【DIST】【AS】+20%",
+      "formula": [
+        {
+          "equip_id": 506,
+          "name": "负极斗篷",
+          "key": "DA_Component_NegatronCloak"
+        },
+        {
+          "equip_id": 508,
+          "name": "金铲铲",
+          "key": "DA_Component_Spatula"
+        }
+      ],
+      "trait": {
+        "kind": "race",
+        "id": 9,
+        "name": "离子火花",
+        "key": "DA_IonicSpark19"
+      },
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33061.png"
+    },
+    {
+      "equip_id": 33062,
+      "key": "DA_DemonVision19_Emblem",
+      "code": "AH",
+      "name": "摇滚恶魔纹章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "摇滚恶魔纹章"
+        ],
+        "US": [
+          "Rock Emblem",
+          "re"
+        ],
+        "TW": [
+          "搖滾徽章"
+        ]
+      },
+      "type": "zhuanzhi",
+      "type_name": "转职纹章",
+      "effect_html": "携带者获得【摇滚恶魔】羁绊。",
+      "effect_text": "携带者获得【摇滚恶魔】羁绊。",
+      "effect_attr": "【HP】+250【DIST】【AS】+15%【DIST】【CRIT】+20%",
+      "formula": [
+        {
+          "equip_id": 509,
+          "name": "拳套",
+          "key": "DA_Component_SparringGloves"
+        },
+        {
+          "equip_id": 508,
+          "name": "金铲铲",
+          "key": "DA_Component_Spatula"
+        }
+      ],
+      "trait": {
+        "kind": "race",
+        "id": 14,
+        "name": "摇滚恶魔",
+        "key": "DA_DemonVision19"
+      },
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33062.png"
+    },
+    {
+      "equip_id": 33063,
+      "key": "DA_Oceansong19_Emblem",
+      "code": "AI",
+      "name": "海之歌纹章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "海之歌纹章"
+        ],
+        "US": [
+          "Beach Pop Emblem",
+          "bpe"
+        ],
+        "TW": [
+          "海灘流行樂徽章"
+        ]
+      },
+      "type": "zhuanzhi",
+      "type_name": "转职纹章",
+      "effect_html": "携带者获得【海之歌】羁绊。",
+      "effect_text": "携带者获得【海之歌】羁绊。",
+      "effect_attr": "【HP】+250【DIST】【MANAREGEN】+2",
+      "formula": [
+        {
+          "equip_id": 508,
+          "name": "金铲铲",
+          "key": "DA_Component_Spatula"
+        },
+        {
+          "equip_id": 504,
+          "name": "女神之泪",
+          "key": "DA_Component_TearOfTheGoddess"
+        }
+      ],
+      "trait": {
+        "kind": "race",
+        "id": 10,
+        "name": "海之歌",
+        "key": "DA_OceanSong19"
+      },
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33063.png"
+    },
+    {
+      "equip_id": 33064,
+      "key": "DA_Pentakill19_Emblem",
+      "code": "AJ",
+      "name": "五杀乐队纹章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "五杀乐队纹章"
+        ],
+        "US": [
+          "Pentakill Emblem",
+          "pe"
+        ],
+        "TW": [
+          "殺五社徽章"
+        ]
+      },
+      "type": "zhuanzhi",
+      "type_name": "转职纹章",
+      "effect_html": "携带者获得【五杀乐队】羁绊。",
+      "effect_text": "携带者获得【五杀乐队】羁绊。",
+      "effect_attr": "【HP】+250【DIST】【AD】+15%【DIST】【AP】+15%",
+      "formula": [
+        {
+          "equip_id": 501,
+          "name": "暴风大剑",
+          "key": "DA_Component_BFSword"
+        },
+        {
+          "equip_id": 508,
+          "name": "金铲铲",
+          "key": "DA_Component_Spatula"
+        }
+      ],
+      "trait": {
+        "kind": "race",
+        "id": 13,
+        "name": "五杀乐队",
+        "key": "DA_Pentakill19"
+      },
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33064.png"
+    },
+    {
+      "equip_id": 33069,
+      "key": "DA_Virtuosos19_Emblem",
+      "code": "AO",
+      "name": "古典乐纹章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "古典转"
+      ],
+      "search_names": {
+        "CN": [
+          "古典乐纹章",
+          "古典转"
+        ],
+        "US": [
+          "Classical Emblem",
+          "ce"
+        ],
+        "TW": [
+          "古典樂徽章"
+        ]
+      },
+      "type": "zhuanzhi",
+      "type_name": "转职纹章",
+      "effect_html": "携带者获得【古典乐】羁绊。被其技能命中的敌人会陷入<TFTKeyword>沉醉</TFTKeyword>3秒。<br><tftitemrules>陷入【沉醉】的敌人会为【古典乐】弈子提供加成。</tftitemrules>",
+      "effect_text": "携带者获得【古典乐】羁绊。被其技能命中的敌人会陷入沉醉3秒。\n陷入【沉醉】的敌人会为【古典乐】弈子提供加成。",
+      "effect_attr": "【ARMOR】+20【DIST】【MR】+20【DIST】【AS】+20%",
+      "formula": [
+        {
+          "equip_id": 502,
+          "name": "反曲之弓",
+          "key": "DA_Component_RecurveBow"
+        },
+        {
+          "equip_id": 508,
+          "name": "金铲铲",
+          "key": "DA_Component_Spatula"
+        }
+      ],
+      "trait": {
+        "kind": "race",
+        "id": 8,
+        "name": "古典乐",
+        "key": "DA_Virtuosos19"
+      },
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33069.png"
+    },
+    {
+      "equip_id": 33058,
+      "key": "DA_Arcanist19_Emblem",
+      "code": "AD",
+      "name": "法师纹章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "法师纹章"
+        ],
+        "US": [
+          "Arcanist Emblem",
+          "ae"
+        ],
+        "TW": [
+          "奧術大師徽章"
+        ]
+      },
+      "type": "zhuanzhiJgg",
+      "type_name": "转职纹章",
+      "effect_html": "携带者获得【法师】羁绊。<br>在击杀时获得10法力值。",
+      "effect_text": "携带者获得【法师】羁绊。\n在击杀时获得10法力值。",
+      "effect_attr": "【AP】+25%",
+      "formula": [
+        {
+          "equip_id": 31000,
+          "name": "金锅锅",
+          "key": "DA_Component_FryingPan"
+        },
+        {
+          "equip_id": 503,
+          "name": "无用大棒",
+          "key": "DA_Component_NeedlesslyLargeRod"
+        }
+      ],
+      "trait": {
+        "kind": "job",
+        "id": 9,
+        "name": "法师",
+        "key": "DA_Arcanist19"
+      },
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33058.png"
+    },
+    {
+      "equip_id": 33059,
+      "key": "DA_Bodyguard19_Emblem",
+      "code": "AE",
+      "name": "护卫纹章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "护卫纹章"
+        ],
+        "US": [
+          "Bodyguard Emblem",
+          "be"
+        ],
+        "TW": [
+          "保鑣徽章"
+        ]
+      },
+      "type": "zhuanzhiJgg",
+      "type_name": "转职纹章",
+      "effect_html": "携带者获得【护卫】羁绊。<br>获得相当于20%总护甲的物理加成和相当于20%总魔法抗性的法术加成。",
+      "effect_text": "携带者获得【护卫】羁绊。\n获得相当于20%总护甲的物理加成和相当于20%总魔法抗性的法术加成。",
+      "effect_attr": "【ARMOR】+30【DIST】【MR】+30",
+      "formula": [
+        {
+          "equip_id": 505,
+          "name": "锁子甲",
+          "key": "DA_Component_ChainVest"
+        },
+        {
+          "equip_id": 31000,
+          "name": "金锅锅",
+          "key": "DA_Component_FryingPan"
+        }
+      ],
+      "trait": {
+        "kind": "job",
+        "id": 7,
+        "name": "护卫",
+        "key": "DA_Bodyguard19"
+      },
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33059.png"
+    },
+    {
+      "equip_id": 33067,
+      "key": "DA_Swiftstriker19_Emblem",
+      "code": "AM",
+      "name": "迅击鼓手纹章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "迅击鼓手纹章"
+        ],
+        "US": [
+          "Swiftstriker Emblem",
+          "se"
+        ],
+        "TW": [
+          "迅捷先鋒徽章"
+        ]
+      },
+      "type": "zhuanzhiJgg",
+      "type_name": "转职纹章",
+      "effect_html": "携带者获得【迅击鼓手】羁绊。<br>攻击造成12/22/33/42/50额外真实伤害。<br><tftitemrules>伤害基于阶段数提升。</tftitemrules>",
+      "effect_text": "携带者获得【迅击鼓手】羁绊。\n攻击造成12/22/33/42/50额外真实伤害。\n伤害基于阶段数提升。",
+      "effect_attr": "【AS】+20%",
+      "formula": [
+        {
+          "equip_id": 31000,
+          "name": "金锅锅",
+          "key": "DA_Component_FryingPan"
+        },
+        {
+          "equip_id": 502,
+          "name": "反曲之弓",
+          "key": "DA_Component_RecurveBow"
+        }
+      ],
+      "trait": {
+        "kind": "job",
+        "id": 12,
+        "name": "迅击鼓手",
+        "key": "DA_Swiftstriker19"
+      },
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33067.png"
+    },
+    {
+      "equip_id": 33068,
+      "key": "DA_Renegade19_Emblem",
+      "code": "AN",
+      "name": "非主流纹章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "非主流纹章"
+        ],
+        "US": [
+          "Renegade Emblem",
+          "re"
+        ],
+        "TW": [
+          "叛徒徽章"
+        ]
+      },
+      "type": "zhuanzhiJgg",
+      "type_name": "转职纹章",
+      "effect_html": "携带者获得【非主流】羁绊。<br>暴击有50%几率造成40%额外暴击伤害。",
+      "effect_text": "携带者获得【非主流】羁绊。\n暴击有50%几率造成40%额外暴击伤害。",
+      "effect_attr": "【CRIT】+20%",
+      "formula": [
+        {
+          "equip_id": 31000,
+          "name": "金锅锅",
+          "key": "DA_Component_FryingPan"
+        },
+        {
+          "equip_id": 509,
+          "name": "拳套",
+          "key": "DA_Component_SparringGloves"
+        }
+      ],
+      "trait": {
+        "kind": "job",
+        "id": 4,
+        "name": "非主流",
+        "key": "DA_Renegade19"
+      },
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33068.png"
+    },
+    {
+      "equip_id": 33073,
+      "key": "DA_Mosher19_Emblem",
+      "code": "AS",
+      "name": "舞者纹章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "舞者纹章"
+        ],
+        "US": [
+          "Slayer Emblem",
+          "se"
+        ],
+        "TW": [
+          "殺戮者徽章"
+        ]
+      },
+      "type": "zhuanzhiJgg",
+      "type_name": "转职纹章",
+      "effect_html": "携带者获得【舞者】羁绊。<br>基于敌人的已损失生命值，对其造成至多40%额外伤害。",
+      "effect_text": "携带者获得【舞者】羁绊。\n基于敌人的已损失生命值，对其造成至多40%额外伤害。",
+      "effect_attr": "【ARMOR】+20【DIST】【MR】+20【DIST】【AS】+15%",
+      "formula": [
+        {
+          "equip_id": 31000,
+          "name": "金锅锅",
+          "key": "DA_Component_FryingPan"
+        },
+        {
+          "equip_id": 506,
+          "name": "负极斗篷",
+          "key": "DA_Component_NegatronCloak"
+        }
+      ],
+      "trait": {
+        "kind": "job",
+        "id": 8,
+        "name": "舞者",
+        "key": "DA_Mosher19"
+      },
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33073.png"
+    },
+    {
+      "equip_id": 33074,
+      "key": "DA_Hitmaker19_Emblem",
+      "code": "AT",
+      "name": "音乐制作人纹章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "音乐制作人纹章"
+        ],
+        "US": [
+          "Hitmaker Emblem",
+          "he"
+        ],
+        "TW": [
+          "金曲製造機徽章"
+        ]
+      },
+      "type": "zhuanzhiJgg",
+      "type_name": "转职纹章",
+      "effect_html": "携带者获得【音乐制作人】羁绊。<br>变为1个额外的【金曲制作人】。",
+      "effect_text": "携带者获得【音乐制作人】羁绊。\n变为1个额外的【金曲制作人】。",
+      "effect_attr": "【AD】+25%",
+      "formula": [
+        {
+          "equip_id": 501,
+          "name": "暴风大剑",
+          "key": "DA_Component_BFSword"
+        },
+        {
+          "equip_id": 31000,
+          "name": "金锅锅",
+          "key": "DA_Component_FryingPan"
+        }
+      ],
+      "trait": {
+        "kind": "job",
+        "id": 5,
+        "name": "音乐制作人",
+        "key": "DA_Hitmaker19"
+      },
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33074.png"
+    },
+    {
+      "equip_id": 33075,
+      "key": "DA_Frontman19_Emblem",
+      "code": "AU",
+      "name": "主唱纹章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "主唱纹章"
+        ],
+        "US": [
+          "Frontman Emblem",
+          "fe"
+        ],
+        "TW": [
+          "主唱徽章"
+        ]
+      },
+      "type": "zhuanzhiJgg",
+      "type_name": "转职纹章",
+      "effect_html": "携带者获得【主唱】羁绊。<br>每过5秒，携带者的下次攻击会造成相当于其12%最大生命值的魔法伤害。",
+      "effect_text": "携带者获得【主唱】羁绊。\n每过5秒，携带者的下次攻击会造成相当于其12%最大生命值的魔法伤害。",
+      "effect_attr": "【HP】+200",
+      "formula": [
+        {
+          "equip_id": 31000,
+          "name": "金锅锅",
+          "key": "DA_Component_FryingPan"
+        },
+        {
+          "equip_id": 507,
+          "name": "巨人腰带",
+          "key": "DA_Component_GiantsBelt"
+        }
+      ],
+      "trait": {
+        "kind": "job",
+        "id": 10,
+        "name": "主唱",
+        "key": "DA_Frontman19"
+      },
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33075.png"
+    },
+    {
+      "equip_id": 33077,
+      "key": "TFT_Emblem_CHANGEME",
+      "code": "AW",
+      "name": "天才纹章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "天才纹章"
+        ],
+        "US": [
+          "Prodigy Emblem",
+          "pe"
+        ],
+        "TW": [
+          "不世之才徽章"
+        ]
+      },
+      "type": "zhuanzhiJgg",
+      "type_name": "转职纹章",
+      "effect_html": "携带者获得【天才】羁绊。<br>施放技能时，每消耗15法力值，就会获得1%最大生命值。",
+      "effect_text": "携带者获得【天才】羁绊。\n施放技能时，每消耗15法力值，就会获得1%最大生命值。",
+      "effect_attr": "【HP】+150【DIST】【MANAREGEN】+1",
+      "formula": [
+        {
+          "equip_id": 31000,
+          "name": "金锅锅",
+          "key": "DA_Component_FryingPan"
+        },
+        {
+          "equip_id": 504,
+          "name": "女神之泪",
+          "key": "DA_Component_TearOfTheGoddess"
+        }
+      ],
+      "trait": {
+        "kind": "job",
+        "id": 14,
+        "name": "天才",
+        "key": "DA_Prodigy19"
+      },
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33077.png"
+    },
+    {
+      "equip_id": 33065,
+      "key": "DA_Jazz19_Emblem",
+      "code": "AK",
+      "name": "爵士乐纹章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "爵士转"
+      ],
+      "search_names": {
+        "CN": [
+          "爵士乐纹章",
+          "爵士转"
+        ],
+        "US": [
+          "Jazz Emblem",
+          "je"
+        ],
+        "TW": [
+          "爵士樂徽章"
+        ]
+      },
+      "type": "zhuanzhi2",
+      "type_name": "转职纹章",
+      "effect_html": "携带者获得【爵士乐】羁绊。<br><tftitemrules>难以捉摸 - 无法被打造。</tftitemrules>",
+      "effect_text": "携带者获得【爵士乐】羁绊。\n难以捉摸 - 无法被打造。",
+      "effect_attr": "【HP】+100【DIST】【AS】+10%",
+      "formula": [],
+      "trait": {
+        "kind": "race",
+        "id": 5,
+        "name": "爵士乐",
+        "key": "DA_Jazz19"
+      },
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33065.png"
+    },
+    {
+      "equip_id": 33066,
+      "key": "DA_TrueDamage19_Emblem",
+      "code": "AL",
+      "name": "真实伤害纹章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "真实伤害纹章"
+        ],
+        "US": [
+          "True Damage Emblem",
+          "tde"
+        ],
+        "TW": [
+          "True Damage徽章"
+        ]
+      },
+      "type": "zhuanzhi2",
+      "type_name": "转职纹章",
+      "effect_html": "携带者获得【真实伤害】羁绊。<br><tftitemrules>难以捉摸 - 无法被打造。</tftitemrules>",
+      "effect_text": "携带者获得【真实伤害】羁绊。\n难以捉摸 - 无法被打造。",
+      "effect_attr": "【HP】+150【DIST】【AD】+10%【DIST】【AP】+10%",
+      "formula": [],
+      "trait": {
+        "kind": "race",
+        "id": 11,
+        "name": "真实伤害",
+        "key": "DA_TrueDamage19"
+      },
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33066.png"
+    },
+    {
+      "equip_id": 33070,
+      "key": "DA_Choreographer19_Emblem",
+      "code": "AP",
+      "name": "编舞师纹章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "编舞师纹章"
+        ],
+        "US": [
+          "Choreographer Emblem",
+          "ce"
+        ],
+        "TW": [
+          "編舞者徽章"
+        ]
+      },
+      "type": "zhuanzhi2",
+      "type_name": "转职纹章",
+      "effect_html": "携带者获得【编舞师】羁绊，并根据其位于前2排还是后2排获得额外加成。<br>前排：提升25%治疗量和护盾值。<br>后排：20%攻击速度和额外移动速度。<br><tftitemrules>难以捉摸 - 无法被打造。</tftitemrules>",
+      "effect_text": "携带者获得【编舞师】羁绊，并根据其位于前2排还是后2排获得额外加成。\n前排：提升25%治疗量和护盾值。\n后排：20%攻击速度和额外移动速度。\n难以捉摸 - 无法被打造。",
+      "effect_attr": "【HP】+200【DIST】【MANAREGEN】+1",
+      "formula": [],
+      "trait": {
+        "kind": "job",
+        "id": 3,
+        "name": "编舞师",
+        "key": "DA_Choreographer19"
+      },
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33070.png"
+    },
+    {
+      "equip_id": 33071,
+      "key": "DA_Juggernaut19_Emblem",
+      "code": "AQ",
+      "name": "主宰纹章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "主宰纹章"
+        ],
+        "US": [
+          "Juggernaut Emblem",
+          "je"
+        ],
+        "TW": [
+          "重裝戰士徽章"
+        ]
+      },
+      "type": "zhuanzhi2",
+      "type_name": "转职纹章",
+      "effect_html": "携带者获得【主宰】羁绊，以及不可阻挡效果。<br>携带者每拥有1000最大生命值，就会获得5%伤害增幅。<br><tftitemrules>难以捉摸 - 无法被打造。</tftitemrules>",
+      "effect_text": "携带者获得【主宰】羁绊，以及不可阻挡效果。\n携带者每拥有1000最大生命值，就会获得5%伤害增幅。\n难以捉摸 - 无法被打造。",
+      "effect_attr": "【HP】+250",
+      "formula": [],
+      "trait": {
+        "kind": "job",
+        "id": 13,
+        "name": "主宰",
+        "key": "DA_Juggernaut19"
+      },
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33071.png"
+    },
+    {
+      "equip_id": 33072,
+      "key": "DA_Manager19_Emblem",
+      "code": "AR",
+      "name": "经纪人纹章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "经纪人纹章"
+        ],
+        "US": [
+          "Manager Emblem",
+          "me"
+        ],
+        "TW": [
+          "經紀人徽章"
+        ]
+      },
+      "type": "zhuanzhi2",
+      "type_name": "转职纹章",
+      "effect_html": "携带者获得【经纪人】羁绊。<br>在施放技能时，将携带者消耗法力值的20%提供给位于【聚光灯格】内的友军。<br><tftitemrules>难以捉摸 - 无法被打造。</tftitemrules>",
+      "effect_text": "携带者获得【经纪人】羁绊。\n在施放技能时，将携带者消耗法力值的20%提供给位于【聚光灯格】内的友军。\n难以捉摸 - 无法被打造。",
+      "effect_attr": "【HP】+250【DIST】【MANAREGEN】+2",
+      "formula": [],
+      "trait": {
+        "kind": "job",
+        "id": 1,
+        "name": "经纪人",
+        "key": "DA_Manager19"
+      },
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33072.png"
+    },
+    {
+      "equip_id": 33076,
+      "key": "DA_GlitterBomb19_Emblem",
+      "code": "AV",
+      "name": "高能流行纹章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "高能流行纹章"
+        ],
+        "US": [
+          "Hyperpop Emblem",
+          "he"
+        ],
+        "TW": [
+          "超流行徽章"
+        ]
+      },
+      "type": "zhuanzhi2",
+      "type_name": "转职纹章",
+      "effect_html": "携带者获得【高能流行】羁绊。<br><tftitemrules>难以捉摸 - 无法被打造。</tftitemrules>",
+      "effect_text": "携带者获得【高能流行】羁绊。\n难以捉摸 - 无法被打造。",
+      "effect_attr": "【HP】+250【DIST】【AS】+20%",
+      "formula": [],
+      "trait": {
+        "kind": "race",
+        "id": 6,
+        "name": "高能流行",
+        "key": "DA_GlitterBomb19"
+      },
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33076.png"
+    },
+    {
+      "equip_id": 20002,
+      "key": "DA_Artifact_DeathsDefiance",
+      "code": "Cy",
+      "name": "死亡蔑视",
+      "jcc_name": "死亡之蔑",
+      "nickname": "死舞",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "死亡蔑视",
+          "死舞"
+        ],
+        "US": [
+          "Death's Defiance",
+          "dd"
+        ],
+        "TW": [
+          "死亡之蔑"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "携带者受到伤害的50%会转而在4秒内作为非致命伤害逐渐承受。<br><tftitemrules>唯一 - 每个弈子仅可装备1件</tftitemrules>",
+      "effect_text": "携带者受到伤害的50%会转而在4秒内作为非致命伤害逐渐承受。\n唯一 - 每个弈子仅可装备1件",
+      "effect_attr": "【AD】+25%【DIST】【AS】+15%【DIST】【ARMOR】+40【DIST】【SV】+25%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "适用于前排战士英雄，增加回复和坦度，饮血剑的上位替代装备。",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/20002.png"
+    },
+    {
+      "equip_id": 20003,
+      "key": "DA_Artifact_Manazane",
+      "code": "Cm",
+      "name": "魔蕴",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "魔蕴"
+        ],
+        "US": [
+          "Manazane"
+        ],
+        "TW": [
+          "魔力之蘊"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "在战斗中首次施放技能后，在5秒内持续回复共110法力值。<br><tftitemrules>唯一 - 每个弈子仅可装备1件</tftitemrules>",
+      "effect_text": "在战斗中首次施放技能后，在5秒内持续回复共110法力值。\n唯一 - 每个弈子仅可装备1件",
+      "effect_attr": "【AD】+15%【DIST】【AP】+15%【DIST】【MANAREGEN】+1",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "能让弈子快速放出多个技能，大多情况下可作为蓝霸符和朔极之矛的上位替代。",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/20003.png"
+    },
+    {
+      "equip_id": 20004,
+      "key": "DA_Artifact_InfinityForce",
+      "code": "Cz",
+      "name": "三相之力",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "三相"
+      ],
+      "search_names": {
+        "CN": [
+          "三相之力",
+          "三相"
+        ],
+        "US": [
+          "Infinity Force",
+          "if"
+        ],
+        "TW": [
+          "無盡之力"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "<tftitemrules>成吨的一切！</tftitemrules>",
+      "effect_text": "成吨的一切！",
+      "effect_attr": "【AD】+30%【DIST】【AP】+30%【DIST】【AS】+30%【DIST】【ARMOR】+30【DIST】【HP】+300【DIST】【MR】+30",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "全面的属性加成，通用性高，一般由前排战士或者后排物理输出核心携带。",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/20004.png"
+    },
+    {
+      "equip_id": 20009,
+      "key": "DA_Artifact_GoldCollector",
+      "code": "DA",
+      "name": "金币收集者",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "收集者"
+      ],
+      "search_names": {
+        "CN": [
+          "金币收集者",
+          "收集者"
+        ],
+        "US": [
+          "Gold Collector",
+          "gc"
+        ],
+        "TW": [
+          "金幣蒐集者"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "攻击和技能会处决生命值低于最大生命值12%的目标。处决有25%几率掉落1金币。<br><tftitemrules>唯一 - 每个弈子仅可装备1件</tftitemrules>",
+      "effect_text": "攻击和技能会处决生命值低于最大生命值12%的目标。处决有25%几率掉落1金币。\n唯一 - 每个弈子仅可装备1件",
+      "effect_attr": "【AD】+35%【DIST】【CRIT】+20%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "前期有战力时通过该装备掉落金币，可以让经济起飞，但后期战力一般。",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/20009.png"
+    },
+    {
+      "equip_id": 20010,
+      "key": "DA_Artifact_ZhonyasParadox",
+      "code": "DB",
+      "name": "中娅悖论",
+      "jcc_name": null,
+      "nickname": "金身",
+      "other_names": [
+        "中娅"
+      ],
+      "search_names": {
+        "CN": [
+          "中娅悖论",
+          "金身",
+          "中娅"
+        ],
+        "US": [
+          "Zhonya's Paradox",
+          "zp"
+        ],
+        "TW": [
+          "中婭悖論之鐘"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "每场战斗仅触发1次：在40%生命值时，携带者获得持续3秒的免疫伤害、不可阻挡和不可被选取效果。<br><tftitemrules>唯一 - 每个弈子仅可装备1件</tftitemrules>",
+      "effect_text": "每场战斗仅触发1次：在40%生命值时，携带者获得持续3秒的免疫伤害、不可阻挡和不可被选取效果。\n唯一 - 每个弈子仅可装备1件",
+      "effect_attr": "【AP】+25%【DIST】【ARMOR】+25【DIST】【MR】+25",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "超强的保命装备，3秒无敌还有高属性加成，法系战士或后排输出皆可携带。",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/20010.png"
+    },
+    {
+      "equip_id": 20011,
+      "key": "DA_Artifact_Hullcrusher",
+      "code": "DC",
+      "name": "碎舰者",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "破舰者"
+      ],
+      "search_names": {
+        "CN": [
+          "碎舰者",
+          "破舰者"
+        ],
+        "US": [
+          "Hullcrusher"
+        ],
+        "TW": [
+          "碎船戰斧"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "战斗开始时：如果邻格内没有友军，获得500生命值、15%物理加成和15%法术加成。",
+      "effect_text": "战斗开始时：如果邻格内没有友军，获得500生命值、15%物理加成和15%法术加成。",
+      "effect_attr": "【ARMOR】+60【DIST】【MR】+60",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "前期坦克携带该装备巨肉，容易打连胜。",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/20011.png"
+    },
+    {
+      "equip_id": 20017,
+      "key": "DA_Artifact_MogulsMail",
+      "code": "DE",
+      "name": "大亨之铠",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "大亨"
+      ],
+      "search_names": {
+        "CN": [
+          "大亨之铠",
+          "大亨"
+        ],
+        "US": [
+          "Mogul's Mail",
+          "mm"
+        ],
+        "TW": [
+          "權貴之甲"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "在承受伤害时提供1护甲、1魔抗和3生命值，这个效果至多叠加至35次。<br>在满层时，提供【GOLD】1金币并且每11秒继续提供【GOLD】1金币。<br><tftitemrules>唯一 - 每位弈子仅可装备1件</tftitemrules>",
+      "effect_text": "在承受伤害时提供1护甲、1魔抗和3生命值，这个效果至多叠加至35次。\n在满层时，提供【GOLD】1金币并且每11秒继续提供【GOLD】1金币。\n唯一 - 每位弈子仅可装备1件",
+      "effect_attr": "【HP】+300",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "效果类似于坦克版的【泰坦的坚决】，满层还提供金币，适合前期拿积累经济，后期效果一般，只建议建议前期选取。",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/20017.png"
+    },
+    {
+      "equip_id": 20044,
+      "key": "DA_Artifact_Dawncore",
+      "code": "Ct",
+      "name": "黎明核心",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "黎明核心"
+        ],
+        "US": [
+          "Dawncore"
+        ],
+        "TW": [
+          "破曉之核"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "携带者施放技能所消耗的法力值降低10。后续每次施放技能时，会使所消耗的法力值降低5%，直至最小值15。",
+      "effect_text": "携带者施放技能所消耗的法力值降低10。后续每次施放技能时，会使所消耗的法力值降低5%，直至最小值15。",
+      "effect_attr": "【AD】+20%【DIST】【AP】+20%【DIST】【MANAREGEN】+1",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/20044.png"
+    },
+    {
+      "equip_id": 20101,
+      "key": "DA_Artifact_GamblersBlade",
+      "code": "DF",
+      "name": "投机者之刃",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "投机者"
+      ],
+      "search_names": {
+        "CN": [
+          "投机者之刃",
+          "投机者"
+        ],
+        "US": [
+          "Gambler's Blade",
+          "gb"
+        ],
+        "TW": [
+          "賭徒之刀"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "获得1%x你金币存款的额外攻击速度（在30金币时达到最大值）。<br>每次攻击有6%几率掉落1金币。<br><tftitemrules>唯一 - 每位英雄仅可装备1件</tftitemrules>",
+      "effect_text": "获得1%x你金币存款的额外攻击速度（在30金币时达到最大值）。\n每次攻击有6%几率掉落1金币。\n唯一 - 每位英雄仅可装备1件",
+      "effect_attr": "【AS】+55%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "金币越多攻速越高，同时攻击有概率掉落金币，适合前期拿积累经济，后期效果一般，只建议建议前期选取。",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/20101.png"
+    },
+    {
+      "equip_id": 30002,
+      "key": "DA_Item_Artifact_TalismanOfAscension",
+      "code": "DG",
+      "name": "飞升护符",
+      "jcc_name": null,
+      "nickname": "金丹",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "飞升护符",
+          "金丹"
+        ],
+        "US": [
+          "Talisman of Ascension",
+          "toa"
+        ],
+        "TW": [
+          "昇華護符"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "在22秒后，获得100%最大生命值、12法力回复和120%伤害增幅，持续到战斗环节结束。",
+      "effect_text": "在22秒后，获得100%最大生命值、12法力回复和120%伤害增幅，持续到战斗环节结束。",
+      "effect_attr": "【AD】+20%【DIST】【AP】+20%【DIST】【HP】+450",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/30002.png"
+    },
+    {
+      "equip_id": 30004,
+      "key": "DA_Artifact_Fishbones",
+      "code": "DH",
+      "name": "鱼骨头",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "鱼骨头"
+        ],
+        "US": [
+          "Fishbones"
+        ],
+        "TW": [
+          "惡鯊火箭"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "携带者的攻击会瞄准随机的敌人。获得+2攻击距离。",
+      "effect_text": "携带者的攻击会瞄准随机的敌人。获得+2攻击距离。",
+      "effect_attr": "【AD】+35%【DIST】【AS】+25%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/30004.png"
+    },
+    {
+      "equip_id": 30006,
+      "key": "DA_Artifact_HorizonFocus",
+      "code": "DI",
+      "name": "视界专注",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "视界专注"
+        ],
+        "US": [
+          "Horizon Focus",
+          "hf"
+        ],
+        "TW": [
+          "視界專注"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "将一名敌人眩晕时会引发闪电对其进行打击，造成相当于其30%最大生命值的魔法伤害。",
+      "effect_text": "将一名敌人眩晕时会引发闪电对其进行打击，造成相当于其30%最大生命值的魔法伤害。",
+      "effect_attr": "【ARMOR】+20【DIST】【HP】+250【DIST】【MR】+20【DIST】【MANAREGEN】+2",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/30006.png"
+    },
+    {
+      "equip_id": 30007,
+      "key": "DA_Artifact_Mittens",
+      "code": "DJ",
+      "name": "连指手套",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "连指"
+      ],
+      "search_names": {
+        "CN": [
+          "连指手套",
+          "连指"
+        ],
+        "US": [
+          "Mittens"
+        ],
+        "TW": [
+          "小手套"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "将携带者缩小，为其提供移动速度提升并免疫缓速、灼烧、以及重伤。<br><tftitemrules>缓速：降低攻击速度。</tftitemrules><tftitemrules>灼烧：每秒造成目标一部分最大生命值的真实伤害。</tftitemrules><tftitemrules>重伤：降低受到的治疗效果。</tftitemrules>",
+      "effect_text": "将携带者缩小，为其提供移动速度提升并免疫缓速、灼烧、以及重伤。\n缓速：降低攻击速度。灼烧：每秒造成目标一部分最大生命值的真实伤害。重伤：降低受到的治疗效果。",
+      "effect_attr": "【AS】+65%【DIST】【DA】+15%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/30007.png"
+    },
+    {
+      "equip_id": 30009,
+      "key": "DA_Artifact_RapidFireCannon",
+      "code": "DK",
+      "name": "疾射火炮",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "火炮"
+      ],
+      "search_names": {
+        "CN": [
+          "疾射火炮",
+          "火炮"
+        ],
+        "US": [
+          "Rapid Firecannon",
+          "rf"
+        ],
+        "TW": [
+          "衝擊火炮"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "获得+1攻击距离，并且这个距离会在携带者每击败一个敌人时提升1。",
+      "effect_text": "获得+1攻击距离，并且这个距离会在携带者每击败一个敌人时提升1。",
+      "effect_attr": "【AS】+55%【DIST】【DA】+8%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/30009.png"
+    },
+    {
+      "equip_id": 30011,
+      "key": "DA_Artifact_LudensTempest",
+      "code": "DS",
+      "name": "卢登的激荡",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "卢登"
+      ],
+      "search_names": {
+        "CN": [
+          "卢登的激荡",
+          "卢登"
+        ],
+        "US": [
+          "Luden's Tempest",
+          "lt"
+        ],
+        "TW": [
+          "盧登驟雨"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "在击杀目标时，会对与目标相距最近的两个敌人造成魔法伤害，伤害值为过量伤害的100%外加130。",
+      "effect_text": "在击杀目标时，会对与目标相距最近的两个敌人造成魔法伤害，伤害值为过量伤害的100%外加130。",
+      "effect_attr": "【AD】+55%【DIST】【AP】+55%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/30011.png"
+    },
+    {
+      "equip_id": 30012,
+      "key": "DA_Artifact_SilvermereDawn",
+      "code": "DL",
+      "name": "密银黎明",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "密银"
+      ],
+      "search_names": {
+        "CN": [
+          "密银黎明",
+          "密银"
+        ],
+        "US": [
+          "Silvermere Dawn",
+          "sd"
+        ],
+        "TW": [
+          "銀織黎明"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "为携带者提供免疫晕眩，并且携带者的攻击可以使目标晕眩0.8秒。<br>携带者的攻击速度被锁定在0.5。",
+      "effect_text": "为携带者提供免疫晕眩，并且携带者的攻击可以使目标晕眩0.8秒。\n携带者的攻击速度被锁定在0.5。",
+      "effect_attr": "【AD】+150%【DIST】【ARMOR】+30【DIST】【MR】+30【DIST】【SV】+30%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/30012.png"
+    },
+    {
+      "equip_id": 30013,
+      "key": "TFT_Item_Artifact_ProwlersClaw",
+      "code": "Qm",
+      "name": "暗行者之爪",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "暗爪",
+        "跳刀"
+      ],
+      "search_names": {
+        "CN": [
+          "暗行者之爪",
+          "暗爪",
+          "跳刀"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "在击杀一个目标后，摆脱负面效果并冲刺到4格内相距最远的那个目标处。下两次暴击攻击造成50%额外暴击伤害。<br><tftitemrules>该装备云顶已移除，金铲铲正常。</tftitemrules>",
+      "effect_text": "在击杀一个目标后，摆脱负面效果并冲刺到4格内相距最远的那个目标处。下两次暴击攻击造成50%额外暴击伤害。\n该装备云顶已移除，金铲铲正常。",
+      "effect_attr": "【AD】+35%【DIST】【CRIT】+45%【DIST】【HP】+300",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/30013.png"
+    },
+    {
+      "equip_id": 30016,
+      "key": "DA_Artifact_BlightingJewel",
+      "code": "DN",
+      "name": "枯萎珠宝",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "枯萎"
+      ],
+      "search_names": {
+        "CN": [
+          "枯萎珠宝",
+          "枯萎"
+        ],
+        "US": [
+          "Blighting Jewel",
+          "bj"
+        ],
+        "TW": [
+          "枯萎寶石"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "造成魔法伤害时会将目标的魔法抗性削减2。如果目标的魔法抗性是0，则转而为携带者提供2法力值。<br><tftitemrules>持续伤害每</tftitemrules>0.5<tftitemrules>秒仅能在每个敌人身上触发1次该效果。</tftitemrules>",
+      "effect_text": "造成魔法伤害时会将目标的魔法抗性削减2。如果目标的魔法抗性是0，则转而为携带者提供2法力值。\n持续伤害每0.5秒仅能在每个敌人身上触发1次该效果。",
+      "effect_attr": "【AP】+20%【DIST】【MANAREGEN】+2",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/30016.png"
+    },
+    {
+      "equip_id": 30017,
+      "key": "DA_Artifact_WitsEnd",
+      "code": "DO",
+      "name": "智慧末刃",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "智慧末刃"
+        ],
+        "US": [
+          "Wit's End",
+          "we"
+        ],
+        "TW": [
+          "智慧末刃"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "攻击造成25/45/65/85/100额外魔法伤害。治疗携带者，数额为造成所有魔法伤害的25%。<br><tftitemrules>此伤害基于阶段提升。</tftitemrules>",
+      "effect_text": "攻击造成25/45/65/85/100额外魔法伤害。治疗携带者，数额为造成所有魔法伤害的25%。\n此伤害基于阶段提升。",
+      "effect_attr": "【HP】+300【DIST】【ARMOR】+20【DIST】【MR】+20【DIST】【AS】+25%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/30017.png"
+    },
+    {
+      "equip_id": 30018,
+      "key": "DA_Artifact_ForbiddenIdol",
+      "code": "FM",
+      "name": "禁忌雕像",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "禁忌雕像"
+        ],
+        "US": [
+          "Forbidden Idol",
+          "fi"
+        ],
+        "TW": [
+          "禁忌之像"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "护盾效果会将其50%的护盾值转化为最大生命值作为替代。",
+      "effect_text": "护盾效果会将其50%的护盾值转化为最大生命值作为替代。",
+      "effect_attr": "【HP】+500【DIST】【MANAREGEN】+2",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/30018.png"
+    },
+    {
+      "equip_id": 30019,
+      "key": "DA_Artifact_LichBane",
+      "code": "DP",
+      "name": "巫妖之祸",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "巫妖"
+      ],
+      "search_names": {
+        "CN": [
+          "巫妖之祸",
+          "巫妖"
+        ],
+        "US": [
+          "Lich Bane",
+          "lb"
+        ],
+        "TW": [
+          "巫妖之禍"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "携带者在每次技能施放后的第一次攻击造成175/275/375/475/575额外魔法伤害。<br><tftitemrules>这个伤害基于阶段数提升。</tftitemrules>",
+      "effect_text": "携带者在每次技能施放后的第一次攻击造成175/275/375/475/575额外魔法伤害。\n这个伤害基于阶段数提升。",
+      "effect_attr": "【AP】+55%【DIST】【AS】+10%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/30019.png"
+    },
+    {
+      "equip_id": 30020,
+      "key": "DA_Artifact_LightshieldCrest",
+      "code": "DQ",
+      "name": "光盾徽章",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "光盾"
+      ],
+      "search_names": {
+        "CN": [
+          "光盾徽章",
+          "光盾"
+        ],
+        "US": [
+          "Lightshield Crest",
+          "lc"
+        ],
+        "TW": [
+          "光盾之紋"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "每3秒，为生命值百分比最低的友军提供持续5秒的护盾，护盾值相当于携带者70%的护甲与魔法抗性总和。<br>阵亡时，为所有友军提供该护盾。",
+      "effect_text": "每3秒，为生命值百分比最低的友军提供持续5秒的护盾，护盾值相当于携带者70%的护甲与魔法抗性总和。\n阵亡时，为所有友军提供该护盾。",
+      "effect_attr": "【ARMOR】+55【DIST】【MR】+55",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/30020.png"
+    },
+    {
+      "equip_id": 30021,
+      "key": "DA_Artifact_SeekersArmguard",
+      "code": "DR",
+      "name": "探索者的护臂",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "护臂"
+      ],
+      "search_names": {
+        "CN": [
+          "探索者的护臂",
+          "护臂"
+        ],
+        "US": [
+          "Seeker's Armguard",
+          "sa"
+        ],
+        "TW": [
+          "探索者護腕"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "参与击杀后会使携带者的护甲、魔抗和法术加成提升20。",
+      "effect_text": "参与击杀后会使携带者的护甲、魔抗和法术加成提升20。",
+      "effect_attr": "【AP】+25%【DIST】【ARMOR】+15【DIST】【MR】+15【DIST】【SV】+25%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/30021.png"
+    },
+    {
+      "equip_id": 31004,
+      "key": "DA_Artifact_NavoriFlickerblade",
+      "code": "Cu",
+      "name": "纳沃利烁刃",
+      "jcc_name": "烁刃",
+      "nickname": null,
+      "other_names": [
+        "迅刃"
+      ],
+      "search_names": {
+        "CN": [
+          "纳沃利烁刃",
+          "迅刃"
+        ],
+        "US": [
+          "Flickerblades"
+        ],
+        "TW": [
+          "閃刃"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "攻击提供4%可叠加的攻击速度。每3次攻击还会提供2%物理加成和2%法术加成。",
+      "effect_text": "攻击提供4%可叠加的攻击速度。每3次攻击还会提供2%物理加成和2%法术加成。",
+      "effect_attr": "【AP】+10%【DIST】【AS】+20%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/31004.png"
+    },
+    {
+      "equip_id": 31005,
+      "key": "DA_Artifact_StatikkShiv",
+      "code": "Cv",
+      "name": "斯塔缇克电刃",
+      "jcc_name": null,
+      "nickname": "电刀",
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "斯塔缇克电刃",
+          "电刀"
+        ],
+        "US": [
+          "Statikk Shiv",
+          "ss"
+        ],
+        "TW": [
+          "史提克彈簧刀"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "每第3次攻击对6名敌人造成15+携带者35%法术加成的额外魔法伤害。",
+      "effect_text": "每第3次攻击对6名敌人造成15+携带者35%法术加成的额外魔法伤害。",
+      "effect_attr": "【AP】+25%【DIST】【AS】+40%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/31005.png"
+    },
+    {
+      "equip_id": 31006,
+      "key": "DA_Artifact_TitanicHydra",
+      "code": "Cw",
+      "name": "巨型九头蛇",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "巨九"
+      ],
+      "search_names": {
+        "CN": [
+          "巨型九头蛇",
+          "巨九"
+        ],
+        "US": [
+          "Titanic Hydra",
+          "th"
+        ],
+        "TW": [
+          "泰坦九頭蛇"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "攻击对目标和邻格敌人造成相当于携带者最大生命值2%外加4%物理加成的额外物理伤害。",
+      "effect_text": "攻击对目标和邻格敌人造成相当于携带者最大生命值2%外加4%物理加成的额外物理伤害。",
+      "effect_attr": "【AD】+20%【DIST】【AS】+20%【DIST】【HP】+300",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/31006.png"
+    },
+    {
+      "equip_id": 31007,
+      "key": "DA_Artifact_TheIndomitable",
+      "code": "Cx",
+      "name": "顽强不屈",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "顽强不屈"
+        ],
+        "US": [
+          "The Indomitable",
+          "ti"
+        ],
+        "TW": [
+          "不屈鬥魂"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "携带者的移动速度大幅降低。<br>获得15%最大生命值、不可阻挡效果，并将当前目标拉到近战距离。<br><tftitemrules>唯一 - 每个弈子仅可装备1件</tftitemrules>",
+      "effect_text": "携带者的移动速度大幅降低。\n获得15%最大生命值、不可阻挡效果，并将当前目标拉到近战距离。\n唯一 - 每个弈子仅可装备1件",
+      "effect_attr": "【ARMOR】+20【DIST】【HP】+500【DIST】【MR】+20",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/31007.png"
+    },
+    {
+      "equip_id": 32345,
+      "key": "DA_Artifact_VoidGauntlet",
+      "code": "Cn",
+      "name": "虚空护手",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "虚空护手"
+        ],
+        "US": [
+          "Void Gauntlet",
+          "vg"
+        ],
+        "TW": [
+          "虛空武鬥場"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "储存30%最大生命值且每秒再额外储存2.5%。阵亡时，释放相当于已储存生命值的魔法伤害，由4格内的敌人均摊。<br><tftitemrules>唯一 - 每个弈子仅可装备1件</tftitemrules>",
+      "effect_text": "储存30%最大生命值且每秒再额外储存2.5%。阵亡时，释放相当于已储存生命值的魔法伤害，由4格内的敌人均摊。\n唯一 - 每个弈子仅可装备1件",
+      "effect_attr": "【HP】+300【DIST】【DR】+10%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/32345.png"
+    },
+    {
+      "equip_id": 32346,
+      "key": "DA_Artifact_AegisOfDawn",
+      "code": "Co",
+      "name": "黎明圣盾",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "黎明圣盾"
+        ],
+        "US": [
+          "Aegis of Dawn",
+          "aod"
+        ],
+        "TW": [
+          "黎明聖盾"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "每2.5秒，从1格内的敌人处偷取3护甲，并治疗相当于携带者20%护甲值的生命值。<br>如果还携带了【黄昏圣盾】，则转而每1.25秒触发这件装备的效果。<br><tftitemrules>治疗效果基于阶段提升。</tftitemrules>",
+      "effect_text": "每2.5秒，从1格内的敌人处偷取3护甲，并治疗相当于携带者20%护甲值的生命值。\n如果还携带了【黄昏圣盾】，则转而每1.25秒触发这件装备的效果。\n治疗效果基于阶段提升。",
+      "effect_attr": "【ARMOR】+50【DIST】【HP】+400",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/32346.png"
+    },
+    {
+      "equip_id": 32347,
+      "key": "DA_Artifact_HellfireHatchet",
+      "code": "Cp",
+      "name": "恶火小斧",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "恶火小斧"
+        ],
+        "US": [
+          "Hellfire Hatchet",
+          "hh"
+        ],
+        "TW": [
+          "獄火手斧"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "攻击造成相当于携带者最大生命值3%的额外物理伤害。每损失1%生命值，获得1.5%攻击速度。",
+      "effect_text": "攻击造成相当于携带者最大生命值3%的额外物理伤害。每损失1%生命值，获得1.5%攻击速度。",
+      "effect_attr": "【HP】+400【DIST】【SV】+20%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/32347.png"
+    },
+    {
+      "equip_id": 32349,
+      "key": "DA_Artifact_AegisOfDusk",
+      "code": "Cq",
+      "name": "黄昏圣盾",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "黄昏圣盾"
+        ],
+        "US": [
+          "Aegis of Dusk",
+          "aod"
+        ],
+        "TW": [
+          "黃昏聖盾"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "每2.5秒，从1格内的敌人处偷取3魔抗，并造成相当于携带者18%魔抗值的魔法伤害。<br>如果还携带了【黎明圣盾】，则转而每1.25秒触发这件装备的效果。<br><tftitemrules>造成的伤害基于阶段提升。</tftitemrules>",
+      "effect_text": "每2.5秒，从1格内的敌人处偷取3魔抗，并造成相当于携带者18%魔抗值的魔法伤害。\n如果还携带了【黎明圣盾】，则转而每1.25秒触发这件装备的效果。\n造成的伤害基于阶段提升。",
+      "effect_attr": "【HP】+400【DIST】【MR】+70",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/32349.png"
+    },
+    {
+      "equip_id": 32350,
+      "key": "DA_Artifact_CappaJuice",
+      "code": "ZH",
+      "name": "帽子饮品",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "帽子饮品"
+        ],
+        "US": [
+          "Cappa Juice",
+          "cj"
+        ],
+        "TW": [
+          "帽帽果汁"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "携带者在每次参与击杀后戴上1顶帽子。携带者从每顶帽子中获得1%物理加成和法术加成。阵亡时，失去20%总帽子数。",
+      "effect_text": "携带者在每次参与击杀后戴上1顶帽子。携带者从每顶帽子中获得1%物理加成和法术加成。阵亡时，失去20%总帽子数。",
+      "effect_attr": "【AD】+25%【DIST】【AP】+25%【DIST】【AS】+25%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/32350.png"
+    },
+    {
+      "equip_id": 32351,
+      "key": "DA_Artifact_EternalPact",
+      "code": "Cs",
+      "name": "永恒契约",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "永恒契约"
+        ],
+        "US": [
+          "Eternal Pact",
+          "ep"
+        ],
+        "TW": [
+          "永恆契約"
+        ]
+      },
+      "type": "aoen",
+      "type_name": "神器",
+      "effect_html": "每场战斗仅触发1次：绑定最大生命值最高的那个己方弈子。如果该友军阵亡，则获得10法力回复和40%法术加成。<br>当该友军使用其技能时，则获得10法力值。每6秒，为该友军提供相当于携带者200%法术加成的护盾值。",
+      "effect_text": "每场战斗仅触发1次：绑定最大生命值最高的那个己方弈子。如果该友军阵亡，则获得10法力回复和40%法术加成。\n当该友军使用其技能时，则获得10法力值。每6秒，为该友军提供相当于携带者200%法术加成的护盾值。",
+      "effect_attr": "【AP】+35%【DIST】【MANAREGEN】+1",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/32351.png"
+    },
+    {
+      "equip_id": 1519,
+      "key": "DA_DeathbladeRadiant",
+      "code": "DT",
+      "name": "光明版死亡之刃",
+      "jcc_name": "光明版锐利之刃",
+      "nickname": null,
+      "other_names": [
+        "杀人剑",
+        "光明杀人剑",
+        "锐利之刃",
+        "光明锐利之刃"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版死亡之刃"
+        ],
+        "US": [
+          "Radiant Deathblade",
+          "rd"
+        ],
+        "TW": [
+          "聖光死神之刃"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "从所有来源中获得30%额外物理加成。",
+      "effect_text": "从所有来源中获得30%额外物理加成。",
+      "effect_attr": "【AD】+100%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1519.png"
+    },
+    {
+      "equip_id": 1521,
+      "key": "DA_GiantSlayer_Radiant",
+      "code": "DU",
+      "name": "光明版巨人杀手",
+      "jcc_name": "光明版巨人捕手",
+      "nickname": null,
+      "other_names": [
+        "巨杀",
+        "光明巨杀",
+        "巨人捕手",
+        "光明巨人捕手"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版巨人杀手"
+        ],
+        "US": [
+          "Radiant Giant Slayer",
+          "rgs"
+        ],
+        "TW": [
+          "聖光巨人殺手"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "对抗坦克时获得30%额外伤害增幅。",
+      "effect_text": "对抗坦克时获得30%额外伤害增幅。",
+      "effect_attr": "【AD】+30%【DIST】【AP】+30%【DIST】【AS】+30%【DIST】【DA】+30%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1521.png"
+    },
+    {
+      "equip_id": 1523,
+      "key": "DA_HextechGunbladeRadiant",
+      "code": "DV",
+      "name": "光明版海克斯科技枪刃",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "科技枪",
+        "光明科技枪"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版海克斯科技枪刃"
+        ],
+        "US": [
+          "Radiant Hextech Gunblade",
+          "rhg"
+        ],
+        "TW": [
+          "聖光海克斯科技槍刃"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "为生命值百分比最低的友军提供相当于造成伤害40%的治疗。",
+      "effect_text": "为生命值百分比最低的友军提供相当于造成伤害40%的治疗。",
+      "effect_attr": "【AD】+40%【DIST】【AP】+40%【DIST】【MANAREGEN】+2【DIST】【SV】+30%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1523.png"
+    },
+    {
+      "equip_id": 1525,
+      "key": "DA_SpearOfShojinRadiant",
+      "code": "DW",
+      "name": "光明版朔极之矛",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "青龙刀",
+        "光明青龙刀",
+        "青龙",
+        "光明青龙"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版朔极之矛"
+        ],
+        "US": [
+          "Radiant Spear of Shojin",
+          "rsos"
+        ],
+        "TW": [
+          "聖光精進之矛"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "每次攻击提供10 <TFTRadiantItemBonus>额外法力值</TFTRadiantItemBonus>。",
+      "effect_text": "每次攻击提供10 额外法力值。",
+      "effect_attr": "【AD】+35%【DIST】【AP】+35%【DIST】【MANAREGEN】+2",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1525.png"
+    },
+    {
+      "equip_id": 1527,
+      "key": "DA_EdgeOfNightRadiant",
+      "code": "DX",
+      "name": "光明版夜之锋刃",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "夜刃",
+        "光明夜刃",
+        "复活甲",
+        "光明复活甲"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版夜之锋刃"
+        ],
+        "US": [
+          "Radiant Edge of Night",
+          "reon"
+        ],
+        "TW": [
+          "聖光夜色緣界"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "在40%生命值时，短暂变为不可被选取状态、摆脱负面效果并<TFTRadiantItemBonus>治疗所有已损失生命值</TFTRadiantItemBonus>。",
+      "effect_text": "在40%生命值时，短暂变为不可被选取状态、摆脱负面效果并治疗所有已损失生命值。",
+      "effect_attr": "【AD】+30%【DIST】【AP】+30%【DIST】【AS】+30%【DIST】【ARMOR】+40",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1527.png"
+    },
+    {
+      "equip_id": 1529,
+      "key": "DA_BloodthirsterRadiant",
+      "code": "DY",
+      "name": "光明版饮血剑",
+      "jcc_name": "光明版汲取剑",
+      "nickname": null,
+      "other_names": [
+        "汲取剑",
+        "光明汲取剑",
+        "饮血",
+        "光明饮血"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版饮血剑"
+        ],
+        "US": [
+          "Radiant Bloodthirster",
+          "rb"
+        ],
+        "TW": [
+          "聖光嗜血者"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "每场战斗仅触发1次：在50%生命值时，获得相当于50%最大生命值的护盾值。在该效果触发后，获得30%全能吸血，持续至战斗结束。",
+      "effect_text": "每场战斗仅触发1次：在50%生命值时，获得相当于50%最大生命值的护盾值。在该效果触发后，获得30%全能吸血，持续至战斗结束。",
+      "effect_attr": "【AD】+30%【DIST】【AP】+30%【DIST】【MR】+40【DIST】【SV】+40%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1529.png"
+    },
+    {
+      "equip_id": 1535,
+      "key": "DA_InfinityEdgeRadiant",
+      "code": "Da",
+      "name": "光明版无尽之刃",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "无尽",
+        "光明无尽"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版无尽之刃"
+        ],
+        "US": [
+          "Radiant Infinity Edge",
+          "rie"
+        ],
+        "TW": [
+          "聖光無盡之刃"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "获得<TFTKeyword>技能暴击</TFTKeyword>。<br><tftitemrules>【技能暴击】：技能伤害可以造成暴击。额外的【技能暴击】提供10%暴击伤害。</tftitemrules>",
+      "effect_text": "获得技能暴击。\n【技能暴击】：技能伤害可以造成暴击。额外的【技能暴击】提供10%暴击伤害。",
+      "effect_attr": "【AD】+75%【DIST】【CRIT】+75%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1535.png"
+    },
+    {
+      "equip_id": 1539,
+      "key": "DA_GuinsoosRagebladeRadiant",
+      "code": "Dc",
+      "name": "光明版鬼索的狂暴之刃",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "羊刀",
+        "光明羊刀"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版鬼索的狂暴之刃"
+        ],
+        "US": [
+          "Radiant Guinsoo's Rageblade",
+          "rgr"
+        ],
+        "TW": [
+          "聖光鬼索的狂暴之刃"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "每秒获得16<TFTRadiantItemBonus>%</TFTRadiantItemBonus>可叠加的攻击速度。",
+      "effect_text": "每秒获得16%可叠加的攻击速度。",
+      "effect_attr": "【AP】+20%【DIST】【AS】+25%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1539.png"
+    },
+    {
+      "equip_id": 1543,
+      "key": "DA_TitansResolve_Radiant",
+      "code": "De",
+      "name": "光明版泰坦的坚决",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "泰坦",
+        "光明泰坦"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版泰坦的坚决"
+        ],
+        "US": [
+          "Radiant Titan's Resolve",
+          "rtr"
+        ],
+        "TW": [
+          "聖光泰坦的決意"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "在攻击或受到伤害时获得4%物理加成和法术加成，至多可叠加25次。<br>在叠满层数后，获得30%最大生命值，并获得不可阻挡效果。",
+      "effect_text": "在攻击或受到伤害时获得4%物理加成和法术加成，至多可叠加25次。\n在叠满层数后，获得30%最大生命值，并获得不可阻挡效果。",
+      "effect_attr": "【AS】+20%【DIST】【ARMOR】+40",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1543.png"
+    },
+    {
+      "equip_id": 1551,
+      "key": "DA_LastWhisperRadiant",
+      "code": "Dh",
+      "name": "光明版最后的轻语",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "破甲弓",
+        "光明破甲弓",
+        "轻语",
+        "光明轻语",
+        "穿甲弓",
+        "光明穿甲弓"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版最后的轻语"
+        ],
+        "US": [
+          "Radiant Last Whisper",
+          "rlw"
+        ],
+        "TW": [
+          "聖光最後耳語"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "攻击和技能伤害都会对目标施加持续<TFTRadiantItemBonus>至战斗环节结束</TFTRadiantItemBonus>的30%<TFTKeyword>护甲击碎</TFTKeyword>。这个效果不会叠加。<br><tftitemrules>护甲击碎：降低护甲值</tftitemrules>",
+      "effect_text": "攻击和技能伤害都会对目标施加持续至战斗环节结束的30%护甲击碎。这个效果不会叠加。\n护甲击碎：降低护甲值",
+      "effect_attr": "【AD】+45%【DIST】【AS】+40%【DIST】【CRIT】+40%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1551.png"
+    },
+    {
+      "equip_id": 1553,
+      "key": "DA_RabadonsDeathcap_Radiant",
+      "code": "Di",
+      "name": "光明版灭世者的死亡之帽",
+      "jcc_name": "光明版班克斯的魔法帽",
+      "nickname": null,
+      "other_names": [
+        "帽子",
+        "光明帽子",
+        "班克斯的魔法帽",
+        "光明班克斯的魔法帽"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版灭世者的死亡之帽"
+        ],
+        "US": [
+          "Radiant Rabadon's Deathcap",
+          "rrd"
+        ],
+        "TW": [
+          "聖光死亡之帽"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "从所有来源中获得30%额外法术加成。",
+      "effect_text": "从所有来源中获得30%额外法术加成。",
+      "effect_attr": "【AP】+115%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1553.png"
+    },
+    {
+      "equip_id": 1555,
+      "key": "DA_ArchangelsStaffRadiant",
+      "code": "Dj",
+      "name": "光明版大天使之杖",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "大天使",
+        "光明大天使"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版大天使之杖"
+        ],
+        "US": [
+          "Radiant Archangel's Staff",
+          "ras"
+        ],
+        "TW": [
+          "聖光大天使之杖"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "在战斗期间，每5秒获得40<TFTRadiantItemBonus>%</TFTRadiantItemBonus>法术加成。",
+      "effect_text": "在战斗期间，每5秒获得40%法术加成。",
+      "effect_attr": "【AP】+60%【DIST】【MANAREGEN】+2",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1555.png"
+    },
+    {
+      "equip_id": 1559,
+      "key": "DA_IonicSparkRadiant",
+      "code": "Dl",
+      "name": "光明版离子火花",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "离子",
+        "光明离子"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版离子火花"
+        ],
+        "US": [
+          "Radiant Ionic Spark",
+          "ris"
+        ],
+        "TW": [
+          "聖光Ionic Spark"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "对2格内的敌人们施加30%<TFTKeyword>魔抗击碎</TFTKeyword>。在敌人施放一次技能时，对该敌人造成相当于其300%法力值消耗的魔法伤害。<br><tftitemrules>魔抗击碎：降低魔法抗性</tftitemrules>",
+      "effect_text": "对2格内的敌人们施加30%魔抗击碎。在敌人施放一次技能时，对该敌人造成相当于其300%法力值消耗的魔法伤害。\n魔抗击碎：降低魔法抗性",
+      "effect_attr": "【HP】+700【DIST】【AP】+30%【DIST】【MR】+70",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1559.png"
+    },
+    {
+      "equip_id": 1561,
+      "key": "DA_MorellonomiconRadiant",
+      "code": "Dm",
+      "name": "光明版莫雷洛秘典",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "鬼书",
+        "光明鬼书"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版莫雷洛秘典"
+        ],
+        "US": [
+          "Radiant Morellonomicon",
+          "rm"
+        ],
+        "TW": [
+          "聖光黑魔禁書"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "攻击和技能的伤害对敌人们造成持续10秒的2<TFTRadiantItemBonus>%</TFTRadiantItemBonus>灼烧效果和33%重伤效果。<br><tftitemrules>灼烧：每秒造成目标一部分最大生命值的真实伤害</tftitemrules><tftitemrules>重伤：降低受到的治疗效果</tftitemrules>",
+      "effect_text": "攻击和技能的伤害对敌人们造成持续10秒的2%灼烧效果和33%重伤效果。\n灼烧：每秒造成目标一部分最大生命值的真实伤害重伤：降低受到的治疗效果",
+      "effect_attr": "【AP】+35%【DIST】【HP】+300【DIST】【MANAREGEN】+2",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1561.png"
+    },
+    {
+      "equip_id": 1565,
+      "key": "DA_JeweledGauntletRadiant",
+      "code": "Dn",
+      "name": "光明版珠光护手",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "法爆",
+        "光明法爆"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版珠光护手"
+        ],
+        "US": [
+          "Radiant Jeweled Gauntlet",
+          "rjg"
+        ],
+        "TW": [
+          "聖光寶石手套"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "获得<TFTKeyword>技能暴击</TFTKeyword>。<br><tftitemrules>【技能暴击】：技能伤害可以造成暴击。额外的【技能暴击】提供10%暴击伤害。</tftitemrules>",
+      "effect_text": "获得技能暴击。\n【技能暴击】：技能伤害可以造成暴击。额外的【技能暴击】提供10%暴击伤害。",
+      "effect_attr": "【AP】+75%【DIST】【CRIT】+75%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1565.png"
+    },
+    {
+      "equip_id": 1567,
+      "key": "DA_BlueBuffRadiant",
+      "code": "Do",
+      "name": "光明版蓝霸符",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "蓝BUFF",
+        "光明蓝BUFF",
+        "蓝buff",
+        "光明蓝buff"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版蓝霸符"
+        ],
+        "US": [
+          "Radiant Blue Buff",
+          "rbb"
+        ],
+        "TW": [
+          "聖光藍Buff"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "战斗开始时：获得20法力值。",
+      "effect_text": "战斗开始时：获得20法力值。",
+      "effect_attr": "【AD】+40%【DIST】【AP】+40%【DIST】【MANAREGEN】+12",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1567.png"
+    },
+    {
+      "equip_id": 1577,
+      "key": "DA_HandOfJusticeRadiant",
+      "code": "Ds",
+      "name": "光明版正义之手",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "正义",
+        "光明正义"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版正义之手"
+        ],
+        "US": [
+          "Radiant Hand of Justice",
+          "rhoj"
+        ],
+        "TW": [
+          "聖光正義手套"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "获得2个效果：• 35%物理加成和35%法术加成。• 25%全能吸血。<br>生命值高于50%时，物理加成和法术加成翻倍。生命值低于50%时，全能吸血翻倍。",
+      "effect_text": "获得2个效果：• 35%物理加成和35%法术加成。• 25%全能吸血。\n生命值高于50%时，物理加成和法术加成翻倍。生命值低于50%时，全能吸血翻倍。",
+      "effect_attr": "【CRIT】+40%【DIST】【MANAREGEN】+2",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1577.png"
+    },
+    {
+      "equip_id": 1579,
+      "key": "DA_BrambleVestRadiant",
+      "code": "Dt",
+      "name": "光明版棘刺背心",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "反甲",
+        "光明反甲"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版棘刺背心"
+        ],
+        "US": [
+          "Radiant Bramble Vest",
+          "rbv"
+        ],
+        "TW": [
+          "聖光刺藤胸甲"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "获得12%最大生命值。<br>使来自攻击的伤害降低10%。在被任一攻击命中时，对邻格所有敌人造成200魔法伤害。<br><tftitemrules>冷却时间：</tftitemrules>2<tftitemrules>秒</tftitemrules>",
+      "effect_text": "获得12%最大生命值。\n使来自攻击的伤害降低10%。在被任一攻击命中时，对邻格所有敌人造成200魔法伤害。\n冷却时间：2秒",
+      "effect_attr": "【ARMOR】+100",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1579.png"
+    },
+    {
+      "equip_id": 1581,
+      "key": "DA_GargoyleStoneplate_Radiant",
+      "code": "Du",
+      "name": "光明版石像鬼石板甲",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "板甲",
+        "光明板甲",
+        "石像鬼",
+        "光明石像鬼"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版石像鬼石板甲"
+        ],
+        "US": [
+          "Radiant Gargoyle Stoneplate",
+          "rgs"
+        ],
+        "TW": [
+          "聖光石像鬼磐核"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "每有一个敌人以携带者为目标，携带者就会获得20护甲和20魔抗。",
+      "effect_text": "每有一个敌人以携带者为目标，携带者就会获得20护甲和20魔抗。",
+      "effect_attr": "【HP】+400【DIST】【ARMOR】+50【DIST】【MR】+50",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1581.png"
+    },
+    {
+      "equip_id": 1583,
+      "key": "DA_SunfireCape_Radiant",
+      "code": "Dv",
+      "name": "光明版日炎斗篷",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "日炎",
+        "光明日炎"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版日炎斗篷"
+        ],
+        "US": [
+          "Radiant Sunfire Cape",
+          "rsc"
+        ],
+        "TW": [
+          "聖光日炎斗篷"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "获得16%最大生命值。<br>每过2秒，对2格内的一名敌人施加持续10秒的2<TFTRadiantItemBonus>%</TFTRadiantItemBonus><TFTKeyword>灼烧</TFTKeyword>效果和33%<TFTKeyword>重伤</TFTKeyword>效果。<br><tftitemrules>灼烧：每秒造成目标一部分最大生命值的真实伤害</tftitemrules><tftitemrules>重伤：降低受到的治疗效果。</tftitemrules>",
+      "effect_text": "获得16%最大生命值。\n每过2秒，对2格内的一名敌人施加持续10秒的2%灼烧效果和33%重伤效果。\n灼烧：每秒造成目标一部分最大生命值的真实伤害重伤：降低受到的治疗效果。",
+      "effect_attr": "【ARMOR】+40【DIST】【HP】+300",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1583.png"
+    },
+    {
+      "equip_id": 1595,
+      "key": "DA_QuicksilverRadiant",
+      "code": "Dz",
+      "name": "光明版水银",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "光明版水银"
+        ],
+        "US": [
+          "Radiant Quicksilver",
+          "rq"
+        ],
+        "TW": [
+          "聖光水銀兜帽"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "在战斗的最初45秒内获得不可阻挡效果。<br>每秒获得6%可叠加的攻击速度。",
+      "effect_text": "在战斗的最初45秒内获得不可阻挡效果。\n每秒获得6%可叠加的攻击速度。",
+      "effect_attr": "【AS】+40%【DIST】【CRIT】+40%【DIST】【MR】+40",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1595.png"
+    },
+    {
+      "equip_id": 1597,
+      "key": "DA_WarmogsArmorRadiant",
+      "code": "EA",
+      "name": "光明版狂徒铠甲",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "狂徒",
+        "光明狂徒"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版狂徒铠甲"
+        ],
+        "US": [
+          "Radiant Warmog's Armor",
+          "rwa"
+        ],
+        "TW": [
+          "聖光好戰者鎧甲"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "获得36%最大生命值。",
+      "effect_text": "获得36%最大生命值。",
+      "effect_attr": "【HP】+1300",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1597.png"
+    },
+    {
+      "equip_id": 1607,
+      "key": "DA_ThiefsGlovesRadiant",
+      "code": "EC",
+      "name": "光明版窃贼手套",
+      "jcc_name": "光明版秘法手套",
+      "nickname": null,
+      "other_names": [
+        "偷偷",
+        "光明偷偷",
+        "秘法手套",
+        "光明秘法手套"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版窃贼手套"
+        ],
+        "US": [
+          "Radiant Thief's Gloves",
+          "rtg"
+        ],
+        "TW": [
+          "聖光竊賊手套"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "每回合：装备2件随机<TFTRadiantItemBonus>光明版</TFTRadiantItemBonus>装备<br><tftitemrules>[需要用掉3个装备格。]</tftitemrules>",
+      "effect_text": "每回合：装备2件随机光明版装备\n[需要用掉3个装备格。]",
+      "effect_attr": "【CRIT】+20%【DIST】【HP】+150",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1607.png"
+    },
+    {
+      "equip_id": 1616,
+      "key": "DA_ProtectorsVowRadiant",
+      "code": "Dp",
+      "name": "光明版圣盾使的誓约",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "冰甲",
+        "光明冰甲"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版圣盾使的誓约"
+        ],
+        "US": [
+          "Radiant Protector's Vow",
+          "rpv"
+        ],
+        "TW": [
+          "聖光保衛者之誓"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "战斗开始时：获得40法力值。<br>生命值达到40%时，获得30<TFTRadiantItemBonus>法力值</TFTRadiantItemBonus>和相当于<TFTRadiantItemBonus>最大生命值</TFTRadiantItemBonus>50%的护盾值。",
+      "effect_text": "战斗开始时：获得40法力值。\n生命值达到40%时，获得30法力值和相当于最大生命值50%的护盾值。",
+      "effect_attr": "【ARMOR】+50【DIST】【MR】+50【DIST】【MANAREGEN】+2",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1616.png"
+    },
+    {
+      "equip_id": 1617,
+      "key": "DA_StrikersFlailRadiant",
+      "code": "EB",
+      "name": "光明版强袭者的链枷",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "破防者",
+        "光明破防者",
+        "破防",
+        "光明破防"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版强袭者的链枷"
+        ],
+        "US": [
+          "Radiant Striker's Flail",
+          "rsf"
+        ],
+        "TW": [
+          "聖光打手連枷"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "暴击提供持续5秒的10%伤害增幅，可叠加至多4次。",
+      "effect_text": "暴击提供持续5秒的10%伤害增幅，可叠加至多4次。",
+      "effect_attr": "【AS】+20%【DIST】【CRIT】+40%【DIST】【HP】+300【DIST】【DA】+20%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1617.png"
+    },
+    {
+      "equip_id": 1618,
+      "key": "DA_SteraksGageRadiant",
+      "code": "DZ",
+      "name": "光明版斯特拉克的挑战护手",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "血手",
+        "光明血手",
+        "挑战护手",
+        "光明挑战护手"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版斯特拉克的挑战护手"
+        ],
+        "US": [
+          "Radiant Sterak's Gage",
+          "rsg"
+        ],
+        "TW": [
+          "聖光史特拉克手套"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "在60%生命值时，获得相当于携带者80%最大生命值的护盾值，在6秒内快速衰减。",
+      "effect_text": "在60%生命值时，获得相当于携带者80%最大生命值的护盾值，在6秒内快速衰减。",
+      "effect_attr": "【AD】+90%【DIST】【HP】+600",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1618.png"
+    },
+    {
+      "equip_id": 1619,
+      "key": "DA_NashorsToothRadiant",
+      "code": "Dg",
+      "name": "光明版纳什之牙",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "纳什",
+        "光明纳什"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版纳什之牙"
+        ],
+        "US": [
+          "Radiant Nashor's Tooth",
+          "rnt"
+        ],
+        "TW": [
+          "聖光納什之牙"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "每次普攻提供4额外法力值，如果暴击则提升至6额外法力值。",
+      "effect_text": "每次普攻提供4额外法力值，如果暴击则提升至6额外法力值。",
+      "effect_attr": "【AP】+30%【DIST】【AS】+20%【DIST】【CRIT】+40%【DIST】【HP】+300",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1619.png"
+    },
+    {
+      "equip_id": 1620,
+      "key": "DA_CrownguardRadiant",
+      "code": "Dk",
+      "name": "光明版冕卫",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "光明版冕卫"
+        ],
+        "US": [
+          "Radiant Crownguard",
+          "rc"
+        ],
+        "TW": [
+          "聖光皇冠守衛"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "战斗开始时：获得持续8秒的相当于30<TFTRadiantItemBonus>%</TFTRadiantItemBonus>最大生命值的护盾值。<br>携带者获得的所有治疗量和护盾值提升50%。",
+      "effect_text": "战斗开始时：获得持续8秒的相当于30%最大生命值的护盾值。\n携带者获得的所有治疗量和护盾值提升50%。",
+      "effect_attr": "【HP】+200【DIST】【AP】+10%【DIST】【ARMOR】+20",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1620.png"
+    },
+    {
+      "equip_id": 1621,
+      "key": "DA_AdaptiveHelm_Radiant",
+      "code": "Dq",
+      "name": "光明版适应性头盔",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "头盔",
+        "光明头盔"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版适应性头盔"
+        ],
+        "US": [
+          "Radiant Adaptive Helm",
+          "rah"
+        ],
+        "TW": [
+          "聖光適性神盔"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "从所有来源中获得额外的30%法力值。携带者获得基于其角色定位的一个额外加成：<br>坦克和战士：获得85护甲和魔法抗性。<br>其它角色定位：获得35%物理加成和法术加成。",
+      "effect_text": "从所有来源中获得额外的30%法力值。携带者获得基于其角色定位的一个额外加成：\n坦克和战士：获得85护甲和魔法抗性。\n其它角色定位：获得35%物理加成和法术加成。",
+      "effect_attr": "【MR】+40【DIST】【MANAREGEN】+6",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1621.png"
+    },
+    {
+      "equip_id": 1623,
+      "key": "DA_EvenshroudRadiant",
+      "code": "Dy",
+      "name": "光明版薄暮法袍",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "法袍",
+        "光明法袍",
+        "薄暮",
+        "光明薄暮"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版薄暮法袍"
+        ],
+        "US": [
+          "Radiant Evenshroud",
+          "re"
+        ],
+        "TW": [
+          "聖光均等法衣"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "3格内的敌人们会被施加30%<TFTKeyword>护甲击碎</TFTKeyword>。在战斗的最初20<TFTRadiantItemBonus>秒</TFTRadiantItemBonus>获得50<TFTRadiantItemBonus>护甲和魔抗</TFTRadiantItemBonus>。<br><tftitemrules>护甲击碎：降低护甲值</tftitemrules>",
+      "effect_text": "3格内的敌人们会被施加30%护甲击碎。在战斗的最初20秒获得50护甲和魔抗。\n护甲击碎：降低护甲值",
+      "effect_attr": "【HP】+500【DIST】【MR】+40",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1623.png"
+    },
+    {
+      "equip_id": 1624,
+      "key": "DA_RedBuffRadiant",
+      "code": "Db",
+      "name": "光明版红霸符",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "红BUFF",
+        "光明红BUFF",
+        "红buff",
+        "光明红buff"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版红霸符"
+        ],
+        "US": [
+          "Radiant Red Buff",
+          "rrb"
+        ],
+        "TW": [
+          "聖光紅Buff"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "攻击和技能的伤害对敌人们造成持续5秒的2<TFTRadiantItemBonus>%</TFTRadiantItemBonus><TFTKeyword>灼烧</TFTKeyword>效果和33%<TFTKeyword>重伤</TFTKeyword>效果。<br><tftitemrules>灼烧：每秒造成目标一部分最大生命值的真实伤害</tftitemrules><tftitemrules>重伤：降低受到的治疗效果</tftitemrules>",
+      "effect_text": "攻击和技能的伤害对敌人们造成持续5秒的2%灼烧效果和33%重伤效果。\n灼烧：每秒造成目标一部分最大生命值的真实伤害重伤：降低受到的治疗效果",
+      "effect_attr": "【AS】+80%【DIST】【DA】+6%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1624.png"
+    },
+    {
+      "equip_id": 1625,
+      "key": "DA_SteadfastHeartRadiant",
+      "code": "Dw",
+      "name": "光明版坚定之心",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "心之刚",
+        "光明心之刚"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版坚定之心"
+        ],
+        "US": [
+          "Radiant Steadfast Heart",
+          "rsh"
+        ],
+        "TW": [
+          "聖光堅定之心"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "获得10%伤害减免。在高于50%生命值时，转而获得30%伤害减免。",
+      "effect_text": "获得10%伤害减免。在高于50%生命值时，转而获得30%伤害减免。",
+      "effect_attr": "【HP】+500【DIST】【ARMOR】+40【DIST】【CRIT】+40%",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/1625.png"
+    },
+    {
+      "equip_id": 30044,
+      "key": "DA_DragonsClawRadiant",
+      "code": "Dx",
+      "name": "光明版巨龙之爪",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "龙牙",
+        "光明龙牙"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版巨龙之爪"
+        ],
+        "US": [
+          "Radiant Dragon's Claw",
+          "rdc"
+        ],
+        "TW": [
+          "聖光龍之爪"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "获得28%最大生命值。<br>每2秒，回复5%最大生命值。",
+      "effect_text": "获得28%最大生命值。\n每2秒，回复5%最大生命值。",
+      "effect_attr": "【MR】+120",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/30044.png"
+    },
+    {
+      "equip_id": 31009,
+      "key": "DA_VoidStaffRadiant",
+      "code": "Dd",
+      "name": "光明版虚空之杖",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "法穿棒",
+        "光明法穿棒",
+        "虚空杖",
+        "光明虚空杖",
+        "法穿",
+        "光明法穿"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版虚空之杖"
+        ],
+        "US": [
+          "Radiant Void Staff",
+          "rvs"
+        ],
+        "TW": [
+          "聖光虛空之杖"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "攻击和技能伤害都会对目标施加持续<TFTRadiantItemBonus>至战斗环节结束</TFTRadiantItemBonus>的30%<TFTKeyword>魔抗击碎</TFTKeyword>。这个效果不会叠加。<br><tftitemrules>魔抗击碎：降低魔法抗性</tftitemrules>",
+      "effect_text": "攻击和技能伤害都会对目标施加持续至战斗环节结束的30%魔抗击碎。这个效果不会叠加。\n魔抗击碎：降低魔法抗性",
+      "effect_attr": "【AP】+75%【DIST】【AS】+30%【DIST】【MANAREGEN】+2",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/31009.png"
+    },
+    {
+      "equip_id": 31011,
+      "key": "DA_KrakensFury_Radiant",
+      "code": "Df",
+      "name": "光明版海妖之怒",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "海妖",
+        "光明海妖"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版海妖之怒"
+        ],
+        "US": [
+          "Radiant Kraken's Fury",
+          "rkf"
+        ],
+        "TW": [
+          "聖光海妖之怒"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "每次普攻提供7<TFTRadiantItemBonus>%</TFTRadiantItemBonus>可叠加物理加成，最多叠加15次。攻击15次后，获得30%攻击速度。",
+      "effect_text": "每次普攻提供7%可叠加物理加成，最多叠加15次。攻击15次后，获得30%攻击速度。",
+      "effect_attr": "【AD】+20%【DIST】【AS】+20%【DIST】【MR】+40",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/31011.png"
+    },
+    {
+      "equip_id": 31013,
+      "key": "DA_SpiritVisage_Radiant",
+      "code": "Dr",
+      "name": "光明版振奋盔甲",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [
+        "绿甲",
+        "光明绿甲",
+        "振奋",
+        "光明振奋"
+      ],
+      "search_names": {
+        "CN": [
+          "光明版振奋盔甲"
+        ],
+        "US": [
+          "Radiant Spirit Visage",
+          "rsv"
+        ],
+        "TW": [
+          "聖光振奮盔甲"
+        ]
+      },
+      "type": "guangming",
+      "type_name": "光明装备",
+      "effect_html": "每秒回复4<TFTRadiantItemBonus>%</TFTRadiantItemBonus>已损失生命值。",
+      "effect_text": "每秒回复4%已损失生命值。",
+      "effect_attr": "【HP】+700【DIST】【DR】+18%【DIST】【MANAREGEN】+4",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/31013.png"
+    },
+    {
+      "equip_id": 33078,
+      "key": "DA_Bard19_UniqueItem",
+      "code": "ZA",
+      "name": "巴德的旅者号角",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "巴德的旅者号角"
+        ],
+        "US": [
+          "Bard's Horn of the Traveler",
+          "bhott"
+        ],
+        "TW": [
+          "巴德的漂泊旅人號角"
+        ]
+      },
+      "type": "other",
+      "type_name": "其他",
+      "effect_html": "将【巴德】的技能替换为一个召唤木灵的技能，你可以出售这些木灵来获取经验值。施放该技能需额外消耗130法力值。<br><tftitemrules>只能由【巴德】携带该装备。将【巴德】移至备战席，即可移除该装备！在超时状态施放后，或在野怪对战回合中，会暂时中断</tftitemrules>",
+      "effect_text": "将【巴德】的技能替换为一个召唤木灵的技能，你可以出售这些木灵来获取经验值。施放该技能需额外消耗130法力值。\n只能由【巴德】携带该装备。将【巴德】移至备战席，即可移除该装备！在超时状态施放后，或在野怪对战回合中，会暂时中断",
+      "effect_attr": "",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33078.png"
+    },
+    {
+      "equip_id": 33079,
+      "key": "DA_Heavenscale19_DangerousItem",
+      "code": "ZB",
+      "name": "异兽绘卷",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "异兽绘卷"
+        ],
+        "US": [
+          "Scroll of The Beast",
+          "sotb"
+        ],
+        "TW": [
+          "饕餮之卷"
+        ]
+      },
+      "type": "other",
+      "type_name": "其他",
+      "effect_html": "立刻获得相当于你20%玩家生命值的经验值。<TFTKeyword>吞噬万曲之兽</TFTKeyword>对你虎视眈眈，这份威压将笼罩至游戏结束。如果你连续输掉2场玩家对战，<TFTKeyword>异兽</TFTKeyword>会将你吞噬！<br>当你赢得玩家对战时，获得4经验值，若你已到达10级则获得200经验值。通过获得999经验值到达11级后，你将开悟<TFTKeyword>异兽</TFTKeyword>，并<TFTRadiantItemBonus>羽化登仙</TFTRadiantItemBonus>。<br><tftitemrules>只能由【国风】弈子携带该装备。</tftitemrules>",
+      "effect_text": "立刻获得相当于你20%玩家生命值的经验值。吞噬万曲之兽对你虎视眈眈，这份威压将笼罩至游戏结束。如果你连续输掉2场玩家对战，异兽会将你吞噬！\n当你赢得玩家对战时，获得4经验值，若你已到达10级则获得200经验值。通过获得999经验值到达11级后，你将开悟异兽，并羽化登仙。\n只能由【国风】弈子携带该装备。",
+      "effect_attr": "【AD】+20%【DIST】【AP】+20%【DIST】【SV】+15%【DIST】【MANAREGEN】+3",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33079.png"
+    },
+    {
+      "equip_id": 33080,
+      "key": "DA_RanduinsOmen",
+      "code": "ZC",
+      "name": "兰顿之兆",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "兰顿之兆"
+        ],
+        "US": [
+          "Randuin's Omen",
+          "ro"
+        ],
+        "TW": [
+          "蘭頓之兆"
+        ]
+      },
+      "type": "other",
+      "type_name": "其他",
+      "effect_html": "提供40护甲和魔法抗性给携带者和1格内的友军。",
+      "effect_text": "提供40护甲和魔法抗性给携带者和1格内的友军。",
+      "effect_attr": "【HP】+150",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33080.png"
+    },
+    {
+      "equip_id": 33081,
+      "key": "DA_ZZRotPortal",
+      "code": "ZD",
+      "name": "兹若特传送门",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "兹若特传送门"
+        ],
+        "US": [
+          "Zz'Rot Portal",
+          "zp"
+        ],
+        "TW": [
+          "虛空之門"
+        ]
+      },
+      "type": "other",
+      "type_name": "其他",
+      "effect_html": "召唤1个大型虚灵。它的强度基于阶段数提升。",
+      "effect_text": "召唤1个大型虚灵。它的强度基于阶段数提升。",
+      "effect_attr": "【HP】+150",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33081.png"
+    },
+    {
+      "equip_id": 33082,
+      "key": "DA_ZekesHerald",
+      "code": "ZE",
+      "name": "基克的先驱",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "基克的先驱"
+        ],
+        "US": [
+          "Zeke's Herald",
+          "zh"
+        ],
+        "TW": [
+          "錫柯的號角"
+        ]
+      },
+      "type": "other",
+      "type_name": "其他",
+      "effect_html": "提供33%攻击速度给携带者和同一排2格内的友军。",
+      "effect_text": "提供33%攻击速度给携带者和同一排2格内的友军。",
+      "effect_attr": "【HP】+150",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33082.png"
+    },
+    {
+      "equip_id": 33083,
+      "key": "DA_ChaliceOfPower",
+      "code": "ZF",
+      "name": "能量圣杯",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "能量圣杯"
+        ],
+        "US": [
+          "Chalice of Power",
+          "cop"
+        ],
+        "TW": [
+          "力量聖杯"
+        ]
+      },
+      "type": "other",
+      "type_name": "其他",
+      "effect_html": "提供25%法术加成和1法力回复给携带者和同一排2格内的友军。",
+      "effect_text": "提供25%法术加成和1法力回复给携带者和同一排2格内的友军。",
+      "effect_attr": "【HP】+150",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33083.png"
+    },
+    {
+      "equip_id": 33084,
+      "key": "DA_Heavenscale19_HeavenlyPrayer",
+      "code": "ZG",
+      "name": "天祈绘卷",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "天祈绘卷"
+        ],
+        "US": [
+          "Scroll of Heavenly Prayer",
+          "sohp"
+        ],
+        "TW": [
+          "天祈之卷"
+        ]
+      },
+      "type": "other",
+      "type_name": "其他",
+      "effect_html": "每回合：配备1件随机推荐装备。<br><tftitemrules>只能由【国风】弈子携带该装备。</tftitemrules>",
+      "effect_text": "每回合：配备1件随机推荐装备。\n只能由【国风】弈子携带该装备。",
+      "effect_attr": "",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33084.png"
+    },
+    {
+      "equip_id": 33086,
+      "key": "TFT19_Heartsteel19_Selector1",
+      "code": "ZI",
+      "name": "本命选择器#1",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "本命选择器#1"
+        ],
+        "US": [
+          "Bias Selector #1",
+          "bs"
+        ],
+        "TW": [
+          "偏好選擇器#1"
+        ]
+      },
+      "type": "other",
+      "type_name": "其他",
+      "effect_html": "用在一个【心之钢】成员身上，使其成为你的【本命】，并将其技能升级。",
+      "effect_text": "用在一个【心之钢】成员身上，使其成为你的【本命】，并将其技能升级。",
+      "effect_attr": "",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33086.png"
+    },
+    {
+      "equip_id": 33087,
+      "key": "TFT19_Heartsteel19_Selector2",
+      "code": "ZJ",
+      "name": "本命选择器#2",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "本命选择器#2"
+        ],
+        "US": [
+          "Bias Selector #2",
+          "bs"
+        ],
+        "TW": [
+          "偏好選擇器#2"
+        ]
+      },
+      "type": "other",
+      "type_name": "其他",
+      "effect_html": "用在另一个【心之钢】成员身上，将其技能升级。",
+      "effect_text": "用在另一个【心之钢】成员身上，将其技能升级。",
+      "effect_attr": "",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33087.png"
+    },
+    {
+      "equip_id": 33088,
+      "key": "DA_IonicSpark19_SmallADConsumable",
+      "code": "ZK",
+      "name": "无畏护符",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "无畏护符"
+        ],
+        "US": [
+          "Fearless Charm",
+          "fc"
+        ],
+        "TW": [
+          "無畏護符"
+        ]
+      },
+      "type": "other",
+      "type_name": "其他",
+      "effect_html": "用在一个【离子火花】弈子身上，可为其提供15%物理加成。<br><tftitemrules>消耗品：这个物品会在使用后消失</tftitemrules>",
+      "effect_text": "用在一个【离子火花】弈子身上，可为其提供15%物理加成。\n消耗品：这个物品会在使用后消失",
+      "effect_attr": "",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33088.png"
+    },
+    {
+      "equip_id": 33089,
+      "key": "DA_IonicSpark19_SmallAPConsumable",
+      "code": "ZL",
+      "name": "热情护符",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "热情护符"
+        ],
+        "US": [
+          "Passion Charm",
+          "pc"
+        ],
+        "TW": [
+          "熱情護符"
+        ]
+      },
+      "type": "other",
+      "type_name": "其他",
+      "effect_html": "用在一个【离子火花】弈子身上，可为其提供15%法术加成。<br><tftitemrules>消耗品：这个物品会在使用后消失</tftitemrules>",
+      "effect_text": "用在一个【离子火花】弈子身上，可为其提供15%法术加成。\n消耗品：这个物品会在使用后消失",
+      "effect_attr": "",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33089.png"
+    },
+    {
+      "equip_id": 33090,
+      "key": "DA_IonicSpark19_SmallASConsumable",
+      "code": "ZM",
+      "name": "元气护符",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "元气护符"
+        ],
+        "US": [
+          "Energetic Charm",
+          "ec"
+        ],
+        "TW": [
+          "活力護符"
+        ]
+      },
+      "type": "other",
+      "type_name": "其他",
+      "effect_html": "用在一个【离子火花】弈子身上，可为其提供12%攻击速度。<br><tftitemrules>消耗品：这个物品会在使用后消失</tftitemrules>",
+      "effect_text": "用在一个【离子火花】弈子身上，可为其提供12%攻击速度。\n消耗品：这个物品会在使用后消失",
+      "effect_attr": "",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33090.png"
+    },
+    {
+      "equip_id": 33091,
+      "key": "DA_IonicSpark19_SmallHPConsumable",
+      "code": "ZN",
+      "name": "喜悦护符",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "喜悦护符"
+        ],
+        "US": [
+          "Joyous Charm",
+          "jc"
+        ],
+        "TW": [
+          "歡欣護符"
+        ]
+      },
+      "type": "other",
+      "type_name": "其他",
+      "effect_html": "用在一个【离子火花】弈子身上，可为其提供15%最大生命值。<br><tftitemrules>消耗品：这个物品会在使用后消失</tftitemrules>",
+      "effect_text": "用在一个【离子火花】弈子身上，可为其提供15%最大生命值。\n消耗品：这个物品会在使用后消失",
+      "effect_attr": "",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/33091.png"
+    },
+    {
+      "equip_id": 32311,
+      "key": "DA_LuckyItemChest",
+      "code": "ED",
+      "name": "幸运装备宝箱",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "幸运装备宝箱"
+        ],
+        "US": [
+          "Lucky Item Chest",
+          "lic"
+        ],
+        "TW": [
+          "幸運道具寶箱"
+        ]
+      },
+      "type": "remove",
+      "type_name": "其他",
+      "effect_html": "用在一个弈子身上即可开启一个武器库，包含为其特别定制的装备。<br><tftitemrules>这些装备都是基于该弈子的推荐装备。</tftitemrules>",
+      "effect_text": "用在一个弈子身上即可开启一个武器库，包含为其特别定制的装备。\n这些装备都是基于该弈子的推荐装备。",
+      "effect_attr": "",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/32311.png"
+    },
+    {
+      "equip_id": 32312,
+      "key": "TFT_Consumable_RecommendedArmoryRadiant",
+      "code": "EE",
+      "name": "光明版幸运装备宝箱",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "光明版幸运装备宝箱"
+        ],
+        "US": [
+          "Radiant Lucky Item Chest",
+          "rlic"
+        ],
+        "TW": [
+          "聖光幸運道具寶箱"
+        ]
+      },
+      "type": "remove",
+      "type_name": "其他",
+      "effect_html": "用在一个弈子身上即可开启一个武器库，包含为其特别定制的装备。<br><tftitemrules>这些装备都是基于该弈子的推荐装备。</tftitemrules>",
+      "effect_text": "用在一个弈子身上即可开启一个武器库，包含为其特别定制的装备。\n这些装备都是基于该弈子的推荐装备。",
+      "effect_attr": "",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/32312.png"
+    },
+    {
+      "equip_id": 32314,
+      "key": "DA_SalvagerUpgrade18",
+      "code": "EF",
+      "name": "打捞术",
+      "jcc_name": null,
+      "nickname": null,
+      "other_names": [],
+      "search_names": {
+        "CN": [
+          "打捞术"
+        ]
+      },
+      "type": "remove",
+      "type_name": "其他",
+      "effect_html": "你备战席的任何弈子都会被移除装备，且这些装备会被拆解。<Set18CharmUpgrade>获得</Set18CharmUpgrade>2<Set18CharmUpgrade>金币。</Set18CharmUpgrade>",
+      "effect_text": "你备战席的任何弈子都会被移除装备，且这些装备会被拆解。获得2金币。",
+      "effect_attr": "",
+      "formula": [],
+      "trait": null,
+      "hero_desc": "",
+      "team_size_bonus": 0,
+      "hide_recommend": false,
+      "image_url": "https://static.datatft.com/images/equips/32314.png"
+    }
+  ]
+}
