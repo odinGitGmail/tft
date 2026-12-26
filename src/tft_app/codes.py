@@ -1,13 +1,19 @@
-"""云顶规划器阵容码：02 + 每位弈子 3 位十六进制 + TFTSet19。"""
+"""云顶规划器阵容码：02 + 固定 10 个空位 + TFTSet19。空位用 000 补齐。"""
 
 from __future__ import annotations
 
 SET_SUFFIX = "TFTSet19"
 PREFIX = "02"
+SLOT_COUNT = 10
+EMPTY_SLOT = "000"
 
 
 def encode_codes(tft_codes: list[str]) -> str:
-    body = "".join(code.lower() for code in sorted(tft_codes))
+    codes = [code.lower() for code in tft_codes if code and code.lower() != EMPTY_SLOT]
+    codes = sorted(codes)
+    if len(codes) < SLOT_COUNT:
+        codes.extend([EMPTY_SLOT] * (SLOT_COUNT - len(codes)))
+    body = "".join(codes)
     return f"{PREFIX}{body}{SET_SUFFIX}"
 
 

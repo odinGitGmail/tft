@@ -33,6 +33,7 @@ class Unit:
     tft_code: str
     name: str
     price: int
+    role: str
     role_key: str
     attack_speed: float
     armor: float
@@ -108,15 +109,15 @@ class Catalog:
         return set(group.keys) | {SONA_KEY}
 
     def picker_units(self) -> list[Unit]:
-        """头像墙只放 40 套名单里出现过的弈子，不含娑娜。"""
-        seen: dict[str, Unit] = {}
+        """头像墙显示全部弈子。"""
+        return sorted(self.units.values(), key=lambda unit: (unit.price, unit.name, unit.key))
+
+    def all_collab_keys(self) -> set[str]:
+        """40 套合奏名单里的弈子，不含娑娜。"""
+        keys: set[str] = set()
         for group in self.groups:
-            for key in group.keys:
-                unit = self.units.get(key)
-                if unit is None or unit.key == SONA_KEY or unit.key in seen:
-                    continue
-                seen[unit.key] = unit
-        return sorted(seen.values(), key=lambda unit: (unit.price, unit.name, unit.key))
+            keys.update(group.keys)
+        return keys
 
     def match_groups(self, selected_keys: list[str]) -> list[CollabGroup]:
         """一套组合必须包含全部已选弈子。"""
@@ -124,7 +125,7 @@ class Catalog:
         return [group for group in self.groups if needed.issubset(set(group.keys))]
 
     def picker_keys_from_codes(self, tft_codes: list[str]) -> tuple[list[str], list[str]]:
-        """从阵容码编号里挑出头像墙上的合奏弈子，其余记为忽略项。"""
+        """从阵容码编号里挑出头像墙上的弈子，其余记为忽略项。"""
         picker = {unit.key for unit in self.picker_units()}
         selected: list[str] = []
         ignored: list[str] = []
@@ -202,6 +203,7 @@ def _load_units(path: Path) -> tuple[dict[str, Unit], dict[str, Unit], dict[str,
             tft_code=str(raw.get("tft_code") or ""),
             name=str(raw.get("display_name") or raw["key"]),
             price=int(raw.get("price") or 0),
+            role=str(raw.get("role") or ""),
             role_key=str(raw.get("role_key") or ""),
             attack_speed=float(raw.get("attack_speed") or 0.6),
             armor=float(raw.get("armor") or 0),

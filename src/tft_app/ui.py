@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import sys
 
-from PySide6.QtCore import QMimeData, QPoint, QRect, QSize, Qt, QThread, QTimer, Signal
-from PySide6.QtGui import QColor, QDrag, QPainter, QPixmap
+from PySide6.QtCore import QEvent, QMimeData, QPoint, QRect, QSize, Qt, QThread, QTimer, Signal
+from PySide6.QtGui import QColor, QDrag, QEnterEvent, QPainter, QPixmap
 from PySide6.QtSvg import QSvgRenderer
 from shiboken6 import isValid
 from PySide6.QtWidgets import (
@@ -30,11 +30,12 @@ from PySide6.QtWidgets import (
 )
 
 from tft_app import APP_VERSION
-from tft_app.catalog import SONA_KEY, Catalog, PresetLineup, load_catalog, resolve_preset_lineup
+from tft_app.catalog import SONA_KEY, Catalog, PresetLineup, Unit, load_catalog, resolve_preset_lineup
 from tft_app.codes import decode_code, encode_codes
 from tft_app.paths import resource_dir
 from tft_app.preset import plan_preset
 from tft_app.score import board_traits, default_stars, format_trait_count, nonunique_active_names, score_board
+from tft_app.smeech_unlock import find_unlock_lineups, required_blocked_reason
 from tft_app.solver import plan_group
 from tft_app.state import (
     apply_preset_overlay,
@@ -173,8 +174,112 @@ class UpdateWorker(QThread):
         self.finished_ok.emit(message)
 
 
+def _lock_pixmap(size: int) -> QPixmap:
+    """画解锁弈子角标：深色圆底加浅色锁。"""
+    pixmap = QPixmap(size, size)
+    pixmap.fill(Qt.GlobalColor.transparent)
+    painter = QPainter(pixmap)
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+    painter.setPen(QColor("#d8d8d8"))
+    painter.setBrush(QColor(18, 18, 18, 220))
+    painter.drawEllipse(1, 1, size - 2, size - 2)
+    body = max(6, size // 2)
+    left = (size - body) // 2
+    top = size // 2 - 1
+    painter.setBrush(QColor("#f2f2f2"))
+    painter.setPen(Qt.PenStyle.NoPen)
+    painter.drawRoundedRect(left, top, body, max(5, size // 3), 1, 1)
+    painter.setBrush(Qt.BrushStyle.NoBrush)
+    painter.setPen(QColor("#f2f2f2"))
+    painter.drawArc(left + 1, top - body // 2, body - 2, body, 0, 180 * 16)
+    painter.end()
+    return pixmap
+
+
+class UnitTip(QFrame):
+    """弈子悬停提示：名称、职业、费用和羁绊。"""
+
+    def __init__(self) -> None:
+        super().__init__(None, Qt.WindowType.ToolTip)
+        self.setObjectName("unitTip")
+        self.setStyleSheet(
+            "QFrame#unitTip { background: #111111; border: 1px solid #3a3a3a; }"
+            "QLabel { color: #f2f2f2; background: transparent; }"
+        )
+        box = QVBoxLayout(self)
+        box.setContentsMargins(10, 8, 10, 8)
+        box.setSpacing(4)
+        head = QHBoxLayout()
+        self.name = QLabel()
+        self.name.setStyleSheet("font-size: 14px; font-weight: 700; color: #ffffff;")
+        self.role = QLabel()
+        self.role.setStyleSheet("font-size: 12px; color: #d0d0d0;")
+        self.price = QLabel()
+        self.price.setStyleSheet("font-size: 13px; font-weight: 700; color: #ffffff;")
+        head.addWidget(self.name)
+        head.addStretch()
+        head.addWidget(self.role)
+        head.addSpacing(8)
+        head.addWidget(self.price)
+        box.addLayout(head)
+        self.traits = QLabel()
+        self.traits.setStyleSheet("font-size: 12px; color: #f2f2f2;")
+        box.addWidget(self.traits)
+        self.unlock = QLabel()
+        self.unlock.setWordWrap(True)
+        self.unlock.setStyleSheet("font-size: 12px; color: #c8c8c8;")
+        box.addWidget(self.unlock)
+
+    def show_unit(self, unit: Unit, pos: QPoint) -> None:
+        self.name.setText(unit.name)
+        self.role.setText(unit.role)
+        self.price.setText(str(unit.price))
+        self.traits.setText("\n".join(unit.traits))
+        self.unlock.setText(unit.unlock_desc)
+        self.unlock.setVisible(unit.needs_unlock())
+        self.adjustSize()
+        self.move(pos + QPoint(12, 16))
+        self.show()
+
+
+_UNIT_TIP: UnitTip | None = None
+
+
+def _unit_tip() -> UnitTip:
+    global _UNIT_TIP
+    if _UNIT_TIP is None:
+        _UNIT_TIP = UnitTip()
+    return _UNIT_TIP
+
+
 class StarPortrait(QLabel):
     clicked = Signal()
+
+    def __init__(self) -> None:
+        super().__init__()
+        self._unit: Unit | None = None
+        self.setMouseTracking(True)
+
+    def bind_unit(self, unit: Unit) -> None:
+        self._unit = unit
+        if unit.needs_unlock():
+            badge = QLabel(self)
+            badge.setObjectName("lockBadge")
+            size = max(16, self.width() // 3)
+            badge.setFixedSize(size, size)
+            badge.setPixmap(_lock_pixmap(size))
+            badge.move(self.width() - size - 1, self.height() - size - 1)
+            badge.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+            badge.show()
+
+    def enterEvent(self, event: QEnterEvent) -> None:
+        if self._unit is not None:
+            _unit_tip().show_unit(self._unit, self.mapToGlobal(self.rect().bottomRight()))
+        super().enterEvent(event)
+
+    def leaveEvent(self, event: QEvent) -> None:
+        _unit_tip().hide()
+        super().leaveEvent(event)
 
     def mousePressEvent(self, event) -> None:
         if event.button() == Qt.MouseButton.LeftButton:
@@ -228,12 +333,22 @@ class PresetRow(QFrame):
 class PickCell(QFrame):
     clicked = Signal(str)
 
-    def __init__(self, unit_key: str) -> None:
+    def __init__(self, unit: Unit) -> None:
         super().__init__()
-        self.unit_key = unit_key
+        self.unit = unit
+        self.unit_key = unit.key
         self.setObjectName("pickCell")
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setProperty("selected", False)
+        self.setMouseTracking(True)
+
+    def enterEvent(self, event: QEnterEvent) -> None:
+        _unit_tip().show_unit(self.unit, self.mapToGlobal(self.rect().bottomRight()))
+        super().enterEvent(event)
+
+    def leaveEvent(self, event: QEvent) -> None:
+        _unit_tip().hide()
+        super().leaveEvent(event)
 
     def mousePressEvent(self, event) -> None:
         if event.button() == Qt.MouseButton.LeftButton:
@@ -277,6 +392,7 @@ class LineupDialog(QDialog):
 
 class BoardCard(QFrame):
     star_changed = Signal(str, int)
+    expanded_changed = Signal()
 
     def __init__(self) -> None:
         super().__init__()
@@ -294,29 +410,125 @@ class BoardCard(QFrame):
         self.traits_box = QVBoxLayout(self.traits_host)
         self.traits_box.setContentsMargins(0, 4, 0, 0)
         self.traits_box.setSpacing(4)
-        self.units_row = QHBoxLayout()
+        self.units_host = QWidget()
+        self.units_row = QHBoxLayout(self.units_host)
+        self.units_row.setContentsMargins(0, 0, 0, 0)
         self.copy_button = QPushButton("⧉")
         self.copy_button.setObjectName("copyIcon")
         self.copy_button.setToolTip("复制阵容码")
         self.copy_button.setFixedSize(28, 28)
         self.copy_button.setCursor(Qt.CursorShape.PointingHandCursor)
-        header = QHBoxLayout()
-        header.addWidget(self.title)
-        header.addStretch()
-        header.addWidget(self.copy_button)
-        self.layout_box.addLayout(header)
+        self.header = QHBoxLayout()
+        self.header.addWidget(self.title)
+        self.header.addStretch()
+        self.header.addWidget(self.copy_button)
+        self.layout_box.addLayout(self.header)
         self.layout_box.addWidget(self.meta)
-        self.layout_box.addLayout(self.units_row)
+        self.layout_box.addWidget(self.units_host)
         self.layout_box.addWidget(self.note)
         self.layout_box.addWidget(self.traits_host)
         self._code = ""
+        self._collapsible = False
+        self._expanded = True
+        self._trait_fold = False
+        self._traits_open = True
+        self._meta_in_header = False
         self.copy_button.clicked.connect(self._copy)
+        self.title.installEventFilter(self)
+        self.installEventFilter(self)
 
     def _copy(self) -> None:
         QApplication.clipboard().setText(self._code)
 
+    def enable_collapse(self) -> None:
+        """合奏解锁卡组默认收起，只留标题行。"""
+        self._collapsible = True
+        self._expanded = False
+        self.title.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._apply_expand_state()
+
+    def enable_trait_fold(self) -> None:
+        """合奏解锁卡组：综合分行加大，羁绊默认收起。"""
+        self._trait_fold = True
+        self._traits_open = False
+        self._put_meta_in_header()
+        self.meta.setObjectName("")
+        self.meta.setStyleSheet("font-size: 20px; font-weight: 700; color: #f3d48a;")
+        self.meta.setAlignment(Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft)
+        self.units_host.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.units_host.installEventFilter(self)
+        self._apply_trait_fold()
+
+    def eventFilter(self, watched, event) -> bool:
+        if (
+            self._collapsible
+            and event.type() == QEvent.Type.MouseButtonPress
+            and event.button() == Qt.MouseButton.LeftButton
+            and watched in {self, self.title}
+        ):
+            self._expanded = not self._expanded
+            self._apply_expand_state()
+            self.expanded_changed.emit()
+            return True
+        if (
+            self._trait_fold
+            and event.type() == QEvent.Type.MouseButtonPress
+            and event.button() == Qt.MouseButton.LeftButton
+            and watched is not self.copy_button
+            and (watched is self.units_host or self.units_host.isAncestorOf(watched))
+        ):
+            self._toggle_traits()
+            return True
+        return super().eventFilter(watched, event)
+
+    def _put_meta_in_header(self) -> None:
+        if self._meta_in_header:
+            return
+        self.layout_box.removeWidget(self.meta)
+        self.header.insertWidget(1, self.meta, 0, Qt.AlignmentFlag.AlignVCenter)
+        self._meta_in_header = True
+
+    def _toggle_traits(self) -> None:
+        self._traits_open = not self._traits_open
+        self._apply_trait_fold()
+        self.expanded_changed.emit()
+
+    def _bind_trait_fold_clicks(self) -> None:
+        """头像、名字、星级都属于弈子列表，点击后展开或收起羁绊。"""
+        for index in range(self.units_row.count()):
+            widget = self.units_row.itemAt(index).widget()
+            if widget is None:
+                continue
+            widget.setCursor(Qt.CursorShape.PointingHandCursor)
+            widget.installEventFilter(self)
+            for child in widget.findChildren(QWidget):
+                child.setCursor(Qt.CursorShape.PointingHandCursor)
+                child.installEventFilter(self)
+
+    def _apply_trait_fold(self) -> None:
+        self.meta.setVisible(True)
+        self.units_host.setVisible(True)
+        self.note.setVisible(bool(self.note.text()))
+        self.traits_host.setVisible(self._traits_open)
+        self.setMinimumHeight(self.sizeHint().height())
+        self.updateGeometry()
+
+    def _apply_expand_state(self) -> None:
+        if self._trait_fold:
+            self._apply_trait_fold()
+            return
+        visible = (not self._collapsible) or self._expanded
+        self.meta.setVisible(visible)
+        self.units_host.setVisible(visible)
+        self.note.setVisible(visible and bool(self.note.text()))
+        self.traits_host.setVisible(visible)
+        self.setMinimumHeight(self.sizeHint().height())
+        self.updateGeometry()
+
     def show_board(self, catalog: Catalog, title: str, unit_keys: list[str], stars: dict, note: str, collab_keys: set[str], stored_code: str = "", portrait_size: int = 72) -> None:
         self.title.setText(title)
+        self.title.setVisible(bool(title))
         units = []
         missing = []
         for key in unit_keys:
@@ -349,6 +561,7 @@ class BoardCard(QFrame):
             else:
                 portrait.setPixmap(pixmap.scaled(portrait_size, portrait_size, Qt.AspectRatioMode.KeepAspectRatioByExpanding, Qt.TransformationMode.SmoothTransformation))
             portrait.clicked.connect(lambda checked=False, key=unit.key, current=star: self.star_changed.emit(key, 1 if current >= 3 else current + 1))
+            portrait.bind_unit(unit)
             name = QLabel(unit.name)
             name.setAlignment(Qt.AlignmentFlag.AlignCenter)
             stars_label = QLabel("★" * star + "☆" * (3 - star))
@@ -362,9 +575,14 @@ class BoardCard(QFrame):
         star_map = {unit.key: int(stars.get(unit.key, 1) or 1) for unit in units}
         scored = score_board(catalog, units, star_map, collab_keys)
         counts = board_traits(catalog, units, collab_keys, star_map)
-        self.meta.setText(
-            f"综合分 {scored.total:.0f}    DPS {scored.dps:.0f}    存活 {scored.seconds:.1f} 秒    {len(units)} 人"
-        )
+        if self._trait_fold:
+            self.meta.setText(
+                f"综合分 {scored.total:.0f}      DPS {scored.dps:.0f}      存活 {scored.seconds:.1f} 秒      {len(units)} 人"
+            )
+        else:
+            self.meta.setText(
+                f"综合分 {scored.total:.0f}    DPS {scored.dps:.0f}    存活 {scored.seconds:.1f} 秒    {len(units)} 人"
+            )
         extra = note
         if scored.guest_label and scored.guest_label not in extra:
             extra = (extra + " " if extra else "") + scored.guest_label
@@ -372,7 +590,9 @@ class BoardCard(QFrame):
             extra = (extra + " " if extra else "") + "有弈子已不在当前数据里，这条记录仍保留。"
         self.note.setText(extra)
         self._fill_traits(catalog, counts)
-        self.setMinimumHeight(self.sizeHint().height())
+        if self._trait_fold:
+            self._bind_trait_fold_clicks()
+        self._apply_expand_state()
         if stored_code:
             self._code = stored_code
         else:
@@ -487,6 +707,7 @@ class MainWindow(QMainWindow):
         self.selected_keys: list[str] = []
         self.pick_cells: dict[str, PickCell] = {}
         self.cost_filter = 0
+        self.collab_only = False
         self.cost_buttons: dict[int, QPushButton] = {}
         self.worker: UpdateWorker | None = None
         self.preset_cache: dict[str, list] = {}
@@ -503,9 +724,9 @@ class MainWindow(QMainWindow):
         outer = QVBoxLayout(collab_page)
         body = QHBoxLayout()
         left = QVBoxLayout()
-        left_title = QLabel("本局合奏弈子")
+        left_title = QLabel("本局弈子")
         left_title.setStyleSheet("font-size: 18px; font-weight: 700;")
-        hint = QLabel("按局内合奏羁绊名单点选。娑娜固定加入大成盘。至少选 3 个后按确定。点补全会直接出该套推荐。")
+        hint = QLabel("点选弈子后，右侧列出可解锁史密奇的卡组。默认排除 4 费及以上，最多 9 人。")
         hint.setObjectName("muted")
         hint.setWordWrap(True)
         self.pick_count = QLabel("0 已选")
@@ -519,6 +740,11 @@ class MainWindow(QMainWindow):
         self.chip_layout = FlowLayout(self.chip_host)
         chip_row = QHBoxLayout()
         chip_row.addWidget(self.chip_host, 1)
+        self.collab_button = QPushButton("合奏")
+        self.collab_button.setObjectName("cost")
+        self.collab_button.setProperty("active", False)
+        self.collab_button.clicked.connect(self._toggle_collab_filter)
+        chip_row.addWidget(self.collab_button, alignment=Qt.AlignmentFlag.AlignTop)
         self.clear_button = QPushButton("清除")
         self.clear_button.setObjectName("ghost")
         self.clear_button.clicked.connect(self._clear_selection)
@@ -529,16 +755,6 @@ class MainWindow(QMainWindow):
         self.search.setPlaceholderText("棋子名 / 简称 / 拼音，如 bd、死歌")
         self.search.textChanged.connect(self._refresh_picker_visibility)
         search_row.addWidget(self.search, 1)
-
-        import_row = QHBoxLayout()
-        self.code_import = QLineEdit()
-        self.code_import.setPlaceholderText("粘贴阵容码，导入合奏弈子")
-        self.code_import.returnPressed.connect(self._import_lineup_code)
-        self.import_button = QPushButton("导入")
-        self.import_button.setObjectName("ghost")
-        self.import_button.clicked.connect(self._import_lineup_code)
-        import_row.addWidget(self.code_import, 1)
-        import_row.addWidget(self.import_button)
 
         cost_row = QHBoxLayout()
         for price, label in ((0, "全部"), (1, "1 费"), (2, "2 费"), (3, "3 费"), (4, "4 费"), (5, "5 费"), (7, "7 费")):
@@ -562,42 +778,22 @@ class MainWindow(QMainWindow):
         picker_scroll.setWidget(picker_host)
         picker_scroll.setMinimumHeight(420)
 
-        self.complete_title = QLabel("补全合奏名单")
-        self.complete_title.setStyleSheet("font-weight: 700;")
-        self.complete_host = QWidget()
-        self.complete_layout = QVBoxLayout(self.complete_host)
-        self.complete_layout.setContentsMargins(0, 0, 0, 0)
-        complete_scroll = QScrollArea()
-        complete_scroll.setWidgetResizable(True)
-        complete_scroll.setWidget(self.complete_host)
-        complete_scroll.setMaximumHeight(168)
-
-        button_row = QHBoxLayout()
-        self.confirm_button = QPushButton("确定")
-        self.confirm_button.clicked.connect(self._confirm_selection)
-        button_row.addWidget(self.confirm_button)
-        button_row.addStretch()
-
         left.addLayout(title_row)
         left.addWidget(hint)
         left.addLayout(chip_row)
         left.addLayout(search_row)
-        left.addLayout(import_row)
         left.addLayout(cost_row)
         left.addWidget(picker_scroll, 1)
-        left.addWidget(self.complete_title)
-        left.addWidget(complete_scroll)
-        left.addLayout(button_row)
         body.addLayout(left, 2)
 
         right_host = QWidget()
         self.collab_right_host = right_host
         self.right = QVBoxLayout(right_host)
         self.right.addStretch()
-        scroll = QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setWidget(right_host)
-        body.addWidget(scroll, 3)
+        self.collab_right_scroll = QScrollArea()
+        self.collab_right_scroll.setWidgetResizable(True)
+        self.collab_right_scroll.setWidget(right_host)
+        body.addWidget(self.collab_right_scroll, 3)
         outer.addLayout(body)
         self.stack.addWidget(collab_page)
         self.stack.addWidget(self._build_preset_list_page())
@@ -606,9 +802,11 @@ class MainWindow(QMainWindow):
         self._show_welcome()
         self._fill_picker()
         self._refresh_selection_view()
-        self._show_right_hint("先在左侧点选合奏弈子，再按确定。")
-        if self.catalog.warnings:
+        self._render_unlocks()
+        if self.catalog.warnings and self.stack.currentIndex() != 0:
             self.statusBar().showMessage("；".join(self.catalog.warnings[:3]))
+        elif self.stack.currentIndex() == 0:
+            self.statusBar().clearMessage()
 
     def _build_menu(self) -> None:
         menu = self.menuBar()
@@ -749,6 +947,13 @@ class MainWindow(QMainWindow):
         box.addLayout(body, 1)
         return page
 
+    def _reset_collab_scroll(self) -> None:
+        """点选或清除后，右侧列表回到最上边。"""
+        self.collab_right_scroll.verticalScrollBar().setValue(0)
+
+    def _refit_collab_right(self) -> None:
+        self._fit_scroll_host(self.collab_right_host, self.right)
+
     def _fit_scroll_host(self, host: QWidget, layout) -> None:
         """卡片变高后，让滚动区域按内容高度撑开，避免互相重叠。"""
         height = layout.contentsMargins().top() + layout.contentsMargins().bottom()
@@ -805,7 +1010,8 @@ class MainWindow(QMainWindow):
 
     def _show_collab(self) -> None:
         self.stack.setCurrentIndex(1)
-        self.statusBar().showMessage("点选合奏弈子后按确定。推荐结果会保存，下次直接打开。")
+        self._render_unlocks()
+        self.statusBar().showMessage("点选弈子后，右侧列出可解锁史密奇的卡组。")
 
     def _show_preset_list(self) -> None:
         self.stack.setCurrentIndex(2)
@@ -919,7 +1125,7 @@ class MainWindow(QMainWindow):
         self.pick_cells = {}
         columns = 4
         for index, unit in enumerate(self.catalog.picker_units()):
-            cell = PickCell(unit.key)
+            cell = PickCell(unit)
             box = QVBoxLayout(cell)
             box.setContentsMargins(6, 6, 6, 6)
             portrait_host = QWidget()
@@ -936,6 +1142,13 @@ class MainWindow(QMainWindow):
                 portrait.setPixmap(
                     pixmap.scaled(68, 68, Qt.AspectRatioMode.KeepAspectRatioByExpanding, Qt.TransformationMode.SmoothTransformation)
                 )
+            if unit.needs_unlock():
+                lock = QLabel(portrait_host)
+                lock.setObjectName("lockBadge")
+                lock.setFixedSize(18, 18)
+                lock.setPixmap(_lock_pixmap(18))
+                lock.move(48, 48)
+                lock.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
             badge = QLabel(str(unit.price), portrait_host)
             badge.setGeometry(2, 2, 18, 18)
             badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -965,10 +1178,20 @@ class MainWindow(QMainWindow):
             if cell is None:
                 continue
             visible = unit.matches(keyword) and (self.cost_filter == 0 or unit.price == self.cost_filter)
+            if self.collab_only and unit.key not in self.catalog.all_collab_keys():
+                visible = False
             cell.setVisible(visible)
             if visible:
                 self.pick_grid.addWidget(cell, visible_index // columns, visible_index % columns)
                 visible_index += 1
+
+    def _toggle_collab_filter(self) -> None:
+        """合奏按钮：显示合奏弈子，再点一次回到全部弈子。"""
+        self.collab_only = not self.collab_only
+        self.collab_button.setProperty("active", self.collab_only)
+        self.collab_button.style().unpolish(self.collab_button)
+        self.collab_button.style().polish(self.collab_button)
+        self._refresh_picker_visibility()
 
     def _set_cost_filter(self, price: int) -> None:
         self.cost_filter = price
@@ -1030,7 +1253,6 @@ class MainWindow(QMainWindow):
     def _refresh_selection_view(self) -> None:
         self._refresh_pick_count()
         self._refresh_chips()
-        self._refresh_complete_list()
         for key, cell in self.pick_cells.items():
             cell.set_selected(key in self.selected_keys)
 
@@ -1040,6 +1262,7 @@ class MainWindow(QMainWindow):
         else:
             self.selected_keys.append(unit_key)
         self._refresh_selection_view()
+        self._render_unlocks()
 
     def _complete_group(self, group_id: int) -> None:
         group = self.catalog.group(group_id)
@@ -1057,7 +1280,7 @@ class MainWindow(QMainWindow):
         self.selected_keys = []
         self.current_group_id = 0
         self._refresh_selection_view()
-        self._show_right_hint("先在左侧点选合奏弈子，再按确定。")
+        self._render_unlocks()
 
     def _import_lineup_code(self) -> None:
         text = self.code_import.text().strip()
@@ -1098,6 +1321,46 @@ class MainWindow(QMainWindow):
         self.current_group_id = 0
         self._render_candidates(matched)
 
+    def _render_unlocks(self) -> None:
+        self._clear_right()
+        reason = required_blocked_reason(self.catalog, self.selected_keys)
+        if reason:
+            hint = QLabel(reason)
+            hint.setObjectName("muted")
+            hint.setWordWrap(True)
+            self.right.addWidget(hint)
+            self.right.addStretch()
+            self._fit_scroll_host(self.collab_right_host, self.right)
+            self._reset_collab_scroll()
+            if self.stack.currentIndex() == 1:
+                self.statusBar().showMessage(reason)
+            return
+        lineups = find_unlock_lineups(self.catalog, self.selected_keys)
+        heading = QLabel(f"找到 {len(lineups)} 套解锁卡组" if lineups else "当前条件下未找到解锁卡组")
+        heading.setStyleSheet("font-size: 18px; font-weight: 700;")
+        self.right.addWidget(heading)
+        collab_keys = self.catalog.all_collab_keys()
+        for lineup in lineups:
+            units = [self.catalog.units[key] for key in lineup.unit_keys if key in self.catalog.units]
+            card = BoardCard()
+            card.enable_trait_fold()
+            card.show_board(
+                self.catalog,
+                "",
+                lineup.unit_keys,
+                default_stars(units, False),
+                "",
+                collab_keys,
+                portrait_size=56,
+            )
+            card.expanded_changed.connect(self._refit_collab_right)
+            self.right.addWidget(card)
+        self.right.addStretch()
+        self._fit_scroll_host(self.collab_right_host, self.right)
+        self._reset_collab_scroll()
+        if self.stack.currentIndex() == 1:
+            self.statusBar().showMessage(heading.text())
+
     def _show_right_hint(self, text: str) -> None:
         self._clear_right()
         hint = QLabel(text)
@@ -1106,6 +1369,7 @@ class MainWindow(QMainWindow):
         self.right.addWidget(hint)
         self.right.addStretch()
         self._fit_scroll_host(self.collab_right_host, self.right)
+        self._reset_collab_scroll()
 
     def _render_candidates(self, groups) -> None:
         self._clear_right()

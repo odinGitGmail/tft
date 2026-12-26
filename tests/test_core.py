@@ -11,14 +11,23 @@ sys.path.insert(0, str(ROOT / "src"))
 from tft_app.catalog import BARON_KEY, HEARTSTEEL_TRAIT, KDA_TRAIT, MALZAHAR_KEY, RAKAN_KEY, RNB_TRAIT, SMEECH_KEY, SONA_KEY, load_catalog, resolve_preset_lineup
 from tft_app.state import apply_preset_overlay, delete_preset_record, move_preset_order, new_user_preset, prepend_preset_order
 from tft_app.codes import decode_code, encode_codes
-from tft_app.score import amp_trait_weight, board_traits, default_stars, guest_label, nonunique_active_count, nonunique_active_names, score_board, sona_guest_trait, tank_trait_count
+from tft_app.score import activated_traits, amp_trait_weight, board_traits, default_stars, guest_label, nonunique_active_count, nonunique_active_names, score_board, sona_guest_trait, tank_trait_count
 from tft_app.preset import plan_preset, transition_sizes
+from tft_app.smeech_unlock import find_unlock_lineups, required_blocked_reason
 from tft_app.solver import plan_group
 from tft_app.unlock import can_unlock, unlocked_by_boards
 
 
 def main() -> None:
     catalog = load_catalog()
+    nunu = catalog.by_name["努努和威朗普"][0]
+    assert nunu.role == "魔法专家"
+    assert nunu.price == 5
+    assert "迪斯科" in nunu.traits and "主唱" in nunu.traits
+    evelynn = catalog.by_name["伊芙琳"][0]
+    assert evelynn.needs_unlock()
+    taric = catalog.by_name["塔里克"][0]
+    assert not taric.needs_unlock()
     assert len(catalog.groups) == 40, catalog.warnings
     assert not catalog.warnings, catalog.warnings
     group = catalog.group(1)
@@ -39,17 +48,32 @@ def main() -> None:
     jax = catalog.by_name["贾克斯"][0]
     code = encode_codes([jax.tft_code, catalog.units[SONA_KEY].tft_code])
     assert code.startswith("02") and code.endswith("TFTSet19")
-    assert decode_code(code) == sorted([jax.tft_code.lower(), "42c"])
+    assert len(code) == 40
+    assert decode_code(code) == sorted([jax.tft_code.lower(), "42c"]) + ["000"] * 8
+    nine = encode_codes(["3f8", "403", "40b", "415", "41c", "428", "42d", "439", "447"])
+    assert nine == "023f840340b41541c42842d439447000TFTSet19"
+    assert [item for item in decode_code("023f840340b41541c42842d439447TFTSet19") if item != "000"] == [
+        "3f8",
+        "403",
+        "40b",
+        "415",
+        "41c",
+        "428",
+        "42d",
+        "439",
+        "447",
+    ]
     picker = catalog.picker_units()
-    assert picker
-    assert all(unit.key != SONA_KEY for unit in picker)
+    assert len(picker) == len(catalog.units)
+    assert any(unit.key == SONA_KEY for unit in picker)
+    assert any(unit.key == SMEECH_KEY for unit in picker)
     group1_codes = [catalog.units[key].tft_code for key in group.keys]
     import_code = encode_codes(group1_codes + [jax.tft_code, catalog.units[SONA_KEY].tft_code, "fff"])
     imported, ignored = catalog.picker_keys_from_codes(decode_code(import_code))
-    assert set(imported) == set(group.keys)
-    assert "贾克斯" in ignored and "娑娜" in ignored and "fff" in ignored
+    assert set(imported) == set(group.keys) | {jax.key, SONA_KEY}
+    assert ignored == ["fff"]
     few, _ignored_few = catalog.picker_keys_from_codes(decode_code(encode_codes(group1_codes[:2] + [catalog.units[SONA_KEY].tft_code])))
-    assert set(few) == set(group.keys[:2])
+    assert set(few) == set(group.keys[:2]) | {SONA_KEY}
     padded = "02428445423433422000000000000000TFTSet19"
     padded_keys, padded_ignored = catalog.picker_keys_from_codes(decode_code(padded))
     padded_names = [catalog.units[key].name for key in padded_keys]
@@ -294,6 +318,32 @@ def main() -> None:
     assert all(preset.id != record["id"] for preset in catalog.presets)
     assert state["user_presets"] == []
     print("preset add, order and delete overlay ok")
+    defaults = find_unlock_lineups(catalog)
+    assert defaults and len(defaults) <= 40
+    for lineup in defaults:
+        units = [catalog.units[key] for key in lineup.unit_keys]
+        assert SMEECH_KEY not in lineup.unit_keys
+        assert all(unit.price <= 3 for unit in units)
+        assert len(units) <= 9
+        counts = board_traits(catalog, units, catalog.all_collab_keys(), default_stars(units, False))
+        assert nonunique_active_count(catalog, counts) >= 9
+        assert lineup.active_traits >= 9
+        scored = score_board(catalog, units, default_stars(units, False), catalog.all_collab_keys())
+        assert round(lineup.score) == round(scored.total)
+        kda = any(name == KDA_TRAIT for name, _style in activated_traits(catalog, counts))
+        assert lineup.kda is kda
+    for left, right in zip(defaults, defaults[1:]):
+        left_score = round(left.score)
+        right_score = round(right.score)
+        assert left_score > right_score or (left_score == right_score and (not left.kda or right.kda))
+    sett = catalog.by_name["瑟提"][0]
+    required = find_unlock_lineups(catalog, [sett.key])
+    assert required
+    assert all(sett.key in lineup.unit_keys for lineup in required)
+    rell = catalog.by_name["芮尔"][0]
+    assert required_blocked_reason(catalog, [rell.key])
+    assert find_unlock_lineups(catalog, [rell.key]) == []
+    print("smeech unlock search ok", len(defaults), len(required))
 
 
 if __name__ == "__main__":
