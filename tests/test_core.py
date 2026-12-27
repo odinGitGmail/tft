@@ -37,8 +37,11 @@ def main() -> None:
     board = catalog.artifact_board
     qiyana_slot = next(slot for slot in board if slot.unit_key == "DA_Qiyana19")
     evelynn_slot = next(slot for slot in board if slot.unit_key == "DA_Evelynn19")
+    draven_slot = next(slot for slot in board if slot.unit_key == "DA_Draven19")
     assert evelynn_slot.row == qiyana_slot.row and evelynn_slot.col == qiyana_slot.col + 1
     assert evelynn_slot.items == (20044,)
+    assert draven_slot.items[0] == 30012
+    assert catalog.items[30012].name == "密银黎明"
     assert len(board) == 16
     for slot in board:
         assert slot.unit_key in catalog.units

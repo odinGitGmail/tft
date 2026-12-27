@@ -9,7 +9,7 @@
       "name": "德莱文",
       "stars": 3,
       "items": [
-        {"equip_id": 611, "name": "离子火花"},
+        {"equip_id": 30012, "name": "密银黎明"},
         {"equip_id": 567, "name": "蓝霸符"}
       ]
     },
@@ -20,8 +20,8 @@
       "name": "卡莎",
       "stars": 3,
       "items": [
-        {"equip_id": 539, "name": "鬼索的狂暴之刃"},
-        {"equip_id": 551, "name": "最后的轻语"},
+        {"equip_id": 32347, "name": "恶火小斧"},
+        {"equip_id": 31006, "name": "巨型九头蛇"},
         {"equip_id": 20101, "name": "投机者之刃"}
       ]
     },
@@ -32,7 +32,7 @@
       "name": "希瓦娜",
       "stars": 3,
       "items": [
-        {"equip_id": 565, "name": "珠光护手"}
+        {"equip_id": 30018, "name": "禁忌雕像"}
       ]
     },
     {
@@ -43,7 +43,7 @@
       "stars": 3,
       "items": [
         {"equip_id": 31005, "name": "斯塔缇克电刃"},
-        {"equip_id": 551, "name": "最后的轻语"}
+        {"equip_id": 31004, "name": "纳沃利烁刃"}
       ]
     },
     {
@@ -53,8 +53,8 @@
       "name": "烬",
       "stars": 3,
       "items": [
-        {"equip_id": 615, "name": "夜之锋刃"},
-        {"equip_id": 551, "name": "最后的轻语"}
+        {"equip_id": 30004, "name": "鱼骨头"},
+        {"equip_id": 20009, "name": "金币收集者"}
       ]
     },
     {
@@ -64,7 +64,7 @@
       "name": "阿木木",
       "stars": 3,
       "items": [
-        {"equip_id": 31012, "name": "振奋盔甲"}
+        {"equip_id": 30006, "name": "视界专注"}
       ]
     },
     {
@@ -74,8 +74,8 @@
       "name": "莫德凯撒",
       "stars": 3,
       "items": [
-        {"equip_id": 519, "name": "死亡之刃"},
-        {"equip_id": 31012, "name": "振奋盔甲"}
+        {"equip_id": 30009, "name": "疾射火炮"},
+        {"equip_id": 20010, "name": "中娅悖论"}
       ]
     },
     {
@@ -85,7 +85,7 @@
       "name": "史密奇",
       "stars": 3,
       "items": [
-        {"equip_id": 611, "name": "离子火花"}
+        {"equip_id": 30012, "name": "密银黎明"}
       ]
     },
     {
@@ -95,7 +95,7 @@
       "name": "金克丝",
       "stars": 3,
       "items": [
-        {"equip_id": 551, "name": "最后的轻语"}
+        {"equip_id": 20009, "name": "金币收集者"}
       ]
     },
     {
@@ -105,7 +105,7 @@
       "name": "萨勒芬妮",
       "stars": 3,
       "items": [
-        {"equip_id": 561, "name": "莫雷洛秘典"}
+        {"equip_id": 30016, "name": "枯萎珠宝"}
       ]
     },
     {
@@ -115,9 +115,9 @@
       "name": "贾克斯",
       "stars": 3,
       "items": [
-        {"equip_id": 567, "name": "蓝霸符"},
-        {"equip_id": 535, "name": "无尽之刃"},
-        {"equip_id": 521, "name": "巨人杀手"}
+        {"equip_id": 20044, "name": "黎明核心"},
+        {"equip_id": 30019, "name": "巫妖之祸"},
+        {"equip_id": 30021, "name": "探索者的护臂"}
       ]
     },
     {
@@ -127,9 +127,9 @@
       "name": "奇亚娜",
       "stars": 3,
       "items": [
-        {"equip_id": 611, "name": "离子火花"},
-        {"equip_id": 551, "name": "最后的轻语"},
-        {"equip_id": 615, "name": "夜之锋刃"}
+        {"equip_id": 30012, "name": "密银黎明"},
+        {"equip_id": 20009, "name": "金币收集者"},
+        {"equip_id": 30004, "name": "鱼骨头"}
       ]
     },
     {
@@ -149,8 +149,8 @@
       "name": "阿狸",
       "stars": 3,
       "items": [
-        {"equip_id": 617, "name": "强袭者的链枷"},
-        {"equip_id": 567, "name": "蓝霸符"}
+        {"equip_id": 20003, "name": "魔蕴"},
+        {"equip_id": 20044, "name": "黎明核心"}
       ]
     },
     {
@@ -160,8 +160,8 @@
       "name": "格雷福斯",
       "stars": 3,
       "items": [
-        {"equip_id": 539, "name": "鬼索的狂暴之刃"},
-        {"equip_id": 551, "name": "最后的轻语"}
+        {"equip_id": 32347, "name": "恶火小斧"},
+        {"equip_id": 31006, "name": "巨型九头蛇"}
       ]
     },
     {
@@ -171,7 +171,7 @@
       "name": "阿利斯塔",
       "stars": 3,
       "items": [
-        {"equip_id": 31012, "name": "振奋盔甲"}
+        {"equip_id": 30006, "name": "视界专注"}
       ]
     }
   ]
