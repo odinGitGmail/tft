@@ -66,6 +66,26 @@ class TraitInfo:
 
 
 @dataclass
+class Item:
+    equip_id: int
+    key: str
+    name: str
+    item_type: str
+    type_name: str
+
+
+@dataclass(frozen=True)
+class ArtifactSlot:
+    """神器页固定棋盘上的一格。"""
+
+    row: int
+    col: int
+    unit_key: str
+    stars: int
+    items: tuple[int, ...]
+
+
+@dataclass
 class CollabGroup:
     id: int
     names: list[str]
@@ -94,6 +114,8 @@ class Catalog:
     strong_low_cost_stamp: str = ""
     presets: list[PresetLineup] = field(default_factory=list)
     bundled_presets: list[PresetLineup] = field(default_factory=list)
+    items: dict[int, Item] = field(default_factory=dict)
+    artifact_board: tuple[ArtifactSlot, ...] = ()
 
     def unit(self, key: str) -> Unit | None:
         return self.units.get(key)
@@ -223,6 +245,21 @@ def _load_units(path: Path) -> tuple[dict[str, Unit], dict[str, Unit], dict[str,
     return units, by_code, by_name, version
 
 
+def _load_items(path: Path) -> dict[int, Item]:
+    payload = _read_json(path)
+    items: dict[int, Item] = {}
+    for raw in payload.get("items") or []:
+        equip_id = int(raw["equip_id"])
+        items[equip_id] = Item(
+            equip_id=equip_id,
+            key=str(raw.get("key") or ""),
+            name=str(raw.get("name") or raw.get("key") or str(equip_id)),
+            item_type=str(raw.get("type") or ""),
+            type_name=str(raw.get("type_name") or ""),
+        )
+    return items
+
+
 def _load_traits(path: Path) -> dict[str, TraitInfo]:
     payload = _read_json(path)
     traits: dict[str, TraitInfo] = {}
@@ -284,14 +321,56 @@ def _resolve_group(raw: dict, by_name: dict[str, list[Unit]]) -> tuple[CollabGro
     return CollabGroup(id=int(raw["id"]), names=list(raw["names"]), keys=keys), warnings
 
 
+def _load_artifact_board(
+    units: dict[str, Unit],
+    items: dict[int, Item],
+) -> tuple[tuple[ArtifactSlot, ...], list[str]]:
+    """读取神器页固定棋盘。空格子不写进 JSON。"""
+    path = bundled_data_dir() / "artifact_board.json"
+    warnings: list[str] = []
+    if not path.exists():
+        warnings.append("缺少神器棋盘 artifact_board.json")
+        return (), warnings
+    payload = _read_json(path)
+    slots: list[ArtifactSlot] = []
+    seen: set[tuple[int, int]] = set()
+    for raw in payload.get("slots") or []:
+        row = int(raw["row"])
+        col = int(raw["col"])
+        unit_key = str(raw.get("unit_key") or "")
+        stars = int(raw.get("stars") or 1)
+        equip_ids = tuple(int(item["equip_id"]) for item in raw.get("items") or [])
+        if (row, col) in seen:
+            warnings.append(f"神器棋盘重复格子 {row},{col}")
+            continue
+        seen.add((row, col))
+        unit = units.get(unit_key)
+        if unit is None:
+            warnings.append(f"神器棋盘缺少弈子 {unit_key}")
+        elif raw.get("name") and str(raw["name"]) != unit.name:
+            warnings.append(f"神器棋盘弈子名不一致 {unit_key}")
+        for raw_item, equip_id in zip(raw.get("items") or [], equip_ids):
+            item = items.get(equip_id)
+            if item is None:
+                warnings.append(f"神器棋盘缺少装备 {equip_id}")
+            elif raw_item.get("name") and str(raw_item["name"]) != item.name:
+                warnings.append(f"神器棋盘装备名不一致 {equip_id}")
+        slots.append(ArtifactSlot(row, col, unit_key, stars, equip_ids))
+    return tuple(slots), warnings
+
+
 def load_catalog() -> Catalog:
     data_dir = _active_data_dir()
     units_path = data_dir / "units.json"
     traits_path = data_dir / "traits.json"
     if not traits_path.exists():
         traits_path = bundled_data_dir() / "traits.json"
+    items_path = data_dir / "items.json"
+    if not items_path.exists():
+        items_path = bundled_data_dir() / "items.json"
     units, by_code, by_name, version = _load_units(units_path)
     traits = _load_traits(traits_path)
+    items = _load_items(items_path) if items_path.exists() else {}
     groups = []
     warnings = []
     collab_path = bundled_data_dir() / "collab_groups.json"
@@ -307,6 +386,10 @@ def load_catalog() -> Catalog:
     warnings.extend(strong_warnings)
     presets, preset_warnings = _load_presets(by_code)
     warnings.extend(preset_warnings)
+    if not items:
+        warnings.append("缺少装备资料 items.json")
+    artifact_board, artifact_warnings = _load_artifact_board(units, items)
+    warnings.extend(artifact_warnings)
     return Catalog(
         units=units,
         by_code=by_code,
@@ -320,6 +403,8 @@ def load_catalog() -> Catalog:
         strong_low_cost_stamp=strong_stamp,
         presets=list(presets),
         bundled_presets=list(presets),
+        items=items,
+        artifact_board=artifact_board,
     )
 
 

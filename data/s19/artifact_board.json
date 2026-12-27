@@ -1,0 +1,178 @@
+{
+  "rows": 4,
+  "cols": 7,
+  "slots": [
+    {
+      "row": 0,
+      "col": 0,
+      "unit_key": "DA_Draven19",
+      "name": "德莱文",
+      "stars": 3,
+      "items": [
+        {"equip_id": 611, "name": "离子火花"},
+        {"equip_id": 567, "name": "蓝霸符"}
+      ]
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "unit_key": "DA_Kaisa19",
+      "name": "卡莎",
+      "stars": 3,
+      "items": [
+        {"equip_id": 539, "name": "鬼索的狂暴之刃"},
+        {"equip_id": 551, "name": "最后的轻语"},
+        {"equip_id": 20101, "name": "投机者之刃"}
+      ]
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "unit_key": "DA_Shyvana19",
+      "name": "希瓦娜",
+      "stars": 3,
+      "items": [
+        {"equip_id": 565, "name": "珠光护手"}
+      ]
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "unit_key": "DA_Kayle19",
+      "name": "凯尔",
+      "stars": 3,
+      "items": [
+        {"equip_id": 31005, "name": "斯塔缇克电刃"},
+        {"equip_id": 551, "name": "最后的轻语"}
+      ]
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "unit_key": "DA_Jhin19",
+      "name": "烬",
+      "stars": 3,
+      "items": [
+        {"equip_id": 615, "name": "夜之锋刃"},
+        {"equip_id": 551, "name": "最后的轻语"}
+      ]
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "unit_key": "DA_Amumu19",
+      "name": "阿木木",
+      "stars": 3,
+      "items": [
+        {"equip_id": 31012, "name": "振奋盔甲"}
+      ]
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "unit_key": "DA_Mordekaiser19",
+      "name": "莫德凯撒",
+      "stars": 3,
+      "items": [
+        {"equip_id": 519, "name": "死亡之刃"},
+        {"equip_id": 31012, "name": "振奋盔甲"}
+      ]
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "unit_key": "DA_Smeech19",
+      "name": "史密奇",
+      "stars": 3,
+      "items": [
+        {"equip_id": 611, "name": "离子火花"}
+      ]
+    },
+    {
+      "row": 1,
+      "col": 6,
+      "unit_key": "DA_Jinx19",
+      "name": "金克丝",
+      "stars": 3,
+      "items": [
+        {"equip_id": 551, "name": "最后的轻语"}
+      ]
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "unit_key": "DA_SeraphineIndie19",
+      "name": "萨勒芬妮",
+      "stars": 3,
+      "items": [
+        {"equip_id": 561, "name": "莫雷洛秘典"}
+      ]
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "unit_key": "DA_Jax19",
+      "name": "贾克斯",
+      "stars": 3,
+      "items": [
+        {"equip_id": 567, "name": "蓝霸符"},
+        {"equip_id": 535, "name": "无尽之刃"},
+        {"equip_id": 521, "name": "巨人杀手"}
+      ]
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "unit_key": "DA_Qiyana19",
+      "name": "奇亚娜",
+      "stars": 3,
+      "items": [
+        {"equip_id": 611, "name": "离子火花"},
+        {"equip_id": 551, "name": "最后的轻语"},
+        {"equip_id": 615, "name": "夜之锋刃"}
+      ]
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "unit_key": "DA_Evelynn19",
+      "name": "伊芙琳",
+      "stars": 3,
+      "items": [
+        {"equip_id": 20044, "name": "黎明核心"}
+      ]
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "unit_key": "DA_Ahri19",
+      "name": "阿狸",
+      "stars": 3,
+      "items": [
+        {"equip_id": 617, "name": "强袭者的链枷"},
+        {"equip_id": 567, "name": "蓝霸符"}
+      ]
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "unit_key": "DA_Graves19",
+      "name": "格雷福斯",
+      "stars": 3,
+      "items": [
+        {"equip_id": 539, "name": "鬼索的狂暴之刃"},
+        {"equip_id": 551, "name": "最后的轻语"}
+      ]
+    },
+    {
+      "row": 3,
+      "col": 6,
+      "unit_key": "DA_Alistar19",
+      "name": "阿利斯塔",
+      "stars": 3,
+      "items": [
+        {"equip_id": 31012, "name": "振奋盔甲"}
+      ]
+    }
+  ]
+}

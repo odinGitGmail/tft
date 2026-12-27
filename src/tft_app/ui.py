@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import math
 import sys
 
-from PySide6.QtCore import QEvent, QMimeData, QPoint, QRect, QSize, Qt, QThread, QTimer, Signal
-from PySide6.QtGui import QColor, QDrag, QEnterEvent, QPainter, QPixmap
+from PySide6.QtCore import QEvent, QMimeData, QPoint, QPointF, QRect, QRectF, QSize, Qt, QThread, QTimer, Signal
+from PySide6.QtGui import QColor, QDrag, QEnterEvent, QFont, QPainter, QPainterPath, QPen, QPixmap, QPolygonF
 from PySide6.QtSvg import QSvgRenderer
 from shiboken6 import isValid
 from PySide6.QtWidgets import (
@@ -690,6 +691,235 @@ class BoardCard(QFrame):
         self.updateGeometry()
 
 
+class ArtifactBoard(QWidget):
+    """神器页只读六边形棋盘，按截图站位画出弈子和装备。"""
+
+    HEX_SIZE = 58
+    ROWS = 4
+    COLS = 7
+
+    def __init__(self, catalog: Catalog, parent=None) -> None:
+        super().__init__(parent)
+        self.catalog = catalog
+        self._slots = {(slot.row, slot.col): slot for slot in catalog.artifact_board}
+        self.setMouseTracking(True)
+        self.setMinimumSize(self.sizeHint())
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+
+    def set_catalog(self, catalog: Catalog) -> None:
+        self.catalog = catalog
+        self._slots = {(slot.row, slot.col): slot for slot in catalog.artifact_board}
+        self.update()
+
+    def sizeHint(self) -> QSize:
+        hex_w = math.sqrt(3) * self.HEX_SIZE
+        width = int(self.COLS * hex_w + hex_w / 2 + 48)
+        height = int((self.ROWS - 1) * 1.5 * self.HEX_SIZE + 2 * self.HEX_SIZE + 48)
+        return QSize(width, height)
+
+    def _radius(self) -> float:
+        """按当前窗口放大六边形，装备图标才能看清。"""
+        avail_w = max(240.0, self.width() - 48.0)
+        avail_h = max(240.0, self.height() - 48.0)
+        size_w = avail_w / (7.5 * math.sqrt(3))
+        size_h = avail_h / 6.5
+        return max(42.0, min(size_w, size_h, 96.0))
+
+    def paintEvent(self, _event) -> None:
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+        painter.fillRect(self.rect(), QColor("#100818"))
+        origin_x, origin_y = self._origin()
+        for row in range(self.ROWS):
+            for col in range(self.COLS):
+                cx, cy = self._center(row, col, origin_x, origin_y)
+                slot = self._slots.get((row, col))
+                if slot is None:
+                    self._draw_empty_hex(painter, cx, cy)
+                else:
+                    self._draw_unit_hex(painter, cx, cy, slot)
+        # 装备和锁定画在最上层，避免被下一排六边形盖住。
+        for slot in self.catalog.artifact_board:
+            cx, cy = self._center(slot.row, slot.col, origin_x, origin_y)
+            unit = self.catalog.unit(slot.unit_key)
+            if unit and unit.needs_unlock():
+                self._draw_lock(painter, cx + self._radius() * 0.62, cy + 8)
+            self._draw_items(painter, cx, cy + self._radius() * 0.42, slot.items)
+        painter.end()
+
+    def mouseMoveEvent(self, event) -> None:
+        slot = self._slot_at(event.position().x(), event.position().y())
+        if slot is None:
+            self.setToolTip("")
+            return
+        unit = self.catalog.unit(slot.unit_key)
+        names = []
+        for equip_id in slot.items:
+            item = self.catalog.items.get(equip_id)
+            names.append(item.name if item else str(equip_id))
+        unit_name = unit.name if unit else slot.unit_key
+        item_text = "、".join(names) if names else "无装备"
+        self.setToolTip(f"{unit_name}  {slot.stars}星\n{item_text}")
+
+    def _board_size(self) -> tuple[float, float]:
+        radius = self._radius()
+        hex_w = math.sqrt(3) * radius
+        width = self.COLS * hex_w + hex_w / 2
+        height = (self.ROWS - 1) * 1.5 * radius + 2 * radius
+        return width, height
+
+    def _origin(self) -> tuple[float, float]:
+        width, height = self._board_size()
+        origin_x = max(24.0, (self.width() - width) / 2)
+        origin_y = max(24.0, (self.height() - height) / 2)
+        return origin_x, origin_y
+
+    def _center(self, row: int, col: int, origin_x: float, origin_y: float) -> tuple[float, float]:
+        radius = self._radius()
+        hex_w = math.sqrt(3) * radius
+        cx = origin_x + hex_w / 2 + col * hex_w + (hex_w / 2 if row % 2 else 0)
+        cy = origin_y + radius + row * 1.5 * radius
+        return cx, cy
+
+    def _hex_polygon(self, cx: float, cy: float, size: float | None = None) -> QPolygonF:
+        radius = self._radius() if size is None else size
+        points = []
+        for index in range(6):
+            angle = math.radians(60 * index - 90)
+            points.append(QPointF(cx + radius * math.cos(angle), cy + radius * math.sin(angle)))
+        return QPolygonF(points)
+
+    def _draw_empty_hex(self, painter: QPainter, cx: float, cy: float) -> None:
+        radius = self._radius()
+        painter.setPen(QPen(QColor("#2a2140"), 2))
+        painter.setBrush(QColor("#161022"))
+        painter.drawPolygon(self._hex_polygon(cx, cy, radius - 2))
+
+    def _draw_unit_hex(self, painter: QPainter, cx: float, cy: float, slot) -> None:
+        unit = self.catalog.unit(slot.unit_key)
+        radius = self._radius()
+        border = COST_COLORS.get(unit.price, "#8d8d8d") if unit else "#8d8d8d"
+        path = QPainterPath()
+        path.addPolygon(self._hex_polygon(cx, cy, radius - 3))
+        painter.save()
+        painter.setClipPath(path)
+        portrait = self._portrait_pixmap(unit, int(radius * 2.1))
+        if portrait.isNull():
+            painter.fillPath(path, QColor("#2a1c40"))
+            painter.setPen(QColor("#f4ead2"))
+            painter.drawText(QRectF(cx - 40, cy - 12, 80, 24), Qt.AlignmentFlag.AlignCenter, unit.name if unit else slot.unit_key)
+        else:
+            painter.drawPixmap(int(cx - portrait.width() / 2), int(cy - portrait.height() / 2), portrait)
+        painter.fillRect(QRectF(cx - radius, cy + radius * 0.12, radius * 2, radius), QColor(8, 6, 16, 150))
+        painter.restore()
+        painter.setPen(QPen(QColor(border), 3))
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.drawPolygon(self._hex_polygon(cx, cy, radius - 2))
+        self._draw_stars(painter, cx, cy - radius + 16, slot.stars)
+        if unit:
+            self._draw_traits(painter, cx, cy - radius + 4, unit)
+            self._draw_name(painter, cx, cy + radius * 0.08, unit.name)
+
+    def _portrait_pixmap(self, unit: Unit | None, size: int) -> QPixmap:
+        if unit is None:
+            return QPixmap()
+        path = resource_dir() / "units" / f"{unit.chess_id}.jpg"
+        pixmap = QPixmap(str(path))
+        if pixmap.isNull():
+            return pixmap
+        return pixmap.scaled(size, size, Qt.AspectRatioMode.KeepAspectRatioByExpanding, Qt.TransformationMode.SmoothTransformation)
+
+    def _draw_stars(self, painter: QPainter, cx: float, cy: float, stars: int) -> None:
+        painter.setPen(QColor("#f3d48a"))
+        font = QFont(self.font())
+        font.setPixelSize(11)
+        painter.setFont(font)
+        painter.drawText(QRectF(cx - 28, cy - 8, 56, 16), Qt.AlignmentFlag.AlignCenter, "★" * max(1, min(stars, 3)))
+
+    def _draw_name(self, painter: QPainter, cx: float, cy: float, name: str) -> None:
+        font = QFont(self.font())
+        font.setPixelSize(13)
+        font.setBold(True)
+        painter.setFont(font)
+        rect = QRectF(cx - 46, cy, 92, 20)
+        painter.setPen(QColor("#120814"))
+        for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            painter.drawText(rect.translated(dx, dy), Qt.AlignmentFlag.AlignCenter, name)
+        painter.setPen(QColor("#ffffff"))
+        painter.drawText(rect, Qt.AlignmentFlag.AlignCenter, name)
+
+    def _draw_traits(self, painter: QPainter, cx: float, cy: float, unit: Unit) -> None:
+        traits = list(unit.traits)[:2]
+        if not traits:
+            return
+        badge = 11
+        start = cx - (len(traits) * (badge * 2 + 2) - 2) / 2
+        for index, name in enumerate(traits):
+            bx = start + index * (badge * 2 + 2) + badge
+            painter.setPen(QPen(QColor("#6b5a88"), 1))
+            painter.setBrush(QColor("#2a2140"))
+            painter.drawPolygon(self._hex_polygon(bx, cy, badge))
+            pixmap = self._trait_pixmap(name, 12)
+            if not pixmap.isNull():
+                painter.drawPixmap(int(bx - 6), int(cy - 6), pixmap)
+
+    def _trait_pixmap(self, name: str, size: int) -> QPixmap:
+        info = self.catalog.traits.get(name)
+        path = resource_dir() / "traits" / f"{info.key}.svg" if info and info.key else None
+        if path is None or not path.exists():
+            return QPixmap()
+        renderer = QSvgRenderer(str(path))
+        if not renderer.isValid():
+            return QPixmap()
+        pixmap = QPixmap(size, size)
+        pixmap.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(pixmap)
+        renderer.render(painter)
+        painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_SourceIn)
+        painter.fillRect(pixmap.rect(), QColor("#f4ead2"))
+        painter.end()
+        return pixmap
+
+    def _draw_items(self, painter: QPainter, cx: float, cy: float, equip_ids: tuple[int, ...]) -> None:
+        if not equip_ids:
+            return
+        size = max(20, int(self._radius() * 0.38))
+        gap = 2
+        total = len(equip_ids) * size + (len(equip_ids) - 1) * gap
+        left = cx - total / 2
+        for index, equip_id in enumerate(equip_ids):
+            x = left + index * (size + gap)
+            path = resource_dir() / "items" / f"{equip_id}.png"
+            pixmap = QPixmap(str(path))
+            painter.setPen(QPen(QColor("#d9783a"), 1.5))
+            painter.setBrush(QColor("#1a1020"))
+            painter.drawRoundedRect(QRectF(x, cy, size, size), 3, 3)
+            if not pixmap.isNull():
+                painter.drawPixmap(int(x + 1), int(cy + 1), pixmap.scaled(size - 2, size - 2, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
+
+    def _draw_lock(self, painter: QPainter, cx: float, cy: float) -> None:
+        painter.setPen(QPen(QColor("#d7e6ff"), 1.4))
+        painter.setBrush(QColor("#1d4f9a"))
+        painter.drawEllipse(QPointF(cx, cy), 8, 8)
+        painter.setBrush(Qt.BrushStyle.NoBrush)
+        painter.drawArc(QRectF(cx - 3.2, cy - 6.2, 6.4, 6.4), 0, 180 * 16)
+        painter.setBrush(QColor("#d7e6ff"))
+        painter.drawRoundedRect(QRectF(cx - 3.4, cy - 1.2, 6.8, 5.2), 1, 1)
+
+    def _slot_at(self, x: float, y: float):
+        origin_x, origin_y = self._origin()
+        best = None
+        best_dist = self._radius()
+        for slot in self.catalog.artifact_board:
+            cx, cy = self._center(slot.row, slot.col, origin_x, origin_y)
+            dist = math.hypot(x - cx, y - cy)
+            if dist < best_dist:
+                best = slot
+                best_dist = dist
+        return best
+
+
 class MainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
@@ -798,6 +1028,7 @@ class MainWindow(QMainWindow):
         self.stack.addWidget(collab_page)
         self.stack.addWidget(self._build_preset_list_page())
         self.stack.addWidget(self._build_preset_detail_page())
+        self.stack.addWidget(self._build_artifact_page())
         shell_layout.addWidget(self.stack, 1)
         self._show_welcome()
         self._fill_picker()
@@ -815,6 +1046,8 @@ class MainWindow(QMainWindow):
         preset_action.triggered.connect(self._show_preset_list)
         collab_action = lineup_menu.addAction("合奏")
         collab_action.triggered.connect(self._show_collab)
+        artifact_action = lineup_menu.addAction("神器")
+        artifact_action.triggered.connect(self._show_artifact)
         help_menu = menu.addMenu("帮助")
         self.update_action = help_menu.addAction("更新")
         self.update_action.triggered.connect(self._start_update)
@@ -828,6 +1061,16 @@ class MainWindow(QMainWindow):
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         box.addWidget(title)
         box.addStretch()
+        return page
+
+    def _build_artifact_page(self) -> QWidget:
+        page = QWidget()
+        box = QVBoxLayout(page)
+        hint = QLabel("只读棋盘，站位和装备按截图固定。")
+        hint.setObjectName("muted")
+        box.addWidget(hint)
+        self.artifact_board = ArtifactBoard(self.catalog)
+        box.addWidget(self.artifact_board, 1)
         return page
 
     def _portrait_label(self, unit, size: int = 56) -> QLabel:
@@ -1016,6 +1259,11 @@ class MainWindow(QMainWindow):
     def _show_preset_list(self) -> None:
         self.stack.setCurrentIndex(2)
         self.statusBar().showMessage("点详情查看终局和反推过渡。")
+
+    def _show_artifact(self) -> None:
+        self.artifact_board.set_catalog(self.catalog)
+        self.stack.setCurrentIndex(4)
+        self.statusBar().showMessage("神器棋盘只可查看，不能拖动。")
 
     def _show_preset_detail(self, preset_id: str) -> None:
         preset = self._preset_by_id(preset_id)
@@ -1602,6 +1850,7 @@ class MainWindow(QMainWindow):
         save_state(self.state)
         self.selected_keys = [key for key in self.selected_keys if key in self.catalog.units]
         self.preset_cache = {}
+        self.artifact_board.set_catalog(self.catalog)
         self._fill_picker()
         self._fill_preset_list()
         self._refresh_selection_view()

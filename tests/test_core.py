@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from tft_app.catalog import BARON_KEY, HEARTSTEEL_TRAIT, KDA_TRAIT, MALZAHAR_KEY, RAKAN_KEY, RNB_TRAIT, SMEECH_KEY, SONA_KEY, load_catalog, resolve_preset_lineup
+from tft_app.paths import resource_dir
 from tft_app.state import apply_preset_overlay, delete_preset_record, move_preset_order, new_user_preset, prepend_preset_order
 from tft_app.codes import decode_code, encode_codes
 from tft_app.score import activated_traits, amp_trait_weight, board_traits, default_stars, guest_label, nonunique_active_count, nonunique_active_names, score_board, sona_guest_trait, tank_trait_count
@@ -30,6 +31,21 @@ def main() -> None:
     assert not taric.needs_unlock()
     assert len(catalog.groups) == 40, catalog.warnings
     assert not catalog.warnings, catalog.warnings
+    assert len(catalog.items) == 156
+    dawncore = catalog.items[20044]
+    assert dawncore.name == "黎明核心" and dawncore.item_type == "aoen"
+    board = catalog.artifact_board
+    qiyana_slot = next(slot for slot in board if slot.unit_key == "DA_Qiyana19")
+    evelynn_slot = next(slot for slot in board if slot.unit_key == "DA_Evelynn19")
+    assert evelynn_slot.row == qiyana_slot.row and evelynn_slot.col == qiyana_slot.col + 1
+    assert evelynn_slot.items == (20044,)
+    assert len(board) == 16
+    for slot in board:
+        assert slot.unit_key in catalog.units
+        assert (resource_dir() / "units" / f"{catalog.units[slot.unit_key].chess_id}.jpg").exists()
+        for equip_id in slot.items:
+            assert equip_id in catalog.items
+            assert (resource_dir() / "items" / f"{equip_id}.png").exists()
     group = catalog.group(1)
     assert group is not None
     boards = {board.kind: board for board in plan_group(catalog, group)}
