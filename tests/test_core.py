@@ -14,7 +14,7 @@ from tft_app.state import apply_preset_overlay, delete_preset_record, move_prese
 from tft_app.codes import decode_code, encode_codes
 from tft_app.score import activated_traits, amp_trait_weight, board_traits, default_stars, guest_label, nonunique_active_count, nonunique_active_names, score_board, sona_guest_trait, tank_trait_count
 from tft_app.preset import plan_preset, transition_sizes
-from tft_app.smeech_unlock import find_unlock_lineups, required_blocked_reason
+from tft_app.smeech_unlock import UnlockQuery, find_unlock_lineups, required_blocked_reason, unlock_pool
 from tft_app.solver import plan_group
 from tft_app.unlock import can_unlock, unlocked_by_boards
 
@@ -362,7 +362,40 @@ def main() -> None:
     rell = catalog.by_name["芮尔"][0]
     assert required_blocked_reason(catalog, [rell.key])
     assert find_unlock_lineups(catalog, [rell.key]) == []
-    print("smeech unlock search ok", len(defaults), len(required))
+    emblems = catalog.emblem_items()
+    assert len(emblems) == 22
+    assert {item.trait for item in emblems} >= {"法师", "K/DA", "心之钢"}
+    mage_counts = board_traits(catalog, [], set(), {}, {"法师": 2})
+    assert mage_counts["法师"] == 2
+    kda_unit = next(unit for unit in catalog.units.values() if KDA_TRAIT in unit.traits)
+    kda_counts = board_traits(catalog, [kda_unit], set(), {kda_unit.key: 2}, {"K/DA": 1})
+    assert kda_counts["K/DA"] == 3
+    open_four = UnlockQuery(exclude_costs=frozenset({5, 7}))
+    assert required_blocked_reason(catalog, [rell.key], open_four)
+    four_cost = next(unit for unit in catalog.units.values() if unit.price == 4 and unit.key != SMEECH_KEY)
+    assert required_blocked_reason(catalog, [four_cost.key])
+    assert not required_blocked_reason(catalog, [four_cost.key], open_four)
+    four_pool = unlock_pool(catalog, open_four)
+    assert any(unit.price == 4 for unit in four_pool)
+    assert all(unit.price != 5 and unit.price != 7 for unit in four_pool)
+    locked = UnlockQuery(exclude_unlock=True)
+    locked_pool = unlock_pool(catalog, locked)
+    assert locked_pool
+    assert all(not unit.needs_unlock() for unit in locked_pool)
+    evelynn = catalog.by_name["伊芙琳"][0]
+    assert required_blocked_reason(catalog, [evelynn.key], locked)
+    stacked = UnlockQuery(emblems={"法师": 2, "心之钢": 1})
+    stacked_lineups = find_unlock_lineups(catalog, [], stacked)
+    assert stacked_lineups
+    for lineup in stacked_lineups:
+        units = [catalog.units[key] for key in lineup.unit_keys]
+        counts = board_traits(catalog, units, catalog.all_collab_keys(), default_stars(units, False), stacked.emblems)
+        assert counts.get("法师", 0) >= 2
+        assert counts.get("心之钢", 0) >= 1
+        assert nonunique_active_count(catalog, counts) >= 9
+        scored = score_board(catalog, units, default_stars(units, False), catalog.all_collab_keys(), stacked.emblems)
+        assert round(lineup.score) == round(scored.total)
+    print("smeech unlock search ok", len(defaults), len(required), len(stacked_lineups))
 
 
 if __name__ == "__main__":
