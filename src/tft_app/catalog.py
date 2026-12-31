@@ -72,6 +72,7 @@ class Item:
     name: str
     item_type: str
     type_name: str
+    trait: str = ""
 
 
 @dataclass(frozen=True)
@@ -140,6 +141,11 @@ class Catalog:
         for group in self.groups:
             keys.update(group.keys)
         return keys
+
+    def emblem_items(self) -> list[Item]:
+        """本地资料里的转职纹章，按装备编号排列。"""
+        rows = [item for item in self.items.values() if item.type_name == "转职纹章" and item.trait]
+        return sorted(rows, key=lambda item: (item.equip_id, item.name))
 
     def match_groups(self, selected_keys: list[str]) -> list[CollabGroup]:
         """一套组合必须包含全部已选弈子。"""
@@ -250,12 +256,14 @@ def _load_items(path: Path) -> dict[int, Item]:
     items: dict[int, Item] = {}
     for raw in payload.get("items") or []:
         equip_id = int(raw["equip_id"])
+        trait = raw.get("trait") or {}
         items[equip_id] = Item(
             equip_id=equip_id,
             key=str(raw.get("key") or ""),
             name=str(raw.get("name") or raw.get("key") or str(equip_id)),
             item_type=str(raw.get("type") or ""),
             type_name=str(raw.get("type_name") or ""),
+            trait=str(trait.get("name") or "") if isinstance(trait, dict) else "",
         )
     return items
 

@@ -11,6 +11,7 @@ from PySide6.QtSvg import QSvgRenderer
 from shiboken6 import isValid
 from PySide6.QtWidgets import (
     QApplication,
+    QCheckBox,
     QDialog,
     QDialogButtonBox,
     QFormLayout,
@@ -36,7 +37,7 @@ from tft_app.codes import decode_code, encode_codes
 from tft_app.paths import resource_dir
 from tft_app.preset import plan_preset
 from tft_app.score import board_traits, default_stars, format_trait_count, nonunique_active_names, score_board
-from tft_app.smeech_unlock import find_unlock_lineups, required_blocked_reason
+from tft_app.smeech_unlock import UnlockQuery, find_unlock_lineups, required_blocked_reason
 from tft_app.solver import plan_group
 from tft_app.state import (
     apply_preset_overlay,
@@ -78,6 +79,10 @@ QPushButton:hover { background: #e0bc67; }
 QPushButton#ghost { background: #2a1c40; color: #f4ead2; }
 QPushButton#cost { background: #2a1c40; color: #f4ead2; padding: 5px 10px; }
 QPushButton#cost[active="true"] { background: #d9f2d0; color: #1a1020; }
+QCheckBox { color: #f4ead2; spacing: 6px; }
+QFrame#emblemCell { background: #221536; border: 2px solid #3a2a55; border-radius: 10px; }
+QFrame#emblemCell[selected="true"] { border: 2px solid #f3d48a; background: #3a2758; }
+QFrame#conditionBar { background: #1d1330; border: 1px solid #3a2a55; border-radius: 10px; }
 QPushButton#copyIcon { background: #2a1c40; color: #f3d48a; border: 1px solid #6b3fa0; border-radius: 8px; padding: 0; font-size: 15px; font-weight: 700; }
 QPushButton#copyIcon:hover { background: #3a2758; color: #e0bc67; }
 QLabel#title { font-size: 26px; font-weight: 700; color: #f3d48a; }
@@ -362,6 +367,57 @@ class PickCell(QFrame):
         self.style().polish(self)
 
 
+class EmblemChip(QFrame):
+    """转职纹章：左键加 1，右键减 1。"""
+
+    changed = Signal(str, int)
+
+    def __init__(self, trait_name: str, item_name: str, pixmap: QPixmap) -> None:
+        super().__init__()
+        self.trait_name = trait_name
+        self.count = 0
+        self.setObjectName("emblemCell")
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setProperty("selected", False)
+        self.setFixedSize(52, 52)
+        self.setToolTip(f"{item_name} · 左键加 1，右键减 1")
+        self.icon = QLabel(self)
+        self.icon.setGeometry(6, 6, 40, 40)
+        self.icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.icon.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+        if pixmap.isNull():
+            self.icon.setText(trait_name[:1])
+        else:
+            self.icon.setPixmap(pixmap)
+        self.badge = QLabel(self)
+        self.badge.setGeometry(30, 2, 20, 16)
+        self.badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.badge.setStyleSheet(
+            "background:#c9a24a; color:#1a1020; border-radius:8px; font-size:11px; font-weight:700;"
+        )
+        self.badge.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+        self.badge.hide()
+
+    def mousePressEvent(self, event) -> None:
+        if event.button() == Qt.MouseButton.LeftButton:
+            self.changed.emit(self.trait_name, 1)
+        elif event.button() == Qt.MouseButton.RightButton:
+            self.changed.emit(self.trait_name, -1)
+        super().mousePressEvent(event)
+
+    def set_count(self, count: int) -> None:
+        self.count = max(0, int(count))
+        selected = self.count > 0
+        self.setProperty("selected", selected)
+        self.style().unpolish(self)
+        self.style().polish(self)
+        if selected:
+            self.badge.setText(str(self.count))
+            self.badge.show()
+        else:
+            self.badge.hide()
+
+
 class LineupDialog(QDialog):
     def __init__(
         self,
@@ -527,7 +583,7 @@ class BoardCard(QFrame):
         self.setMinimumHeight(self.sizeHint().height())
         self.updateGeometry()
 
-    def show_board(self, catalog: Catalog, title: str, unit_keys: list[str], stars: dict, note: str, collab_keys: set[str], stored_code: str = "", portrait_size: int = 72) -> None:
+    def show_board(self, catalog: Catalog, title: str, unit_keys: list[str], stars: dict, note: str, collab_keys: set[str], stored_code: str = "", portrait_size: int = 72, emblems: dict[str, int] | None = None) -> None:
         self.title.setText(title)
         self.title.setVisible(bool(title))
         units = []
@@ -574,8 +630,8 @@ class BoardCard(QFrame):
             self.units_row.addWidget(cell)
         self.units_row.addStretch()
         star_map = {unit.key: int(stars.get(unit.key, 1) or 1) for unit in units}
-        scored = score_board(catalog, units, star_map, collab_keys)
-        counts = board_traits(catalog, units, collab_keys, star_map)
+        scored = score_board(catalog, units, star_map, collab_keys, emblems)
+        counts = board_traits(catalog, units, collab_keys, star_map, emblems)
         if self._trait_fold:
             self.meta.setText(
                 f"综合分 {scored.total:.0f}      DPS {scored.dps:.0f}      存活 {scored.seconds:.1f} 秒      {len(units)} 人"
@@ -936,6 +992,9 @@ class MainWindow(QMainWindow):
         self.current_group_id = 0
         self.selected_keys: list[str] = []
         self.pick_cells: dict[str, PickCell] = {}
+        self.emblem_counts: dict[str, int] = {}
+        self.emblem_chips: dict[str, EmblemChip] = {}
+        self.exclude_cost_boxes: dict[int, QCheckBox] = {}
         self.cost_filter = 0
         self.collab_only = False
         self.cost_buttons: dict[int, QPushButton] = {}
@@ -952,11 +1011,9 @@ class MainWindow(QMainWindow):
         self.stack.addWidget(self._build_welcome_page())
         collab_page = QWidget()
         outer = QVBoxLayout(collab_page)
-        body = QHBoxLayout()
-        left = QVBoxLayout()
         left_title = QLabel("本局弈子")
         left_title.setStyleSheet("font-size: 18px; font-weight: 700;")
-        hint = QLabel("点选弈子后，右侧列出可解锁史密奇的卡组。默认排除 4 费及以上，最多 9 人。")
+        hint = QLabel("点选弈子后，右侧列出可解锁史密奇的卡组。最多 9 人。纹章左键加 1，右键减 1。")
         hint.setObjectName("muted")
         hint.setWordWrap(True)
         self.pick_count = QLabel("0 已选")
@@ -980,6 +1037,33 @@ class MainWindow(QMainWindow):
         self.clear_button.clicked.connect(self._clear_selection)
         chip_row.addWidget(self.clear_button, alignment=Qt.AlignmentFlag.AlignTop)
 
+        condition = QFrame()
+        condition.setObjectName("conditionBar")
+        condition_layout = QVBoxLayout(condition)
+        condition_layout.setContentsMargins(10, 8, 10, 8)
+        emblem_title = QLabel("转职纹章")
+        emblem_title.setStyleSheet("font-size: 16px; font-weight: 700;")
+        self.emblem_host = QWidget()
+        self.emblem_host.setMinimumHeight(56)
+        self.emblem_layout = FlowLayout(self.emblem_host)
+        restrict_row = QHBoxLayout()
+        for price, label in ((4, "排除 4 费"), (5, "排除 5 费"), (7, "排除 7 费")):
+            box = QCheckBox(label)
+            box.setChecked(True)
+            self.exclude_cost_boxes[price] = box
+            restrict_row.addWidget(box)
+        self.exclude_unlock_box = QCheckBox("排除需解锁弈子")
+        self.exclude_unlock_box.setChecked(False)
+        for box in (*self.exclude_cost_boxes.values(), self.exclude_unlock_box):
+            box.toggled.connect(self._on_unlock_filter_changed)
+        restrict_row.addWidget(self.exclude_unlock_box)
+        restrict_row.addStretch()
+        condition_layout.addWidget(emblem_title)
+        condition_layout.addWidget(self.emblem_host)
+        condition_layout.addLayout(restrict_row)
+
+        body = QHBoxLayout()
+        left = QVBoxLayout()
         search_row = QHBoxLayout()
         self.search = QLineEdit()
         self.search.setPlaceholderText("棋子名 / 简称 / 拼音，如 bd、死歌")
@@ -1006,11 +1090,8 @@ class MainWindow(QMainWindow):
         picker_scroll = QScrollArea()
         picker_scroll.setWidgetResizable(True)
         picker_scroll.setWidget(picker_host)
-        picker_scroll.setMinimumHeight(420)
+        picker_scroll.setMinimumHeight(280)
 
-        left.addLayout(title_row)
-        left.addWidget(hint)
-        left.addLayout(chip_row)
         left.addLayout(search_row)
         left.addLayout(cost_row)
         left.addWidget(picker_scroll, 1)
@@ -1024,7 +1105,11 @@ class MainWindow(QMainWindow):
         self.collab_right_scroll.setWidgetResizable(True)
         self.collab_right_scroll.setWidget(right_host)
         body.addWidget(self.collab_right_scroll, 3)
-        outer.addLayout(body)
+        outer.addLayout(title_row)
+        outer.addWidget(hint)
+        outer.addLayout(chip_row)
+        outer.addWidget(condition)
+        outer.addLayout(body, 1)
         self.stack.addWidget(collab_page)
         self.stack.addWidget(self._build_preset_list_page())
         self.stack.addWidget(self._build_preset_detail_page())
@@ -1032,6 +1117,7 @@ class MainWindow(QMainWindow):
         shell_layout.addWidget(self.stack, 1)
         self._show_welcome()
         self._fill_picker()
+        self._fill_emblems()
         self._refresh_selection_view()
         self._render_unlocks()
         if self.catalog.warnings and self.stack.currentIndex() != 0:
@@ -1474,7 +1560,23 @@ class MainWindow(QMainWindow):
             row.addWidget(label)
             row.addWidget(close_button)
             self.chip_layout.addWidget(chip)
-        self.chip_host.setMinimumHeight(36 if self.selected_keys else 8)
+        for name, count in self.emblem_counts.items():
+            if count <= 0:
+                continue
+            chip = QFrame()
+            chip.setObjectName("chip")
+            row = QHBoxLayout(chip)
+            row.setContentsMargins(6, 2, 4, 2)
+            label = QLabel(f"{name}×{count}")
+            close_button = QPushButton("×")
+            close_button.setObjectName("ghost")
+            close_button.setFixedSize(22, 22)
+            close_button.clicked.connect(lambda _checked=False, trait_name=name: self._clear_emblem(trait_name))
+            row.addWidget(label)
+            row.addWidget(close_button)
+            self.chip_layout.addWidget(chip)
+        has_choice = bool(self.selected_keys) or any(count > 0 for count in self.emblem_counts.values())
+        self.chip_host.setMinimumHeight(36 if has_choice else 8)
 
     def _refresh_complete_list(self) -> None:
         while self.complete_layout.count():
@@ -1524,9 +1626,74 @@ class MainWindow(QMainWindow):
         self._render_group()
         self.statusBar().showMessage(f"已补全第 {group_id} 套合奏，并直接给出推荐。")
 
+    def _unlock_query(self) -> UnlockQuery:
+        exclude_costs = frozenset(price for price, box in self.exclude_cost_boxes.items() if box.isChecked())
+        emblems = {name: count for name, count in self.emblem_counts.items() if count > 0}
+        return UnlockQuery(
+            exclude_costs=exclude_costs,
+            exclude_unlock=self.exclude_unlock_box.isChecked(),
+            emblems=emblems,
+        )
+
+    def _fill_emblems(self) -> None:
+        """合奏页顶部列出全部转职纹章。"""
+        while self.emblem_layout.count():
+            item = self.emblem_layout.takeAt(0)
+            widget = item.widget()
+            if widget:
+                widget.deleteLater()
+        self.emblem_chips = {}
+        for emblem in self.catalog.emblem_items():
+            path = resource_dir() / "items" / f"{emblem.equip_id}.png"
+            pixmap = QPixmap(str(path))
+            if pixmap.isNull():
+                info = self.catalog.traits.get(emblem.trait)
+                svg = resource_dir() / "traits" / f"{info.key}.svg" if info and info.key else None
+                pixmap = QPixmap()
+                if svg and svg.exists():
+                    renderer = QSvgRenderer(str(svg))
+                    pixmap = QPixmap(40, 40)
+                    pixmap.fill(Qt.GlobalColor.transparent)
+                    painter = QPainter(pixmap)
+                    renderer.render(painter)
+                    painter.end()
+            else:
+                pixmap = pixmap.scaled(40, 40, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
+            chip = EmblemChip(emblem.trait, emblem.name, pixmap)
+            chip.changed.connect(self._change_emblem)
+            chip.set_count(self.emblem_counts.get(emblem.trait, 0))
+            self.emblem_layout.addWidget(chip)
+            self.emblem_chips[emblem.trait] = chip
+
+    def _change_emblem(self, trait_name: str, delta: int) -> None:
+        count = max(0, self.emblem_counts.get(trait_name, 0) + int(delta))
+        if count:
+            self.emblem_counts[trait_name] = count
+        else:
+            self.emblem_counts.pop(trait_name, None)
+        chip = self.emblem_chips.get(trait_name)
+        if chip is not None:
+            chip.set_count(count)
+        self._refresh_selection_view()
+        self._render_unlocks()
+
+    def _clear_emblem(self, trait_name: str) -> None:
+        self.emblem_counts.pop(trait_name, None)
+        chip = self.emblem_chips.get(trait_name)
+        if chip is not None:
+            chip.set_count(0)
+        self._refresh_selection_view()
+        self._render_unlocks()
+
+    def _on_unlock_filter_changed(self, _checked: bool = False) -> None:
+        self._render_unlocks()
+
     def _clear_selection(self) -> None:
         self.selected_keys = []
+        self.emblem_counts = {}
         self.current_group_id = 0
+        for chip in self.emblem_chips.values():
+            chip.set_count(0)
         self._refresh_selection_view()
         self._render_unlocks()
 
@@ -1571,7 +1738,8 @@ class MainWindow(QMainWindow):
 
     def _render_unlocks(self) -> None:
         self._clear_right()
-        reason = required_blocked_reason(self.catalog, self.selected_keys)
+        query = self._unlock_query()
+        reason = required_blocked_reason(self.catalog, self.selected_keys, query)
         if reason:
             hint = QLabel(reason)
             hint.setObjectName("muted")
@@ -1583,7 +1751,7 @@ class MainWindow(QMainWindow):
             if self.stack.currentIndex() == 1:
                 self.statusBar().showMessage(reason)
             return
-        lineups = find_unlock_lineups(self.catalog, self.selected_keys)
+        lineups = find_unlock_lineups(self.catalog, self.selected_keys, query)
         heading = QLabel(f"找到 {len(lineups)} 套解锁卡组" if lineups else "当前条件下未找到解锁卡组")
         heading.setStyleSheet("font-size: 18px; font-weight: 700;")
         self.right.addWidget(heading)
@@ -1600,6 +1768,7 @@ class MainWindow(QMainWindow):
                 "",
                 collab_keys,
                 portrait_size=56,
+                emblems=query.emblems,
             )
             card.expanded_changed.connect(self._refit_collab_right)
             self.right.addWidget(card)

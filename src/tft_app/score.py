@@ -111,6 +111,7 @@ def board_traits(
     units: list[Unit],
     collab_keys: set[str],
     stars: dict[str, int] | None = None,
+    emblems: dict[str, int] | None = None,
 ) -> dict[str, int]:
     counts: dict[str, int] = {}
     star_map = stars or {}
@@ -126,6 +127,11 @@ def board_traits(
             # K/DA 按星级计数，其余羁绊按人数计数。
             add = star if name == KDA_TRAIT else 1
             counts[name] = counts.get(name, 0) + add
+    # 转职纹章按个数直接加到对应羁绊上，K/DA 也按 +1 计。
+    for name, add in (emblems or {}).items():
+        extra = int(add or 0)
+        if extra > 0:
+            counts[name] = counts.get(name, 0) + extra
     return counts
 
 
@@ -204,8 +210,14 @@ def _trait_factor(catalog: Catalog, counts: dict[str, int]) -> float:
     return 1.0 + bonus
 
 
-def score_board(catalog: Catalog, units: list[Unit], stars: dict[str, int], collab_keys: set[str]) -> Score:
-    counts = board_traits(catalog, units, collab_keys, stars)
+def score_board(
+    catalog: Catalog,
+    units: list[Unit],
+    stars: dict[str, int],
+    collab_keys: set[str],
+    emblems: dict[str, int] | None = None,
+) -> Score:
+    counts = board_traits(catalog, units, collab_keys, stars, emblems)
     factor = _trait_factor(catalog, counts)
     dps = 0.0
     health = 0.0
